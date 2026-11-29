@@ -19,3 +19,5 @@ Prices are fixed at **27 November 2026**. The stock and ETF histories are the sa
 - `earlier_comparison_positions.csv`: the earlier allocation used as a comparison case. It is not the implemented book.
 
 The original SAA weights remain the benchmark. Current stock choices are applied retrospectively in the frozen-holding tests. Historical EQBT returns use changing constituents; the exports do not provide a full historical constituent and fundamental-vintage archive.
+
+- `macro_regime_example/`: the three original TA regime-example CSVs used to reproduce the illustrative asset Sharpe and t-statistics in Notebook 3. Its original macro observations are separate from our current-diagnosis series.

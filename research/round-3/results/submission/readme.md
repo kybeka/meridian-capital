@@ -16,3 +16,5 @@ The main groups of tables are:
 The reported one-month VaR uses a zero-mean Gaussian approximation. The short-history guard depends on assumed volatility ceilings. Neither gives a guaranteed maximum loss.
 
 The frozen-window results do not establish an independent future Sharpe advantage. They reuse historical data and today's selected companies. The long frozen control and standalone MQ backtest contain adverse evidence.
+
+`macro_regime_context.csv` contains the TA-example overheating Sharpe ratios, t-statistics and observation counts recalculated in Notebook 3.
