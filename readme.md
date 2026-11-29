@@ -1,4 +1,4 @@
-The canonical Desktop checkout is meridian-capital. Start with [Round 1](research/round-1/readme.md) or [Round 2 / Checkpoint 2](research/round-2/readme.md) for the notebooks, frozen data, results and final deliverables. Earlier committed versions remain in Git history.
+The canonical Desktop checkout is meridian-capital. Start with [Round 1](research/round-1/readme.md), [Round 2](research/round-2/readme.md) or [Round 3](research/round-3/readme.md) for the notebooks, frozen data, results and final deliverables. Earlier committed versions remain in Git history.
 
 The Round 1 and Round 2 reports and presentations include their complete LaTeX sources, fonts and figures. See [Rebuilding the reports and slides](research/documents.md) for the single build command and Overleaf instructions.
 
@@ -38,9 +38,11 @@ The [Round 1 research folder](research/round-1/readme.md) contains an executed J
 
 The [Checkpoint 2 research folder](research/round-2/readme.md) follows the Round 1 layout. Its main notebook explains the post-loss budget, valuations, alphas, six-stock selection, information ratio, historical tests, risk and zero-fee share quantities. A companion notebook completes the FCFF/FCFE, implied-growth and return-timing checks at unchanged holdings. Saved inputs, results, the Excel model, submitted reports and editable report/slide sources are included. The team also edits the documents in Overleaf. The [post-submission checks](research/round-2/post-submission/readme.md) contain the beta audit and dividend discount models. The analysis keeps the weak historical performance and daily risk findings visible.
 
-## Round 3 setup
+## Round 3 code and report
 
-The [Round 3 starter folder](research/round-3/readme.md) has places for data, shared code, results and deliverables, including report and slide sources. The analysis will be set up once the Round 3 brief is available.
+The [Round 3 folder](research/round-3/readme.md) contains four executed notebooks: Round 2 performance and stock decisions, quant signals, macro, and the full portfolio. They recalculate the implemented 12% quant / 5% SHY / 3% GLD allocation from saved inputs, including all eleven Bloomberg backtests. KR and HRL keep their shares, Adobe is about 3.5%, HPQ ends at 63,763 shares, and the six core ETF quantities are trimmed proportionally. Cash is $18.30.
+
+The [final report](research/round-3/submission/AMC3_Report.pdf), [LaTeX](research/round-3/submission/latex/main.tex), [Excel model](research/round-3/results/submission/Meridian_Round3_Model.xlsx) and [holdings](research/round-3/results/submission/selected_positions.csv) accompany the notebooks. The report uses pdfLaTeX. Run `python research/round-3/code/run_notebooks.py` for the analysis and `python scripts/build_documents.py round-3-report` for the document. Historical tests and their limitations are shown in the notebooks. The Round 3 website and presentation are separate from this repository update.
 
 ## Round 2 website
 
@@ -58,7 +60,9 @@ The team approved publication on 8 November 2026. The website report matches [th
 
 ## Content status
 
-This is an academic simulation. Rounds 1 and 2 are published; Round 3 is upcoming. The research uses saved inputs at each round’s cutoff. The homepage tracker updates public-price estimates using the confirmed opening holdings and Round 2 rebalance. Its calculation method and update commands are in the [tracking guide](research/tracking/README.md). Historical backtests remain separate from the challenge tracker.
+This is an academic simulation. Rounds 1 and 2 are published. The Round 3 analysis and deliverables are available for local review; they have not been submitted or published. The research uses saved inputs at each round’s cutoff. The homepage tracker updates public-price estimates using the confirmed opening holdings and Round 2 rebalance. Its calculation method and update commands are in the [tracking guide](research/tracking/README.md). Historical backtests remain separate from the challenge tracker.
+
+See the [Round 3 overview](research/round-3/readme.md) for the current recommendation, tests, uncertainty and local deliverables. Superseded proposals remain clearly identified in the research history.
 
 ## Reproducing the work
 

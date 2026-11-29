@@ -1,0 +1,701 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper]{article}
+
+% Shared report typography
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+\renewcommand*{\rmdefault}{\latofamily}\renewcommand*{\sfdefault}{\latofamily}
+\usepackage[letterspace=100]{microtype}
+\usepackage[a4paper,top=1.7cm,bottom=1.7cm,left=1.6cm,right=1.6cm,headheight=22pt,headsep=8pt]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage{todonotes}
+\usepackage{float}
+\usepackage{needspace,etoolbox}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{upquote}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{0A2233}
+\definecolor{ink}{HTML}{173242}
+\definecolor{gold}{HTML}{A59577}
+\definecolor{paper}{HTML}{F7F5EF}
+\definecolor{muted}{HTML}{59666B}
+\definecolor{line}{HTML}{D9DCD7}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=gold}
+
+\color{ink}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10.5}{13.1}}
+\renewcommand\small{\@setfontsize\small{9.5}{11.8}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{8.5}{10.6}}
+\makeatother
+\normalsize
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+
+\newcommand{\tracked}[2][100]{\textls[#1]{#2}}
+\newcommand{\ph}[1]{\textcolor{gold}{[#1]}}
+
+\titleformat{\section}
+  {\rmfamily\Large\color{navy}}
+  {\textcolor{gold}{\thesection}\hspace{0.6em}}{0pt}{}
+  [\vspace{-0.2em}{\color{gold}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\rmfamily\large\color{navy}}{\textcolor{gold}{\thesubsection}\hspace{0.5em}}{0pt}{}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\small\color{ink}\MakeUppercase}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.2em}{1.2em}
+\titlespacing*{\subsection}{0pt}{1.6em}{0.5em}
+\titlespacing*{\subsubsection}{0pt}{.6em}{.15em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\textcolor{muted}{\tracked[120]{MERIDIAN CAPITAL}}}
+\fancyhead[R]{\small\textcolor{muted}{\leftmark}}
+\fancyfoot[L]{\footnotesize\textcolor{muted}{Asset Management Challenge 2026 \,$\cdot$\, Round 3}}
+\fancyfoot[R]{\footnotesize\textcolor{navy}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gold}\leaders\hrule height \headrulewidth\hfill}}
+
+\renewcommand{\arraystretch}{1.15}
+\arrayrulecolor{line}
+\newcommand{\hd}[1]{\textcolor{navy}{\textbf{#1}}}
+\captionsetup{font={small,color=muted},labelfont={bf,color=navy},labelsep=period,skip=8pt}
+
+\newtcolorbox{callout}[1][]{
+  enhanced, breakable, colback=paper, colframe=paper,
+  borderline west={2.5pt}{0pt}{gold},
+  boxrule=0pt, arc=0pt, left=12pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\bfseries\small, coltitle=navy, #1}
+
+\lstdefinestyle{meridian}{
+  language=Python, basicstyle=\ttfamily\footnotesize\color{ink},
+  keywordstyle=\color{navy}\bfseries, commentstyle=\color{muted}\itshape,
+  stringstyle=\color{ink}, numbers=left, numberstyle=\tiny\color{muted},
+  numbersep=8pt, backgroundcolor=\color{paper}, frame=l, rulecolor=\color{gold},
+  framesep=8pt, xleftmargin=14pt, breaklines=true, showstringspaces=false,
+  columns=fullflexible, keepspaces=true}
+\lstset{style=meridian}
+
+\usepackage{tocloft}
+\renewcommand{\cftsecfont}{\rmfamily\large\color{navy}}
+\renewcommand{\cftsecpagefont}{\rmfamily\large\color{navy}}
+\renewcommand{\cftsubsecfont}{\color{ink}}
+\renewcommand{\cftsecleader}{\color{line}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{0.9em}
+\setcounter{tocdepth}{2}
+
+\definecolor{editblue}{HTML}{D9EFFF}
+\titlespacing*{\section}{0pt}{1em}{.55em}
+\titlespacing*{\subsection}{0pt}{.8em}{.3em}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=3em
+
+% Image with a placeholder box if the file is missing
+\newcommand{\fig}[2]{\IfFileExists{figures/#2}
+  {\includegraphics[width=#1]{#2}}
+  {\fcolorbox{gold}{paper}{\parbox[c][4.5cm][c]{#1}{\centering\small\color{muted}figures/\file{#2}}}}}
+
+
+\newcommand{\figurenote}[1]{\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\figuretitle}[1]{\par\smallskip{\small\bfseries\color{navy}#1\par}\nobreak\vspace{-.65em}}
+\begin{document}
+\begin{titlepage}
+\pagecolor{paper}
+\thispagestyle{empty}
+\color{navy}
+\centering
+\vspace*{0.6cm}
+
+\IfFileExists{Meridian-Capital-Official-Logo.png}
+  {\makebox[\linewidth][c]{\includegraphics[width=12.5cm]{Meridian-Capital-Official-Logo.png}}\par}
+  {{\rmfamily\fontsize{30}{36}\selectfont MERIDIAN CAPITAL\par}}
+
+\vspace{0.5cm}
+{\color{gold}\rule{3.2cm}{0.8pt}\par}
+\vspace{0.9cm}
+
+{\rmfamily\fontsize{22}{28}\selectfont Quantitative and Macro Strategies\par}
+\vspace{0.4cm}
+{\sffamily\color{muted}Tactical Deviation: Factor Investing, Macro Views \& Second-Round Performance\par}
+\vspace{0.2cm}
+{\sffamily\small\color{gold}\tracked[100]{ROUND 3 \textperiodcentered{} ASSET MANAGEMENT CHALLENGE 2026 \textperiodcentered{} REPORT}\par}
+
+\vfill
+
+\vspace{0.4cm}
+{\sffamily\large\color{navy}
+Alessia Battistella\\[3pt]
+Tze Qing Ginnie Lee\\[3pt]
+Katherine Lerner-Teves\\[3pt]
+Kyla Kaplan\\[3pt]
+Lorenzo Comi\par}
+
+\vfill
+
+{\color{gold}\rule{\textwidth}{0.4pt}\par}
+\vspace{0.3cm}
+{\sffamily\footnotesize\color{muted}
+Universit\`a della Svizzera italiana \,$\cdot$\, Financial Modeling \,$\cdot$\, Prof.\ F.\ Franzoni\\[2pt]
+29 November 2026\\[2pt]
+}
+\end{titlepage}
+\nopagecolor
+\color{ink}
+\pagenumbering{roman}
+\thispagestyle{plain}
+\begingroup
+\setlength{\parskip}{0pt}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\vfill
+{\small Prices: 27 November 2026 close. Rebalance window: 28--29 November 2026.\\
+Trade date: 28 November 2026. All amounts and returns are in USD.}
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+
+
+
+
+\section*{Introduction}
+We allocate 20\% of NAV to the new Round 3 strategies: 12\% to momentum--profitability stocks, 5\% to short US Treasuries (SHY) and 3\% to gold (GLD). Kroger and Hormel remain unchanged; Adobe falls to about 3.5\%, HPQ is reduced to 63,763 shares, and BMY and XOM are closed. The remaining funding comes from proportional sales of the six SAA ETFs. Our original SAA remains the benchmark.
+
+The resulting portfolio combines a 58.77\% ETF core, 21.17\% in retained Round 2 stocks and 20\% in the new strategies. Economic NAV is \$96,482,817.11. We assess the funded portfolio against SAA using Sharpe and joint tracking error (TE). Monthly-data TE is 3.78\%; daily estimates, short-history stress checks and adverse scenarios determine how much risk we take.
+
+\section{Performance of the Second Round}
+\label{sec:performance}
+\subsection{Return, Volatility and Sharpe Ratio}
+From the 6 November close to the 27 November close, NAV fell from \$97,115,068.58 to \$96,482,817.11: a loss of 0.651\%, or \$632,251. Annualised volatility was 10.35\% and Sharpe was -1.48. We calculate both from 14 daily returns, using a daily one-month US Treasury proxy for the risk-free rate:
+\[
+SR=\sqrt{252}\,\frac{\overline{r_p-r_f}}{s(r_p-r_f)}.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+\hd{6--27 November} & \hd{Portfolio} & \hd{SAA alone}\\\midrule
+Return & -0.651\% & -1.994\%\\
+Closing NAV, USD & 96,482,817 & 95,178,412\\
+Annualised realised volatility & 10.35\% & 12.23\%\\
+Annualised realised Sharpe & -1.48 & -3.24\\
+Maximum drawdown & -3.95\% & -4.63\%\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{Contribution of the Tactical Deviation}
+Investing the original SAA target weights at the same opening NAV and holding them unchanged would have lost 1.994\%. Our tactical deviation therefore adds 1.343 percentage points, or about \$1.30m. The six stocks gain 2.04\% and contribute 0.678 point; holding less of the ETF core saves another 0.665 point, mainly through lower DBC exposure. Realised annual TE is 6.54\%.
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\node[anchor=west] at (0,3.45) {Round 2 NAV, USD million};
+\draw[line] (0,0.0000)--(15.6,0.0000);
+\node[anchor=east,text=muted] at (-.18,0.0000) {92};
+\draw[line] (0,0.8857)--(15.6,0.8857);
+\node[anchor=east,text=muted] at (-.18,0.8857) {94};
+\draw[line] (0,1.7714)--(15.6,1.7714);
+\node[anchor=east,text=muted] at (-.18,1.7714) {96};
+\draw[line] (0,2.6571)--(15.6,2.6571);
+\node[anchor=east,text=muted] at (-.18,2.6571) {98};
+\draw[navy,line width=1.15pt] plot coordinates {(0.0000,2.2652) (1.1143,2.3710) (2.2286,2.3071) (3.3429,2.5463) (4.4571,2.5038) (5.5714,2.6555) (6.6857,2.3461) (7.8000,2.0900) (8.9143,1.6303) (10.0286,1.2390) (11.1429,0.9391) (12.2571,1.3125) (13.3714,1.5465) (14.4857,1.7345) (15.6000,1.9852)};
+\draw[gold,line width=1.15pt] plot coordinates {(0.0000,2.2652) (1.1143,2.3958) (2.2286,2.2181) (3.3429,2.4652) (4.4571,2.3917) (5.5714,2.3081) (6.6857,1.8029) (7.8000,1.6430) (8.9143,1.3116) (10.0286,1.0598) (11.1429,0.4667) (12.2571,1.0367) (13.3714,0.9375) (14.4857,1.0299) (15.6000,1.4076)};
+\node[anchor=north,text=muted] at (0.0000,-.1) {6 Nov};
+\node[anchor=north,text=muted] at (5.5714,-.1) {13 Nov};
+\node[anchor=north,text=muted] at (11.1429,-.1) {20 Nov};
+\node[anchor=north,text=muted] at (15.6000,-.1) {27 Nov};
+\draw[navy,line width=1.4pt] (0,-.72)--(0.5,-.72);\node[anchor=west] at (0.65,-.72) {Portfolio};
+\draw[gold,line width=1.4pt] (6.1,-.72)--(6.6,-.72);\node[anchor=west] at (6.75,-.72) {Original SAA, reset on 6 November};
+\end{tikzpicture}\end{center}
+\figurenote{Recorded holdings, closing prices and earned distributions. SAA target weights are reset on 6 November, then held. The notebook also retains an original-held-SAA control. Round 2 Sharpe uses the daily Treasury proxy; Round 3 replays use the preceding completed monthly proxy. Fourteen observations make the realised risk estimates sensitive to individual days.}
+
+\clearpage
+\subsection{Performance Attribution}
+Position-level attribution uses $P\&L_i=q_i(P_{i,27\,Nov}-P_{i,6\,Nov}+D_i)$. Dividing by opening NAV gives the contribution to portfolio return. The last column uses $(w_i-w_{SAA,i})r_i$ to show the contribution against SAA. KR and XOM earned \$0.39 and \$1.07 per share in dividends. We recognise these on the ex-date.
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+\hd{Position} & \hd{Entry NAV} & \hd{Return} & \hd{P\&L, USD} & \hd{Contribution, pp} & \hd{vs SAA, pp}\\\midrule
+SPY & 17.39\% & -0.95\% & -160,059 & -0.165 & +0.082\\
+EEMV & 6.44\% & -0.59\% & -36,784 & -0.038 & +0.019\\
+DBC & 17.97\% & -6.31\% & -1,100,894 & -1.134 & +0.567\\
+SCHD & 2.19\% & 1.42\% & 30,190 & +0.031 & -0.016\\
+VGSH & 3.33\% & -0.03\% & -1,119 & -0.001 & +0.001\\
+STIP & 19.35\% & -0.12\% & -22,440 & -0.023 & +0.012\\
+ADBE & 4.65\% & -1.88\% & -85,081 & -0.088 & -0.088\\
+KR & 8.10\% & 3.03\% & 238,241 & +0.245 & +0.245\\
+HRL & 6.90\% & 3.51\% & 234,979 & +0.242 & +0.242\\
+BMY & 6.33\% & -1.64\% & -100,984 & -0.104 & -0.104\\
+XOM & 3.62\% & -2.79\% & -97,949 & -0.101 & -0.101\\
+HPQ & 3.73\% & 12.97\% & 469,648 & +0.484 & +0.484\\
+Total & 100.00\% & -0.651\% & -632,251 & -0.651 & +1.343\\
+\bottomrule\end{tabular}\end{center}
+
+
+\begin{center}\begin{tikzpicture}[x=7.3cm,y=.52cm,font=\sffamily\small]
+\node[anchor=west,text=ink] at (-1.16,12.1) {P\&L contribution, USD million};
+\draw[line] (0,-.5)--(0,11.6);
+\node[anchor=east] at (-1.16,11) {SPY};
+\fill[navy] (0,10.7) rectangle (-0.16006,11.3);
+\node[anchor=west] at (.55,11) {-0.160};
+\node[anchor=east] at (-1.16,10) {EEMV};
+\fill[navy] (0,9.7) rectangle (-0.03678,10.3);
+\node[anchor=west] at (.55,10) {-0.037};
+\node[anchor=east] at (-1.16,9) {DBC};
+\fill[navy] (0,8.7) rectangle (-1.10089,9.3);
+\node[anchor=west] at (.55,9) {-1.101};
+\node[anchor=east] at (-1.16,8) {SCHD};
+\fill[gold] (0,7.7) rectangle (0.03019,8.3);
+\node[anchor=west] at (.55,8) {+0.030};
+\node[anchor=east] at (-1.16,7) {VGSH};
+\fill[navy] (0,6.7) rectangle (-0.00112,7.3);
+\node[anchor=west] at (.55,7) {-0.001};
+\node[anchor=east] at (-1.16,6) {STIP};
+\fill[navy] (0,5.7) rectangle (-0.02244,6.3);
+\node[anchor=west] at (.55,6) {-0.022};
+\node[anchor=east] at (-1.16,5) {ADBE};
+\fill[navy] (0,4.7) rectangle (-0.08508,5.3);
+\node[anchor=west] at (.55,5) {-0.085};
+\node[anchor=east] at (-1.16,4) {KR};
+\fill[gold] (0,3.7) rectangle (0.23824,4.3);
+\node[anchor=west] at (.55,4) {+0.238};
+\node[anchor=east] at (-1.16,3) {HRL};
+\fill[gold] (0,2.7) rectangle (0.23498,3.3);
+\node[anchor=west] at (.55,3) {+0.235};
+\node[anchor=east] at (-1.16,2) {BMY};
+\fill[navy] (0,1.7) rectangle (-0.10098,2.3);
+\node[anchor=west] at (.55,2) {-0.101};
+\node[anchor=east] at (-1.16,1) {XOM};
+\fill[navy] (0,0.7) rectangle (-0.09795,1.3);
+\node[anchor=west] at (.55,1) {-0.098};
+\node[anchor=east] at (-1.16,0) {HPQ};
+\fill[gold] (0,-0.3) rectangle (0.46965,0.3);
+\node[anchor=west] at (.55,0) {+0.470};
+\draw[muted] (-1.1,-.65)--(.5,-.65);
+\draw[muted] (-1,-.65)--(-1,-.77);\node[anchor=north,text=muted] at (-1,-.88) {-1.0};
+\draw[muted] (-.5,-.65)--(-.5,-.77);\node[anchor=north,text=muted] at (-.5,-.88) {-0.5};
+\draw[muted] (0,-.65)--(0,-.77);\node[anchor=north,text=muted] at (0,-.88) {0.0};
+\draw[muted] (.5,-.65)--(.5,-.77);\node[anchor=north,text=muted] at (.5,-.88) {+0.5};
+\end{tikzpicture}\end{center}
+DBC lost \$1.10m, more than the portfolio's net loss. SPY, BMY, XOM and Adobe each detracted between \$85k and \$160k. HPQ, KR and HRL together earned about \$943k: \$469,648, \$238,241 and \$234,979 respectively. Those gains explain the stock basket's positive contribution.
+
+NAV reached its low of about \$94.12m on 20 November, then recovered about 2.5\% over the last four sessions. The maximum drawdown was 3.95\%, from the 13 November peak. Realised TE of 6.54\% exceeded the 5\% ex-ante design ceiling and the monthly estimate of 3.92\%. This experience motivates the additional daily-risk and short-history checks used to size Round 3.
+
+
+\clearpage
+\subsection{Second-Round Stocks: Catalysts and Decisions}
+The decisions below compare each catalyst with our Round 2 valuation and the 27 November close. Pending December results support retaining KR, HRL and a smaller Adobe position. Completed catalysts, valuation headroom and exposure already held elsewhere determine the reductions.
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}lXrrll@{}}\toprule
+\hd{Stock} & \hd{Catalyst status} & \hd{Price} & \hd{Reference} & \hd{Method} & \hd{Decision}\\\midrule
+ADBE & 9 Dec results: pending & 234.79 & 271.00 & Cash flow & Trim to 14,382\\
+KR & 3 Dec results: pending & 69.36 & 78.00 & EPS $\times$ P/E & Keep 116,215\\
+HRL & 3 Dec outlook: pending & 22.72 & 25.16 & EPS $\times$ P/E & Keep 305,167\\
+BMY & Lupus readout: mixed & 61.12 & 65.50 & Cash flow & Close 99,004\\
+XOM & Uaru startup: occurred & 160.18 & 180.00 & EPS $\times$ P/E & Close 21,201\\
+HPQ & 24 Nov results: occurred & 32.15 & 32.13 & EPS $\times$ P/E & Retain 63,763\\
+\bottomrule\end{tabularx}\end{center}
+
+\figurenote{Reference values use the Round 2 earnings and cash-flow models. The dividend scenario uses $V=D_0(1+g)/(k-g)$, with annual dividend $D_0$, equity discount rate $k$ and assumed perpetual growth $g=2\%$.}
+
+\subsubsection*{ADBE -- Adobe Inc.}
+Results and initial FY2027 guidance are due on 9 December. Adobe fell 1.9\% in Round 2. Our Round 2 cash-flow estimate is about \$271 under the base assumptions, but higher discount rates reduce that cushion. We keep 14,382 shares, about 3.5\% of NAV. This retains the earnings catalyst while reducing our exposure to AI competition and overlap with the new technology stocks.
+\subsubsection*{KR -- The Kroger Co.}
+Results on 3 December are still ahead. Kroger gained about 3.0\%, including its dividend. We keep all 116,215 shares for this catalyst and grocery demand's resilience if growth weakens. The Round 2 \$78 earnings value still offers upside, although our discount-rate sensitivity puts cash value near \$67, below the \$69.36 close. Our retention case is the pending operating update and the earnings valuation; the discount-rate check leaves little cash-value cushion.
+\subsubsection*{HRL -- Hormel Foods}
+Results and the FY2027 outlook are due on 3 December. Hormel gained 3.5\%, and we keep our 305,167 shares for the update on its recovery. Brakebush integration, acquisition debt and input costs remain risks. Our saved 2\% dividend-growth scenario values HRL at \$26.41; adding one point to the equity discount rate lowers it to \$21.63, below the close. Kroger and Hormel together account for 15.54\% of NAV and report on the same day, making that date a substantial risk for the portfolio.
+\subsubsection*{BMY -- Bristol Myers Squibb}
+One Sotyktu lupus trial met its primary endpoint and the other did not. Milvexian and ASH could still bring news. We close BMY because the Round 2 cash value of \$65.50 leaves little upside from \$61.12, with the cash estimate falling to \$55.72 when the equity discount rate rises one percentage point. We accept that we may miss positive pipeline news.
+\subsubsection*{XOM -- Exxon Mobil}
+Uaru started production on 16 November. Exxon still lost about 2.8\%, including its dividend, and we have no confirmed date for the remaining corporate-plan update. We close XOM: the dated catalyst has occurred, the \$10 normalised EPS / 18x P/E case is sensitive to the oil cycle and a one-third shrinkage of market beta towards 1 gives a cash value near \$147, and DBC already gives us substantial commodity exposure.
+\subsubsection*{HPQ -- HP Inc.}
+The 24 November results and FY2027 outlook have occurred. The holding gained 13.0\% and reached our \$32.13 earnings value. FY2027 free-cash-flow guidance of \$2.9--3.1bn is below FY2026's \$3.33bn. We retain 63,763 shares, about half the position, and sell 63,513. The cash-value sensitivity also falls to \$30.61 with a one-point higher equity rate. The smaller holding retains exposure to PC demand and cash generation.
+
+
+\clearpage
+
+\section{Quantitative Strategy}
+\label{sec:quant}
+\subsection{Factor and Economic Rationale}
+We combine 12--1 month momentum with trailing return on assets (ROA). Momentum captures the gradual incorporation of news into prices; profitability adds information about operating performance. We expect earnings trends and investor underreaction to remain relevant over the coming weeks. Combining the ranks gives both signals equal influence without allowing their different units to determine the result.
+
+The source of a momentum premium can be behavioural: slow reactions to news followed by trend chasing. Persistent profitability can reflect durable products, customer relationships or cost advantages. It can also compensate investors for risks that accounting ratios miss. ROA adds a profitability discipline to price strength. It captures one part of the academic Quality Minus Junk factor, whose other components include growth and safety.
+
+\subsection{Bloomberg Screen and Formula}
+\figuretitle{From the investable universe to 26 holdings}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth]
+\node[draw=line,fill=paper,text width=15.2cm,minimum height=.9cm,align=center,inner xsep=8pt,inner ysep=8pt] (u) at (7.8,3.7)
+{\textbf{Active Russell 1000 stocks} \quad Financials excluded before ranking};
+\node[draw=line,fill=paper,text width=6.9cm,minimum height=1.65cm,align=center,inner xsep=8pt,inner ysep=8pt] (q) at (3.8,1.9)
+{\textbf{Profitability}\\ROA, latest twelve months\\Convert to percentile rank};
+\node[draw=line,fill=paper,text width=6.9cm,minimum height=1.65cm,align=center,inner xsep=8pt,inner ysep=8pt] (m) at (11.8,1.9)
+{\textbf{Momentum}\\12-month return, excluding latest month\\Convert to percentile rank};
+\node[draw=gold,fill=paper,text width=15.2cm,minimum height=1.3cm,align=center,inner xsep=8pt,inner ysep=8pt] (s) at (7.8,0)
+{\textbf{Average the two ranks equally; re-rank the result and keep $\mathrm{EXP8}\ge98$}\\
+\textbf{26 stocks} $\longrightarrow$ 12\% of NAV, approximately 0.462\% each};
+\draw[->,navy,shorten <=2pt,shorten >=2pt] (u.south -| q.north)--(q.north);
+\draw[->,navy,shorten <=2pt,shorten >=2pt] (u.south -| m.north)--(m.north);
+\draw[->,navy,shorten <=2pt,shorten >=2pt] (q.south)--(s.north -| q.south);
+\draw[->,navy,shorten <=2pt,shorten >=2pt] (m.south)--(s.north -| m.south);
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\figuretitle{FORM expressions used in Bloomberg}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{8.0cm}X@{}}\toprule
+\hd{Line}&\hd{Exact expression}&\hd{Role}\\\midrule
+EXP1&\lstinline[upquote=true,basicstyle=\ttfamily\small]!RETURN_ON_ASSET(FUND_PER='LTM')!&Trailing profitability\\
+EXP2&\file{PERCENTILERANK(EXP1,N,Y,Y,100)}&Higher ROA ranks higher\\
+EXP3&\lstinline[upquote=true,basicstyle=\ttfamily\small]!TOTAL_RETURN(CALC_INTERVAL='1Y')!&12-month total return, in \%\\
+EXP4&\lstinline[upquote=true,basicstyle=\ttfamily\small]!TOTAL_RETURN(CALC_INTERVAL='1M')!&Latest month, in \%\\
+EXP5&\file{(1+EXP3/100)/(1+EXP4/100)-1}&Remove latest month geometrically\\
+EXP6&\file{PERCENTILERANK(EXP5,N,Y,Y,100)}&Higher momentum ranks higher\\
+EXP7&\file{(EXP2+EXP6)/2}&Equal average of the two ranks\\
+EXP8&\file{PERCENTILERANK(EXP7,N,Y,Y,100)}&Final composite rank, 0--100\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{EQS criterion:} $\mathrm{EXP8}\ge98$, after the universe and sector filters. Percentile ties allow more than exactly 2\% of the universe to pass. All 26 holdings come from the 27 November MQ export. Equal weights and monthly reconstitution are used in EQBT; we buy once and freeze quantities for the challenge. There is no separate liquidity threshold beyond the active Russell 1000 universe.
+\figurenote{Bloomberg exports: \file{eqs_mq_001_holdings_2026-11-27.xlsx} (holdings) and \file{eqbt_001_MomentumAndQuality.xlsx} (rule history).}
+
+\textbf{Why these construction choices?} Equal signal weights keep the rule transparent. The upper-tail cutoff produces a 26-name basket without concentrating the allocation in a handful of extreme winners. We use equal security weights because we have no reliable company-level alpha forecasts for fine-tuning them. At 0.462\% of NAV, a 50\% loss in one stock costs about 0.23\% of NAV; a sector reversal can affect many names together.
+
+\textbf{Concentration.} Fifteen names are technology companies, representing 6.9\% of total NAV; four are energy, two materials, three healthcare and two consumer companies. Technology exposure overlaps with Adobe and SPY. ROA can reflect one-off earnings or an accounting cycle, and the screen does not establish that every selected stock is cheap.
+
+\clearpage
+
+\subsection{Backtest and Signal Comparisons}
+The matching Bloomberg EQBT history covers 240 months, November 2006--October 2026, with monthly equal weights and Russell 1000 (RIY) as benchmark. Bloomberg reapplies the screen each month. The export provides aggregate returns, limiting our independent audit of historical constituents and fundamental timestamps. Returns are gross of costs, consistent with the challenge's zero-fee implementation.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+\hd{Nov 2006--Oct 2026} & \hd{MQ strategy} & \hd{Russell 1000}\\\midrule
+Annual arithmetic mean return & 11.72\% & 11.63\%\\
+Compound annual growth & 9.66\% & 10.92\%\\
+Annualised volatility & 22.05\% & 15.58\%\\
+Sharpe & 0.461 & 0.647\\
+Maximum drawdown & -58.16\% & -51.11\%\\
+One-month 5\% Gaussian VaR & 10.47\% & 7.40\%\\
+Beta against Russell 1000 & 1.134 & 1.000\\
+Annual TE against Russell 1000 & 13.35\% & 0.00\%\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\node[anchor=west] at (0,3.42) {Growth of USD 1 in the monthly EQBT model, logarithmic scale};
+\draw[line] (0,0.5372)--(15.6,0.5372);\node[anchor=east,text=muted] at (-.18,0.5372) {0.5};
+\draw[line] (0,1.0743)--(15.6,1.0743);\node[anchor=east,text=muted] at (-.18,1.0743) {1};
+\draw[line] (0,1.6115)--(15.6,1.6115);\node[anchor=east,text=muted] at (-.18,1.6115) {2};
+\draw[line] (0,2.1486)--(15.6,2.1486);\node[anchor=east,text=muted] at (-.18,2.1486) {4};
+\draw[line] (0,2.6858)--(15.6,2.6858);\node[anchor=east,text=muted] at (-.18,2.6858) {8};
+\draw[navy,line width=1.05pt] plot coordinates {(0.0000,1.0743) (0.0650,1.1018) (0.1300,1.0845) (0.1950,1.1174) (0.2600,1.1100) (0.3250,1.1345) (0.3900,1.1440) (0.4550,1.1656) (0.5200,1.1414) (0.5850,1.1482) (0.6500,1.1597) (0.7150,1.2104) (0.7800,1.2567) (0.8450,1.2195) (0.9100,1.2293) (0.9750,1.0978) (1.0400,1.1184) (1.1050,1.0909) (1.1700,1.1625) (1.2350,1.2136) (1.3000,1.2051) (1.3650,1.1520) (1.4300,1.1051) (1.4950,0.9252) (1.5600,0.7519) (1.6250,0.6583) (1.6900,0.6656) (1.7550,0.6435) (1.8200,0.5814) (1.8850,0.6261) (1.9500,0.6351) (2.0150,0.6361) (2.0800,0.6648) (2.1450,0.6943) (2.2100,0.7184) (2.2750,0.7678) (2.3400,0.7366) (2.4050,0.7856) (2.4700,0.8245) (2.5350,0.7824) (2.6000,0.8429) (2.6650,0.9144) (2.7300,0.9142) (2.7950,0.8698) (2.8600,0.8114) (2.9250,0.8523) (2.9900,0.8357) (3.0550,0.9361) (3.1200,0.9830) (3.1850,1.0442) (3.2500,1.0733) (3.3150,1.0742) (3.3800,1.1268) (3.4450,1.1414) (3.5100,1.1569) (3.5750,1.1635) (3.6400,1.1627) (3.7050,1.1404) (3.7700,1.0494) (3.8350,0.9359) (3.9000,1.0394) (3.9650,1.0046) (4.0300,0.9793) (4.0950,1.0381) (4.1600,1.0946) (4.2250,1.1370) (4.2900,1.1393) (4.3550,1.0663) (4.4200,1.0574) (4.4850,1.0647) (4.5500,1.0799) (4.6150,1.0904) (4.6800,1.0653) (4.7450,1.0811) (4.8100,1.0676) (4.8750,1.1121) (4.9400,1.1213) (5.0050,1.1621) (5.0700,1.1638) (5.1350,1.1842) (5.2000,1.1582) (5.2650,1.2292) (5.3300,1.2147) (5.3950,1.2666) (5.4600,1.2997) (5.5250,1.3325) (5.5900,1.3646) (5.6550,1.3356) (5.7200,1.3905) (5.7850,1.3655) (5.8500,1.3474) (5.9150,1.3846) (5.9800,1.4096) (6.0450,1.4085) (6.1100,1.4394) (6.1750,1.4278) (6.2400,1.4287) (6.3050,1.4553) (6.3700,1.4398) (6.4350,1.4401) (6.5000,1.4826) (6.5650,1.4938) (6.6300,1.4643) (6.6950,1.4837) (6.7600,1.4838) (6.8250,1.5141) (6.8900,1.4689) (6.9550,1.4539) (7.0200,1.4864) (7.0850,1.5003) (7.1500,1.4839) (7.2150,1.4451) (7.2800,1.4552) (7.3450,1.4977) (7.4100,1.4792) (7.4750,1.4795) (7.5400,1.4867) (7.6050,1.5171) (7.6700,1.5157) (7.7350,1.5227) (7.8000,1.5041) (7.8650,1.5490) (7.9300,1.5557) (7.9950,1.5839) (8.0600,1.6266) (8.1250,1.6422) (8.1900,1.6546) (8.2550,1.7026) (8.3200,1.6816) (8.3850,1.7220) (8.4500,1.7403) (8.5150,1.7546) (8.5800,1.8239) (8.6450,1.8439) (8.7100,1.8174) (8.7750,1.8655) (8.8400,1.8436) (8.9050,1.8361) (8.9700,1.8272) (9.0350,1.8810) (9.1000,1.8882) (9.1650,1.8791) (9.2300,1.9509) (9.2950,1.9513) (9.3600,1.8352) (9.4250,1.8442) (9.4900,1.7829) (9.5550,1.8432) (9.6200,1.8843) (9.6850,1.9003) (9.7500,1.9277) (9.8150,1.8722) (9.8800,1.9159) (9.9450,1.9489) (10.0100,1.9265) (10.0750,1.9026) (10.1400,1.8913) (10.2050,1.9370) (10.2700,1.9563) (10.3350,1.9703) (10.4000,1.9098) (10.4650,1.8124) (10.5300,1.9042) (10.5950,1.9857) (10.6600,2.0099) (10.7250,2.0669) (10.7900,2.1236) (10.8550,2.1166) (10.9200,2.1198) (10.9850,2.1616) (11.0500,2.2018) (11.1150,2.2054) (11.1800,2.2249) (11.2450,2.2201) (11.3100,2.2440) (11.3750,2.2327) (11.4400,2.2573) (11.5050,2.2728) (11.5700,2.3155) (11.6350,2.2502) (11.7000,2.2943) (11.7650,2.2775) (11.8300,2.2767) (11.8950,2.1640) (11.9600,2.1487) (12.0250,2.1651) (12.0900,2.1020) (12.1550,2.1020) (12.2200,1.9790) (12.2850,2.0589) (12.3500,2.0698) (12.4150,2.0038) (12.4800,2.1263) (12.5450,2.1502) (12.6100,2.0750) (12.6750,2.1063) (12.7400,2.0673) (12.8050,2.0710) (12.8700,2.0468) (12.9350,2.0403) (13.0000,2.1228) (13.0650,2.1355) (13.1300,2.1287) (13.1950,2.0658) (13.2600,2.0291) (13.3250,2.1188) (13.3900,2.1777) (13.4550,2.2089) (13.5200,2.2952) (13.5850,2.3371) (13.6500,2.2678) (13.7150,2.3214) (13.7800,2.3304) (13.8450,2.3308) (13.9100,2.3269) (13.9750,2.3606) (14.0400,2.3239) (14.1050,2.4349) (14.1700,2.3796) (14.2350,2.4176) (14.3000,2.3738) (14.3650,2.3051) (14.4300,2.3267) (14.4950,2.3719) (14.5600,2.3865) (14.6250,2.3636) (14.6900,2.3851) (14.7550,2.4470) (14.8200,2.4328) (14.8850,2.4321) (14.9500,2.4406) (15.0150,2.5188) (15.0800,2.5499) (15.1450,2.4852) (15.2100,2.6505) (15.2750,2.7055) (15.3400,2.7807) (15.4050,2.6114) (15.4700,2.5997) (15.5350,2.6452) (15.6000,2.5035)};
+\draw[gold,line width=1.05pt] plot coordinates {(0.0000,1.0743) (0.0650,1.0906) (0.1300,1.1004) (0.1950,1.1152) (0.2600,1.1017) (0.3250,1.1097) (0.3900,1.1416) (0.4550,1.1690) (0.5200,1.1541) (0.5850,1.1297) (0.6500,1.1401) (0.7150,1.1691) (0.7800,1.1825) (0.8450,1.1493) (0.9100,1.1441) (0.9750,1.0962) (1.0400,1.0722) (1.1050,1.0669) (1.1700,1.1052) (1.2350,1.1193) (1.3000,1.0520) (1.3650,1.0430) (1.4300,1.0536) (1.4950,0.9759) (1.5600,0.8272) (1.6250,0.7662) (1.6900,0.7785) (1.7550,0.7125) (1.8200,0.6279) (1.8850,0.6929) (1.9500,0.7676) (2.0150,0.8093) (2.0800,0.8112) (2.1450,0.8681) (2.2100,0.8958) (2.2750,0.9266) (2.3400,0.9093) (2.4050,0.9535) (2.4700,0.9721) (2.5350,0.9437) (2.6000,0.9688) (2.6650,1.0150) (2.7300,1.0292) (2.7950,0.9652) (2.8600,0.9208) (2.9250,0.9729) (2.9900,0.9374) (3.0550,1.0055) (3.1200,1.0351) (3.1850,1.0376) (3.2500,1.0877) (3.3150,1.1061) (3.3800,1.1326) (3.4450,1.1346) (3.5100,1.1576) (3.5750,1.1492) (3.6400,1.1355) (3.7050,1.1185) (3.7700,1.0726) (3.8350,1.0125) (3.9000,1.0948) (3.9650,1.0928) (4.0300,1.0992) (4.0950,1.1361) (4.1600,1.1694) (4.2250,1.1933) (4.2900,1.1888) (4.3550,1.1396) (4.4200,1.1687) (4.4850,1.1779) (4.5500,1.1964) (4.6150,1.2161) (4.6800,1.2029) (4.7450,1.2091) (4.8100,1.2171) (4.8750,1.2580) (4.9400,1.2683) (5.0050,1.2977) (5.0700,1.3116) (5.1350,1.3287) (5.2000,1.3181) (5.2650,1.3585) (5.3300,1.3368) (5.3950,1.3634) (5.4600,1.3968) (5.5250,1.4182) (5.5900,1.4388) (5.6550,1.4137) (5.7200,1.4496) (5.7850,1.4545) (5.8500,1.4582) (5.9150,1.4758) (5.9800,1.4932) (6.0450,1.4806) (6.1100,1.5119) (6.1750,1.4982) (6.2400,1.5169) (6.3050,1.5370) (6.3700,1.5352) (6.4350,1.5136) (6.5000,1.5571) (6.5650,1.5474) (6.6300,1.5529) (6.6950,1.5629) (6.7600,1.5483) (6.8250,1.5631) (6.8900,1.5150) (6.9550,1.4934) (7.0200,1.5537) (7.0850,1.5563) (7.1500,1.5422) (7.2150,1.4993) (7.2800,1.4990) (7.3450,1.5512) (7.4100,1.5554) (7.4750,1.5689) (7.5400,1.5706) (7.6050,1.5996) (7.6700,1.6006) (7.7350,1.6012) (7.8000,1.5860) (7.8650,1.6159) (7.9300,1.6303) (7.9950,1.6457) (8.0600,1.6752) (8.1250,1.6756) (8.1900,1.6838) (8.2550,1.6936) (8.3200,1.6990) (8.3850,1.7142) (8.4500,1.7166) (8.5150,1.7330) (8.5800,1.7505) (8.6450,1.7738) (8.7100,1.7823) (8.7750,1.8238) (8.8400,1.7948) (8.9050,1.7770) (8.9700,1.7796) (9.0350,1.7991) (9.1000,1.8041) (9.1650,1.8304) (9.2300,1.8567) (9.2950,1.8596) (9.3600,1.8027) (9.4250,1.8183) (9.4900,1.7443) (9.5550,1.8067) (9.6200,1.8325) (9.6850,1.8459) (9.7500,1.8765) (9.8150,1.8255) (9.8800,1.8781) (9.9450,1.8900) (10.0100,1.8757) (10.0750,1.8890) (10.1400,1.9053) (10.2050,1.9340) (10.2700,1.9560) (10.3350,1.9568) (10.4000,1.8908) (10.4650,1.7809) (10.5300,1.8771) (10.5950,1.9170) (10.6600,1.9339) (10.7250,1.9780) (10.7900,2.0329) (10.8550,2.0041) (10.9200,1.9851) (10.9850,2.0714) (11.0500,2.1035) (11.1150,2.0970) (11.1800,2.1191) (11.2450,2.1479) (11.3100,2.1886) (11.3750,2.1922) (11.4400,2.2114) (11.5050,2.2273) (11.5700,2.2494) (11.6350,2.2130) (11.7000,2.2650) (11.7650,2.2545) (11.8300,2.2852) (11.8950,2.2403) (11.9600,2.2187) (12.0250,2.2444) (12.0900,2.1721) (12.1550,2.1709) (12.2200,2.1031) (12.2850,2.1721) (12.3500,2.1418) (12.4150,2.0665) (12.4800,2.1263) (12.5450,2.1671) (12.6100,2.1206) (12.6750,2.1709) (12.7400,2.1522) (12.8050,2.1763) (12.8700,2.1858) (12.9350,2.1894) (13.0000,2.2401) (13.0650,2.2663) (13.1300,2.2526) (13.1950,2.2153) (13.2600,2.1964) (13.3250,2.2655) (13.3900,2.3028) (13.4550,2.3135) (13.5200,2.3543) (13.5850,2.3787) (13.6500,2.3450) (13.7150,2.3807) (13.7800,2.4059) (13.8450,2.4171) (13.9100,2.4353) (13.9750,2.4517) (14.0400,2.4462) (14.1050,2.4946) (14.1700,2.4726) (14.2350,2.4969) (14.3000,2.4832) (14.3650,2.4370) (14.4300,2.4324) (14.4950,2.4803) (14.5600,2.5186) (14.6250,2.5356) (14.6900,2.5518) (14.7550,2.5781) (14.8200,2.5947) (14.8850,2.5965) (14.9500,2.5966) (15.0150,2.6071) (15.0800,2.6029) (15.1450,2.5634) (15.2100,2.6380) (15.2750,2.6765) (15.3400,2.6726) (15.4050,2.6698) (15.4700,2.6914) (15.5350,2.6864) (15.6000,2.6810)};
+\node[anchor=north,text=muted] at (0.0000,-.08) {Oct 2006};
+\node[anchor=north,text=muted] at (7.1500,-.08) {2016};
+\node[anchor=north,text=muted] at (15.6000,-.08) {Oct 2026};
+\draw[navy,line width=1.4pt] (0,-.65)--(0.5,-.65);\node[anchor=west] at (0.65,-.65) {Momentum + ROA};
+\draw[gold,line width=1.4pt] (6.1,-.65)--(6.6,-.65);\node[anchor=west] at (6.75,-.65) {Russell 1000};
+\end{tikzpicture}\end{center}
+\figuretitle{Sharpe by signal: the same 240 monthly returns}
+\begin{center}
+\begin{tikzpicture}[x=13.8cm,y=.40cm,font=\sffamily\footnotesize]
+\draw[muted,dashed] (.647,-.6)--(.647,4.5);
+\node[anchor=south east,text=muted] at (.647,4.55) {Russell 1000: 0.647};
+\node[anchor=east] at (-.015,4) {Momentum + ROA};
+\fill[navy] (0,3.73) rectangle (0.4612,4.27);
+\node[anchor=west] at (0.4732,4) {0.461};
+\node[anchor=east] at (-.015,3) {Momentum};
+\fill[gold] (0,2.73) rectangle (0.5580,3.27);
+\node[anchor=west] at (0.5700,3) {0.558};
+\node[anchor=east] at (-.015,2) {ROA};
+\fill[gold] (0,1.73) rectangle (0.5658,2.27);
+\node[anchor=west] at (0.5778,2) {0.566};
+\node[anchor=east] at (-.015,1) {Low volatility};
+\fill[gold] (0,0.73) rectangle (0.6670,1.27);
+\node[anchor=west] at (0.6790,1) {0.667};
+\node[anchor=east] at (-.015,0) {Value + momentum + ROA};
+\fill[gold] (0,-0.27) rectangle (0.4519,0.27);
+\node[anchor=west] at (0.4639,0) {0.452};
+
+\draw[muted] (0,-.65)--(.72,-.65);
+\draw[muted] (0,-.65)--(0,-.8);\node[anchor=north,text=muted] at (0,-.95) {0.0};
+\draw[muted] (.2,-.65)--(.2,-.8);\node[anchor=north,text=muted] at (.2,-.95) {0.2};
+\draw[muted] (.4,-.65)--(.4,-.8);\node[anchor=north,text=muted] at (.4,-.95) {0.4};
+\draw[muted] (.6,-.65)--(.6,-.8);\node[anchor=north,text=muted] at (.6,-.95) {0.6};
+\end{tikzpicture}\end{center}
+\figurenote{Same 240-month period. MQ is the selected two-signal rule; the other rules are comparisons. These are standalone equity strategies, so their benchmark here is Russell 1000. Full funded portfolios are compared with SAA on the next page.}
+
+\textbf{Validation and risk.} MQ Sharpe is 0.351 before 2016, 0.545 from 2016 and 0.259 since 2021; Russell earns 0.451, 0.820 and 0.709. Annual regression alpha is -1.26\% (serial-correlation-robust $t=-0.44$). September 2008 and July 2026 losses of 20.72\% and 19.62\% illustrate reversal risk. Low volatility leads the full-sample signal comparison, but its Sharpe falls to 0.318 since 2021, versus Russell's 0.709. We retain MQ for the joint price-trend and operating-performance case over December; the evidence supports limiting its capital.
+
+\textbf{Allowance for estimation and selection bias.} Halving the backtested Sharpe gives 0.231; a 75\% haircut gives 0.115. These are sensitivity assumptions. We size the position using joint portfolio risk: a 12\% allocation passes our additional short-history guard, while 14\% and 16\% exceed it.
+
+\clearpage
+
+\subsection{Frozen Holding-Period Tests}
+The remaining holding period has 19 trading sessions after the 27 November close, ending at the 24 December market close. Each replay buys once and freezes quantities. Dividends remain cash or receivables; split and stock-distribution conversions are adjusted automatically. SAA uses the same dates and accounting, with its original weights invested once at each start and then allowed to drift.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+\hd{Frozen 19-session sample} & \hd{Windows} & \hd{Return wins} & \hd{Sharpe wins} & \hd{Mean active}\\\midrule
+All overlapping & 327 & 63.3\% & 55.4\% & 0.31\%\\
+Non-overlapping & 18 & 72.2\% & 61.1\% & 0.28\%\\
+2025 chronological sample & 99 & 67.7\% & 61.6\% & 0.29\%\\
+2026 chronological sample & 209 & 60.8\% & 56.0\% & 0.34\%\\
+\bottomrule\end{tabular}\end{center}
+The portfolio exceeds SAA's Sharpe in eleven of eighteen non-overlapping windows. Changing the non-overlapping starting offset moves that fraction from 47.1\% to 70.6\%. A paired block-bootstrap interval for mean active return spans approximately -0.06\% to +0.71\%; the interval for the mean Sharpe difference also includes zero. The results support a modest allocation, with substantial uncertainty over the next month.
+
+\figuretitle{Changing one part of the funded portfolio}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+\hd{Same 18 non-overlapping windows} & \hd{Sharpe wins} & \hd{Mean active return}\\\midrule
+MQ / SHY / gold & 61.1\% & 0.28\%\\
+Broad momentum, same quant capital & 61.1\% & 0.51\%\\
+ROA, same quant capital & 50.0\% & -0.04\%\\
+Value / momentum / ROA & 38.9\% & 0.07\%\\
+SHY only, same 8\% macro capital & 55.6\% & 0.27\%\\
+IEF / gold, same macro capital & 61.1\% & 0.28\%\\
+FLOT / gold, same macro capital & 61.1\% & 0.29\%\\
+Keep all HPQ & 55.6\% & 0.30\%\\
+8\% macro capital returned to core & 61.1\% & 0.33\%\\
+VGSH replaces SHY, same capital & 61.1\% & 0.28\%\\
+Leave Round 2 unchanged & 38.9\% & -0.22\%\\
+\bottomrule\end{tabularx}\end{center}
+Broad momentum has a higher mean active return with the same Sharpe win rate. The 2025-only control selector also favours broad momentum; its 2026 overlapping Sharpe win rate is 54.1\%. MQ therefore has no clear statistical lead over the alternative. We retain its price-trend and operating-performance rationale and limit its weight to 12\%.
+
+\subsection{Robustness and Data Limitations}
+The common current-stock sample begins in July 2025 because AUGO has a short history. Applying today's list to earlier dates introduces hindsight. The EQBT monthly rule history and the frozen current-holdings replays answer different questions: the first tests a changing selection rule; the second tests the proposed funded holdings over the intended horizon. Daily historical constituent lists would be needed to combine both in a fully point-in-time replay.
+
+Results are also saved for 15, 23 and 38 sessions and 30 calendar days. The longer frozen history, August 2025--October 2026, earns Sharpe 1.455 against SAA's 1.943. This adverse result and the wide intervals prevent a claim of dependable Sharpe improvement.
+
+\textbf{Search scope and selection bias.} The saved ledger covers 11 Bloomberg screen variants and extensive portfolio-weight searches, including 1,290 targeted mixes and 331,479 rows across three overlapping grids. The main comparison covers 11 funded portfolios and seven quant capital levels; two further macro implementation checks use the same frozen-period method. The searches reuse returns, so the chronological splits measure stability with no untouched holdout. Full counts and definitions accompany the code.
+
+\clearpage
+
+\section{Macro Strategy}
+\label{sec:macro}
+\subsection{View: Overheating, with Stagflation Risk}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>=Stealth]
+\node[anchor=north west,text=navy,font=\sffamily\bfseries\small] at (0,1.7) {Signals};
+\node[anchor=north west,text=navy,font=\sffamily\bfseries\small] at (5.7,1.7) {Regime};
+\node[anchor=north west,text=navy,font=\sffamily\bfseries\small] at (11.4,1.7) {Allocation};
+\draw[line] (0,1.2)--(4.8,1.2);\draw[line] (5.7,1.2)--(10.5,1.2);\draw[line] (11.4,1.2)--(16.2,1.2);
+\node[anchor=north west,text width=4.8cm,align=left] at (0,1.07) {PMI 54.5 $>50$\\CPI 3.7\% $>3.0\%$ a year earlier\\September observations};
+\node[anchor=north west,text width=4.8cm,align=left] at (5.7,1.07) {\textbf{Overheating}\\CFNAI cross-check: -0.047\\Broad growth near trend};
+\node[anchor=north west,text width=4.8cm,align=left] at (11.4,1.07) {\textbf{5\% SHY: short Treasury income}\\\textbf{3\% GLD: gold protection}\\8\% of portfolio NAV};
+\draw[->,navy] (4.95,.65)--(5.5,.65);\draw[->,navy] (10.65,.65)--(11.2,.65);
+\end{tikzpicture}\end{center}
+Our baseline is \textbf{overheating}. October manufacturing PMI is 55.5; personal consumption expenditures (PCE) inflation is 3.8\% year-on-year, core 3.3\%. The slightly negative August--October Chicago Fed National Activity Index (CFNAI) average adds \textbf{stagflation risk}. October CPI year-on-year comparisons are unavailable, so the diagram uses September's actual figures. The portfolio already holds \textbf{56.4\% in equities and 15.1\% in DBC}, participating in continued expansion. Our discretionary macro allocation balances that cyclical exposure around the December Fed and inflation releases.
+
+\subsection{Instruments, Return Case and Sizing}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\hd{Long USD-listed ETF}&\hd{Why this exposure and weight}\\\midrule
+\textbf{5\% SHY}&iShares 1--3 Year Treasury Bond ETF. SEC yield 4.55\%, effective duration 1.77 years (25 Nov). Income is the base return case; rate relief offers upside. Short duration limits the price loss if overheating keeps yields high.\\[3pt]
+\textbf{3\% GLD}&SPDR Gold Shares, holding physical gold. Central-bank and investment demand support the case for policy and fiscal protection through December. Gold pays no income and can fall with higher real yields or a stronger dollar.\\\bottomrule
+\end{tabularx}\end{center}
+More capital goes into Treasury income, with a smaller allocation to the more volatile gold exposure. Treasury income compensates for lending and some duration risk; the gold case depends on demand for protection. A 100bp short-yield rise costs about 0.09\% of NAV in SHY; a 15\% gold fall costs 0.45\%. The combined scenario costs \textbf{0.54\% of NAV} before income. These loss tolerances determine the 5\%/3\% mix.
+
+SHY overlaps VGSH; substitution leaves frozen-period results virtually unchanged. We retain SHY for its liquid 1--3 year Treasury exposure. IEF takes more duration risk, FLOT adds credit risk, and miners add operating risk. The quant holding AUGO already adds gold-miner exposure.
+
+\begin{center}\footnotesize\begin{tabular}{@{}lrrrr@{}}\toprule
+\hd{60-month fixed mix}&\hd{Sharpe}&\hd{Volatility}&\hd{Max drawdown}&\hd{Skew}\\\midrule
+SHY / GLD, 5:3&0.513&7.20\%&-10.08\%&-0.09\\
+Original SAA&0.627&7.89\%&-10.90\%&-0.68\\\bottomrule
+\end{tabular}\end{center}
+\figurenote{November 2021--October 2026, monthly USD total returns and the saved Treasury proxy; monthly rebalancing for this fixed-mix diagnostic. This tests the exposure, without a historical regime-timing rule.}
+
+Returning the 8\% macro capital to the core raises full-portfolio estimated volatility from 9.55\% to 9.95\%. Both versions beat SAA's Sharpe in 11 of 18 non-overlapping frozen windows. The case for macro is limited defensive exposure; these tests establish no clear Sharpe improvement from the addition.
+
+\subsection{Failure Conditions and Exit Events}
+An inflation and real-yield shock can hurt both ETFs. A strong equity rally creates opportunity cost. Gold's 10.2\% Round 2 fall and the mix's -0.09 historical skew show that protection can lose money.
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\hd{Position}&\hd{Event that would make us close the position}\\\midrule
+SHY&Core CPI on 10 Dec or core PCE on 23 Dec at least 0.4\% month-on-month: roughly 4.9\% annualised, weakening our rate-relief case. This is our inflation risk threshold.\\
+GLD&CFNAI three-month average above zero on 21 Dec \emph{and} core PCE below 3.3\% year-on-year on 23 Dec: improving broad growth and easing inflation weaken the stress-protection case.\\\bottomrule
+\end{tabularx}\end{center}
+Holdings stay frozen through 27 December; these monitoring thresholds define when our case for each position would fail.
+
+\clearpage
+
+\section{Portfolio Risk and Tracking Error}
+\label{sec:risk}
+\subsection{Joint Risk Budget}
+We estimate all active exposures together: retained stocks, quant, macro and the ETF sales funding them. With $a=w-w_{SAA}$ and annualised covariance $\Sigma$, tracking error is $TE=\sqrt{a'\Sigma a}$. Monthly USD total returns cover November 2021--October 2026 where available. AUGO has 15 observations and SNDK 20; missing returns are excluded. Repairing the pairwise correlation matrix changes some entries by as much as 0.37, a material source of uncertainty.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+\hd{Risk estimate} & \hd{New portfolio} & \hd{SAA or limit}\\\midrule
+Monthly-data annual TE & 3.78\% & 7\% ceiling\\
+63-session annual TE & 5.14\% & 6.5\% internal guard\\
+252-session annual TE & 4.89\% & 6.5\% internal guard\\
+Conditional short-history TE & 6.08\% & 6.5\% internal guard\\
+Annualised portfolio volatility & 9.55\% & 7.89\% SAA\\
+One-month 5\% Gaussian VaR & 4.54\% & 3.74\% SAA\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}
+\begin{minipage}[t]{.49\linewidth}\small\centering
+\begin{tabular}[t]{@{}lr@{}}\toprule
+\hd{Block}&\hd{Share of monthly TE}\\\midrule
+Core ETF funding&-20.0\%\\
+Retained Round 2&55.0\%\\
+Quant stocks&60.8\%\\
+Macro ETFs&4.2\%\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\small\centering
+\begin{tabular}[t]{@{}rrl@{}}\toprule
+\hd{Quant NAV}&\hd{Short-history TE}&\hd{6.5\% guard}\\\midrule
+12\%&6.08\%&Pass\\
+14\%&6.73\%&Fail\\
+16\%&7.41\%&Fail\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+\figurenote{Euler shares use $a_g'\Sigma a/TE^2$. Cross-correlations can produce negative contributions. The monthly ceiling is 7\%; the 6.5\% guard is our additional constraint. VaR assumes zero mean and normal returns: $1.645\,\sigma_{ann}/\sqrt{12}$.}
+
+\textbf{Short-history stress guard.} For stocks with fewer than 60 monthly returns, we assume an annual volatility ceiling of $\max(100\%,1.25\hat\sigma_{max})$, using the largest monthly-, 63- or 252-session estimate. We add each absolute active weight times its ceiling to long-history block volatility. The triangle inequality gives a bound conditional on these ceilings. The floor and 25\% uplift allow for unstable short samples.
+
+In the forward daily check, realised TE exceeds its estimate in 82.7\% of 75 overlapping windows; the median realised/forecast ratio is 1.14. Only four non-overlapping observations are available. This supports keeping a buffer and checking short histories separately. Total volatility remains higher than SAA's despite compliance with the TE ceiling.
+
+\subsection{Adverse Scenarios}
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+\hd{Assumed shock} & \hd{New portfolio} & \hd{SAA}\\\midrule
+Growth shock and equity selloff & -17.70\% & -16.61\%\\
+Inflation and real-yield shock & -6.94\% & -0.93\%\\
+KR -25\%, HRL -30\%, Adobe -30\% & -5.29\% & 0.00\%\\
+\bottomrule\end{tabularx}\end{center}
+The retained-stock scenario changes only the direct holdings and keeps ETF prices fixed. The inflation shock is especially adverse: short-duration bonds provide limited protection while gold and equities can fall together. These are assumed losses with no assigned probabilities.
+
+\figuretitle{Macro sensitivity: contribution to total NAV, before income}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+&\multicolumn{3}{c}{\hd{Parallel change in short Treasury yields}}\\
+\hd{Gold price change}&\hd{-100bp}&\hd{Unchanged}&\hd{+100bp}\\\midrule
+-15\%&-0.36\%&-0.45\%&\cellcolor{gold!20}-0.54\%\\
+Unchanged&+0.09\%&0.00\%&-0.09\%\\
++15\%&+0.54\%&+0.45\%&+0.36\%\\\bottomrule
+\end{tabular}\end{center}
+\figurenote{First-order approximation: $\Delta NAV/NAV\simeq-0.05(1.77)\Delta y+0.03r_{gold}$. It isolates SHY and GLD, with all other prices fixed; it excludes income, convexity and changes in correlations.}
+
+\clearpage
+\section{Portfolio Description}
+\label{sec:implementation}
+\subsection{Portfolio Implementation}
+\textbf{Trade date: 28 November 2026. Currency: USD. Prices: 27 November close.} The portfolio contains thirty company stocks and eight ETFs. Each current SAA ETF quantity is reduced by 10.63921\% before rounding, preserving their relative proportions. The new strategies use 20\% of NAV, within the one-third reallocation allowance.
+
+New purchases use $q_i=\lfloor w_i NAV/P_i\rfloor$, with zero fees. KR and HRL keep their recorded quantities. Final HPQ holdings are 63,763 shares and residual cash is \$18.30. Trade quantities are changes from the Round 2 book, including the BMY and XOM exits.
+
+We buy 28 positions for \$19,293,235.36 and sell from 10 positions for \$19,293,137.61. The ETF sales fund 7.00\% of NAV; the Round 2 stock reductions fund 13.00\%. Kroger and Hormel are unchanged. The small difference between purchases and sales uses existing cash.
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xlrrrr@{}}\toprule
+\hd{Security} & \hd{Bloomberg ID} & \hd{Shares} & \hd{NAV \%} & \hd{Trade shares} & \hd{Close}\\\midrule
+SPDR S\&P 500 ETF Trust & SPY US Equity & 20,520 & 15.490 & -2,444 & 728.32\\
+iShares MSCI EM Min Vol Factor ETF & EEMV US Equity & 80,171 & 5.758 & -9,546 & 69.30\\
+Invesco DB Commodity Index Tracking Fund & DBC US Equity & 494,355 & 15.141 & -58,858 & 29.55\\
+Schwab US Dividend Equity ETF & SCHD US Equity & 53,956 & 1.995 & -6,424 & 35.67\\
+Vanguard Short-Term Treasury ETF & VGSH US Equity & 49,995 & 2.997 & -5,953 & 57.84\\
+iShares 0--5 Year TIPS Bond ETF & STIP US Equity & 167,101 & 17.387 & -19,895 & 100.39\\
+Adobe Inc. & ADBE US Equity & 14,382 & 3.500 & -4,483 & 234.79\\
+The Kroger Co. & KR US Equity & 116,215 & 8.355 & 0 & 69.36\\
+Hormel Foods Corp. & HRL US Equity & 305,167 & 7.186 & 0 & 22.72\\
+HP Inc. & HPQ US Equity & 63,763 & 2.125 & -63,513 & 32.15\\
+Bristol Myers Squibb Co. & BMY US Equity & 0 & 0.000 & -99,004 & 61.12\\
+Exxon Mobil Corp. & XOM US Equity & 0 & 0.000 & -21,201 & 160.18\\
+iShares 1--3 Year Treasury Bond ETF & SHY US Equity & 59,104 & 5.000 & +59,104 & 81.62\\
+SPDR Gold Shares & GLD US Equity & 8,655 & 3.000 & +8,655 & 334.40\\
+\bottomrule\end{tabularx}\end{center}
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+\hd{NAV reconciliation, USD} & \hd{Amount}\\\midrule
+Securities & 96,414,789.89\\
+Cash & 18.30\\
+Principal, including cash & 96,414,808.19\\
+KR dividend receivable & 45,323.85\\
+XOM dividend receivable & 22,685.07\\
+Economic NAV & 96,482,817.11\\
+\bottomrule\end{tabular}\end{center}
+
+The \$96,414,808.19 principal shown in Bloomberg includes securities and cash. Adding \$68,008.92 of earned KR/XOM dividends gives the \$96,482,817.11 economic NAV used in the model. The receivables become spendable cash when paid; the earned XOM dividend remains due after we close the shares. Residual cash is \$18.30.
+
+
+\figuretitle{Funding the new strategies, at 27 November prices}
+\begin{center}\begin{tikzpicture}[x=15.1cm,y=1cm,font=\sffamily\footnotesize]
+\node[anchor=east] at (-.015,1.30) {Before};
+\fill[navy] (0.0000000,1.05) rectangle (0.6576538,1.55);
+\node[text=white] at (0.3288269,1.30) {Core 65.77\%};
+\fill[gold] (0.6576538,1.05) rectangle (0.9992939,1.55);
+\node[text=white] at (0.8284738,1.30) {Round 2 34.16\%};
+\node[anchor=east] at (-.015,0.25) {After};
+\fill[navy] (0.0000000,0.00) rectangle (0.5876773,0.50);
+\node[text=white] at (0.2938386,0.25) {Core 58.77\%};
+\fill[gold] (0.5876773,0.00) rectangle (0.7993294,0.50);
+\node[text=white] at (0.6935033,0.25) {Round 2 21.17\%};
+\fill[muted] (0.7993294,0.00) rectangle (0.9192983,0.50);
+\node[text=white] at (0.8593139,0.25) {Quant 12\%};
+\fill[line] (0.9192983,0.00) rectangle (0.9992949,0.50);
+\node[text=ink] at (0.9592966,0.25) {8\%};
+\node[text=muted] at (0.9592966,.73) {Macro};
+
+\end{tikzpicture}\end{center}
+\figurenote{Weights use economic NAV. Proportional core sales supply 7.00 percentage points; Round 2 reductions supply 13.00 points. Cash and receivables account for the small unfilled remainder.}
+
+\clearpage
+\subsection{Quantitative Holdings and Trades}
+\textbf{Trade date: 28 November 2026; currency: USD; prices: 27 November close.} Positive trade quantities are purchases and negative quantities in the preceding table are sales. We round the displayed weights only.
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xlrrrr@{}}\toprule
+\hd{Security} & \hd{Bloomberg ID} & \hd{Shares} & \hd{NAV \%} & \hd{Trade shares} & \hd{Close}\\\midrule
+Astera Labs Inc. & ALAB US Equity & 2,152 & 0.461 & +2,152 & 206.84\\
+Applied Materials Inc. & AMAT US Equity & 1,382 & 0.461 & +1,382 & 322.04\\
+Aura Minerals Inc. & AUGO US Equity & 6,539 & 0.461 & +6,539 & 68.09\\
+Dell Technologies Inc. & DELL US Equity & 1,404 & 0.461 & +1,404 & 316.96\\
+HF Sinclair Corp. & DINO US Equity & 5,126 & 0.462 & +5,126 & 86.87\\
+Etsy Inc. & ETSY US Equity & 5,602 & 0.462 & +5,602 & 79.49\\
+Exelixis Inc. & EXEL US Equity & 6,586 & 0.462 & +6,586 & 67.61\\
+Fortinet Inc. & FTNT US Equity & 3,192 & 0.461 & +3,192 & 139.48\\
+Halozyme Therapeutics Inc. & HALO US Equity & 4,697 & 0.462 & +4,697 & 94.80\\
+Illumina Inc. & ILMN US Equity & 2,164 & 0.461 & +2,164 & 205.74\\
+Lam Research Corp. & LRCX US Equity & 2,310 & 0.461 & +2,310 & 192.69\\
+Marathon Petroleum Corp. & MPC US Equity & 1,237 & 0.461 & +1,237 & 359.80\\
+Micron Technology Inc. & MU US Equity & 688 & 0.461 & +688 & 646.95\\
+NetApp Inc. & NTAP US Equity & 2,578 & 0.461 & +2,578 & 172.67\\
+Nutanix Inc. & NTNX US Equity & 9,576 & 0.462 & +9,576 & 46.50\\
+Phillips 66 & PSX US Equity & 1,839 & 0.461 & +1,839 & 242.12\\
+RingCentral Inc. & RNG US Equity & 6,240 & 0.462 & +6,240 & 71.36\\
+Southern Copper Corp. & SCCO US Equity & 3,029 & 0.461 & +3,029 & 146.99\\
+Semtech Corp. & SMTC US Equity & 4,573 & 0.461 & +4,573 & 97.36\\
+SharkNinja Inc. & SN US Equity & 1,879 & 0.462 & +1,879 & 236.98\\
+Sandisk Corp. & SNDK US Equity & 5,216 & 0.461 & +5,216 & 85.36\\
+Teradyne Inc. & TER US Equity & 1,997 & 0.461 & +1,997 & 222.96\\
+Texas Instruments Inc. & TXN US Equity & 1,579 & 0.461 & +1,579 & 281.85\\
+Vicor Corp. & VICR US Equity & 3,394 & 0.461 & +3,394 & 131.17\\
+Valero Energy Corp. & VLO US Equity & 1,351 & 0.461 & +1,351 & 329.39\\
+Western Digital Corp. & WDC US Equity & 1,524 & 0.461 & +1,524 & 292.11\\
+\bottomrule\end{tabularx}\end{center}
+
+
+\section*{Data and Sources}
+{\footnotesize
+\textbf{Data and calculations.} Bloomberg EQS/EQBT exports 001--011 and the refreshed monthly total-return histories; saved daily closes, dividends and Treasury proxies. Round 2 performance uses the original SAA target weights at the start of the round and a daily one-month US Treasury proxy. The notebook also keeps the original-held-SAA control and prior completed monthly risk-free proxy. Position-level attribution uses recorded quantities, closes and earned distributions. Round 2 Sharpe uses excess-return volatility; the other backtests use return volatility, with the same convention applied to each benchmark.
+
+\textbf{Factor research.} Asness, Moskowitz and Pedersen (2013), \href{https://www.aqr.com/Insights/Research/Journal-Article/Value-and-Momentum-Everywhere}{Value and Momentum Everywhere}; Asness, Frazzini and Pedersen (2019), \href{https://www.aqr.com/Insights/Research/Working-Paper/Quality-Minus-Junk}{Quality Minus Junk}. ROA is a narrower proxy than their quality factor.
+
+\textbf{Macro sources.} \href{https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/october/}{ISM October PMI}; \href{https://www.bls.gov/charts/consumer-price-index/}{BLS September CPI and October data gap}; \href{https://fred.stlouisfed.org/series/CFNAI}{Chicago Fed activity index}; \href{https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026}{BEA October PCE}; \href{https://www.ishares.com/us/products/239452/ishares-13-year-treasury-bond-etf}{SHY issuer data, 25 November}; \href{https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/outlook}{World Gold Council Q3 outlook}. CFNAI is a revised series; the macro view is a dated discretionary assessment.
+
+\textbf{Company catalysts.} Issuer announcements: \href{https://ir.kroger.com/news/news-details/2026/Kroger-Announces-Third-Quarter-Conference-Call-with-Investors/default.aspx}{Kroger results}; \href{https://www.hormelfoods.com/newsroom/press-releases/hormel-foods-corporation-announces-fourth-quarter-earnings-call/}{Hormel outlook}; \href{https://www.adobe.com/investor-relations/calendar.html}{Adobe calendar}; \href{https://investor.hp.com/news-events/news/news-details/2026/HP-Inc--Reports-Fiscal-2026-Full-Year-and-Fourth-Quarter-Results-Announces-Dividend-Increase/default.aspx}{HP results and guidance}; \href{https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-Announces-Results-from-Phase-3-POETYK-SLE-1-and-POETYK-SLE-2-Trials-Evaluating-Sotyktu-deucravacitinib-in-Systemic-Lupus-Erythematosus/default.aspx}{BMY lupus trials}; \href{https://investor.exxonmobil.com/company-information/press-releases/detail/1216/exxonmobil-starts-production-at-uaru-raising-guyanas}{Exxon Uaru startup}. Section 1.4 uses the Round 2 valuation estimates and discount-rate sensitivities.
+
+\textbf{Accompanying work.} Four notebooks cover Round 2 performance and stock decisions, quant signals, macro, and portfolio construction and risk. \file{run_notebooks.py} recalculates the saved-data analysis. The Excel model, holdings and trade list use the same final quantities and NAV. \href{https://github.com/kybeka/meridian-capital/tree/main/research/round-3}{Round 3 code and model}.
+\par}
+
+
+\end{document}

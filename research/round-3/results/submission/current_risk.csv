@@ -1,0 +1,12 @@
+,value
+annual_TE,0.03782901633520586
+annual_volatility,0.09551026890494
+one_month_VaR5,0.045350982642336155
+minimum_history_months,15.0
+minimum_eigenvalue,-0.791616971328095
+largest_correlation_change,0.37068660297565537
+adjusted_daily_63_TE,0.05135788163168533
+cash_daily_63_TE,0.051360668854940054
+adjusted_daily_252_TE,0.048925652207349214
+cash_daily_252_TE,0.048927328521046476
+conditional_short_history_TE,0.06077644781932011
