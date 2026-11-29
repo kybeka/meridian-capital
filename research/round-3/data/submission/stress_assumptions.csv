@@ -1,0 +1,381 @@
+scenario,ticker,assumed_return
+Growth shock and equity selloff,ADBE,-0.35
+Growth shock and equity selloff,ALAB,-0.35
+Growth shock and equity selloff,AMAT,-0.35
+Growth shock and equity selloff,AUGO,-0.35
+Growth shock and equity selloff,DBC,-0.25
+Growth shock and equity selloff,DELL,-0.35
+Growth shock and equity selloff,DINO,-0.35
+Growth shock and equity selloff,EEMV,-0.25
+Growth shock and equity selloff,ETSY,-0.35
+Growth shock and equity selloff,EXEL,-0.35
+Growth shock and equity selloff,FTNT,-0.35
+Growth shock and equity selloff,GLD,0.1
+Growth shock and equity selloff,HALO,-0.35
+Growth shock and equity selloff,HPQ,-0.3
+Growth shock and equity selloff,HRL,-0.15
+Growth shock and equity selloff,ILMN,-0.35
+Growth shock and equity selloff,KR,-0.15
+Growth shock and equity selloff,LRCX,-0.35
+Growth shock and equity selloff,MPC,-0.35
+Growth shock and equity selloff,MU,-0.35
+Growth shock and equity selloff,NTAP,-0.35
+Growth shock and equity selloff,NTNX,-0.35
+Growth shock and equity selloff,PSX,-0.35
+Growth shock and equity selloff,RNG,-0.35
+Growth shock and equity selloff,SCCO,-0.35
+Growth shock and equity selloff,SCHD,-0.22
+Growth shock and equity selloff,SHY,0.012
+Growth shock and equity selloff,SMTC,-0.35
+Growth shock and equity selloff,SN,-0.35
+Growth shock and equity selloff,SNDK,-0.35
+Growth shock and equity selloff,SPY,-0.25
+Growth shock and equity selloff,STIP,-0.01
+Growth shock and equity selloff,TER,-0.35
+Growth shock and equity selloff,TXN,-0.35
+Growth shock and equity selloff,VGSH,0.015
+Growth shock and equity selloff,VICR,-0.35
+Growth shock and equity selloff,VLO,-0.35
+Growth shock and equity selloff,WDC,-0.35
+Inflation and real-yield shock,ADBE,-0.2
+Inflation and real-yield shock,ALAB,-0.25
+Inflation and real-yield shock,AMAT,-0.25
+Inflation and real-yield shock,AUGO,-0.25
+Inflation and real-yield shock,DBC,0.2
+Inflation and real-yield shock,DELL,-0.25
+Inflation and real-yield shock,DINO,-0.25
+Inflation and real-yield shock,EEMV,-0.15
+Inflation and real-yield shock,ETSY,-0.25
+Inflation and real-yield shock,EXEL,-0.25
+Inflation and real-yield shock,FTNT,-0.25
+Inflation and real-yield shock,GLD,-0.15
+Inflation and real-yield shock,HALO,-0.25
+Inflation and real-yield shock,HPQ,-0.2
+Inflation and real-yield shock,HRL,-0.1
+Inflation and real-yield shock,ILMN,-0.25
+Inflation and real-yield shock,KR,-0.1
+Inflation and real-yield shock,LRCX,-0.25
+Inflation and real-yield shock,MPC,-0.25
+Inflation and real-yield shock,MU,-0.25
+Inflation and real-yield shock,NTAP,-0.25
+Inflation and real-yield shock,NTNX,-0.25
+Inflation and real-yield shock,PSX,-0.25
+Inflation and real-yield shock,RNG,-0.25
+Inflation and real-yield shock,SCCO,-0.25
+Inflation and real-yield shock,SCHD,-0.1
+Inflation and real-yield shock,SHY,-0.015
+Inflation and real-yield shock,SMTC,-0.25
+Inflation and real-yield shock,SN,-0.25
+Inflation and real-yield shock,SNDK,-0.25
+Inflation and real-yield shock,SPY,-0.15
+Inflation and real-yield shock,STIP,-0.02
+Inflation and real-yield shock,TER,-0.25
+Inflation and real-yield shock,TXN,-0.25
+Inflation and real-yield shock,VGSH,-0.01
+Inflation and real-yield shock,VICR,-0.25
+Inflation and real-yield shock,VLO,-0.25
+Inflation and real-yield shock,WDC,-0.25
+"Strong equity recovery, hedges lag",ADBE,0.2
+"Strong equity recovery, hedges lag",ALAB,0.15
+"Strong equity recovery, hedges lag",AMAT,0.15
+"Strong equity recovery, hedges lag",AUGO,0.15
+"Strong equity recovery, hedges lag",DBC,0.1
+"Strong equity recovery, hedges lag",DELL,0.15
+"Strong equity recovery, hedges lag",DINO,0.15
+"Strong equity recovery, hedges lag",EEMV,0.15
+"Strong equity recovery, hedges lag",ETSY,0.15
+"Strong equity recovery, hedges lag",EXEL,0.15
+"Strong equity recovery, hedges lag",FTNT,0.15
+"Strong equity recovery, hedges lag",GLD,-0.1
+"Strong equity recovery, hedges lag",HALO,0.15
+"Strong equity recovery, hedges lag",HPQ,0.1
+"Strong equity recovery, hedges lag",HRL,0.05
+"Strong equity recovery, hedges lag",ILMN,0.15
+"Strong equity recovery, hedges lag",KR,0.05
+"Strong equity recovery, hedges lag",LRCX,0.15
+"Strong equity recovery, hedges lag",MPC,0.15
+"Strong equity recovery, hedges lag",MU,0.15
+"Strong equity recovery, hedges lag",NTAP,0.15
+"Strong equity recovery, hedges lag",NTNX,0.15
+"Strong equity recovery, hedges lag",PSX,0.15
+"Strong equity recovery, hedges lag",RNG,0.15
+"Strong equity recovery, hedges lag",SCCO,0.15
+"Strong equity recovery, hedges lag",SCHD,0.1
+"Strong equity recovery, hedges lag",SHY,-0.005
+"Strong equity recovery, hedges lag",SMTC,0.15
+"Strong equity recovery, hedges lag",SN,0.15
+"Strong equity recovery, hedges lag",SNDK,0.15
+"Strong equity recovery, hedges lag",SPY,0.15
+"Strong equity recovery, hedges lag",STIP,-0.005
+"Strong equity recovery, hedges lag",TER,0.15
+"Strong equity recovery, hedges lag",TXN,0.15
+"Strong equity recovery, hedges lag",VGSH,-0.005
+"Strong equity recovery, hedges lag",VICR,0.15
+"Strong equity recovery, hedges lag",VLO,0.15
+"Strong equity recovery, hedges lag",WDC,0.15
+KR -25% and HRL -30%,ADBE,0.0
+KR -25% and HRL -30%,ALAB,0.0
+KR -25% and HRL -30%,AMAT,0.0
+KR -25% and HRL -30%,AUGO,0.0
+KR -25% and HRL -30%,DBC,0.0
+KR -25% and HRL -30%,DELL,0.0
+KR -25% and HRL -30%,DINO,0.0
+KR -25% and HRL -30%,EEMV,0.0
+KR -25% and HRL -30%,ETSY,0.0
+KR -25% and HRL -30%,EXEL,0.0
+KR -25% and HRL -30%,FTNT,0.0
+KR -25% and HRL -30%,GLD,0.0
+KR -25% and HRL -30%,HALO,0.0
+KR -25% and HRL -30%,HPQ,0.0
+KR -25% and HRL -30%,HRL,-0.3
+KR -25% and HRL -30%,ILMN,0.0
+KR -25% and HRL -30%,KR,-0.25
+KR -25% and HRL -30%,LRCX,0.0
+KR -25% and HRL -30%,MPC,0.0
+KR -25% and HRL -30%,MU,0.0
+KR -25% and HRL -30%,NTAP,0.0
+KR -25% and HRL -30%,NTNX,0.0
+KR -25% and HRL -30%,PSX,0.0
+KR -25% and HRL -30%,RNG,0.0
+KR -25% and HRL -30%,SCCO,0.0
+KR -25% and HRL -30%,SCHD,0.0
+KR -25% and HRL -30%,SHY,0.0
+KR -25% and HRL -30%,SMTC,0.0
+KR -25% and HRL -30%,SN,0.0
+KR -25% and HRL -30%,SNDK,0.0
+KR -25% and HRL -30%,SPY,0.0
+KR -25% and HRL -30%,STIP,0.0
+KR -25% and HRL -30%,TER,0.0
+KR -25% and HRL -30%,TXN,0.0
+KR -25% and HRL -30%,VGSH,0.0
+KR -25% and HRL -30%,VICR,0.0
+KR -25% and HRL -30%,VLO,0.0
+KR -25% and HRL -30%,WDC,0.0
+Three retained earnings disappoint,ADBE,-0.3
+Three retained earnings disappoint,ALAB,0.0
+Three retained earnings disappoint,AMAT,0.0
+Three retained earnings disappoint,AUGO,0.0
+Three retained earnings disappoint,DBC,0.0
+Three retained earnings disappoint,DELL,0.0
+Three retained earnings disappoint,DINO,0.0
+Three retained earnings disappoint,EEMV,0.0
+Three retained earnings disappoint,ETSY,0.0
+Three retained earnings disappoint,EXEL,0.0
+Three retained earnings disappoint,FTNT,0.0
+Three retained earnings disappoint,GLD,0.0
+Three retained earnings disappoint,HALO,0.0
+Three retained earnings disappoint,HPQ,0.0
+Three retained earnings disappoint,HRL,-0.3
+Three retained earnings disappoint,ILMN,0.0
+Three retained earnings disappoint,KR,-0.25
+Three retained earnings disappoint,LRCX,0.0
+Three retained earnings disappoint,MPC,0.0
+Three retained earnings disappoint,MU,0.0
+Three retained earnings disappoint,NTAP,0.0
+Three retained earnings disappoint,NTNX,0.0
+Three retained earnings disappoint,PSX,0.0
+Three retained earnings disappoint,RNG,0.0
+Three retained earnings disappoint,SCCO,0.0
+Three retained earnings disappoint,SCHD,0.0
+Three retained earnings disappoint,SHY,0.0
+Three retained earnings disappoint,SMTC,0.0
+Three retained earnings disappoint,SN,0.0
+Three retained earnings disappoint,SNDK,0.0
+Three retained earnings disappoint,SPY,0.0
+Three retained earnings disappoint,STIP,0.0
+Three retained earnings disappoint,TER,0.0
+Three retained earnings disappoint,TXN,0.0
+Three retained earnings disappoint,VGSH,0.0
+Three retained earnings disappoint,VICR,0.0
+Three retained earnings disappoint,VLO,0.0
+Three retained earnings disappoint,WDC,0.0
+Technology holdings fall 35%,ADBE,-0.35
+Technology holdings fall 35%,ALAB,-0.35
+Technology holdings fall 35%,AMAT,-0.35
+Technology holdings fall 35%,AUGO,0.0
+Technology holdings fall 35%,DBC,0.0
+Technology holdings fall 35%,DELL,-0.35
+Technology holdings fall 35%,DINO,0.0
+Technology holdings fall 35%,EEMV,0.0
+Technology holdings fall 35%,ETSY,0.0
+Technology holdings fall 35%,EXEL,0.0
+Technology holdings fall 35%,FTNT,-0.35
+Technology holdings fall 35%,GLD,0.0
+Technology holdings fall 35%,HALO,0.0
+Technology holdings fall 35%,HPQ,-0.35
+Technology holdings fall 35%,HRL,0.0
+Technology holdings fall 35%,ILMN,0.0
+Technology holdings fall 35%,KR,0.0
+Technology holdings fall 35%,LRCX,-0.35
+Technology holdings fall 35%,MPC,0.0
+Technology holdings fall 35%,MU,-0.35
+Technology holdings fall 35%,NTAP,-0.35
+Technology holdings fall 35%,NTNX,-0.35
+Technology holdings fall 35%,PSX,0.0
+Technology holdings fall 35%,RNG,-0.35
+Technology holdings fall 35%,SCCO,0.0
+Technology holdings fall 35%,SCHD,0.0
+Technology holdings fall 35%,SHY,0.0
+Technology holdings fall 35%,SMTC,-0.35
+Technology holdings fall 35%,SN,0.0
+Technology holdings fall 35%,SNDK,-0.35
+Technology holdings fall 35%,SPY,0.0
+Technology holdings fall 35%,STIP,0.0
+Technology holdings fall 35%,TER,-0.35
+Technology holdings fall 35%,TXN,-0.35
+Technology holdings fall 35%,VGSH,0.0
+Technology holdings fall 35%,VICR,-0.35
+Technology holdings fall 35%,VLO,0.0
+Technology holdings fall 35%,WDC,-0.35
+Gold drops 15%,ADBE,0.0
+Gold drops 15%,ALAB,0.0
+Gold drops 15%,AMAT,0.0
+Gold drops 15%,AUGO,-0.3
+Gold drops 15%,DBC,0.0
+Gold drops 15%,DELL,0.0
+Gold drops 15%,DINO,0.0
+Gold drops 15%,EEMV,0.0
+Gold drops 15%,ETSY,0.0
+Gold drops 15%,EXEL,0.0
+Gold drops 15%,FTNT,0.0
+Gold drops 15%,GLD,-0.15
+Gold drops 15%,HALO,0.0
+Gold drops 15%,HPQ,0.0
+Gold drops 15%,HRL,0.0
+Gold drops 15%,ILMN,0.0
+Gold drops 15%,KR,0.0
+Gold drops 15%,LRCX,0.0
+Gold drops 15%,MPC,0.0
+Gold drops 15%,MU,0.0
+Gold drops 15%,NTAP,0.0
+Gold drops 15%,NTNX,0.0
+Gold drops 15%,PSX,0.0
+Gold drops 15%,RNG,0.0
+Gold drops 15%,SCCO,0.0
+Gold drops 15%,SCHD,0.0
+Gold drops 15%,SHY,0.0
+Gold drops 15%,SMTC,0.0
+Gold drops 15%,SN,0.0
+Gold drops 15%,SNDK,0.0
+Gold drops 15%,SPY,0.0
+Gold drops 15%,STIP,0.0
+Gold drops 15%,TER,0.0
+Gold drops 15%,TXN,0.0
+Gold drops 15%,VGSH,0.0
+Gold drops 15%,VICR,0.0
+Gold drops 15%,VLO,0.0
+Gold drops 15%,WDC,0.0
+"Short yields rise 100bp, gold drops 15%",ADBE,0.0
+"Short yields rise 100bp, gold drops 15%",ALAB,0.0
+"Short yields rise 100bp, gold drops 15%",AMAT,0.0
+"Short yields rise 100bp, gold drops 15%",AUGO,0.0
+"Short yields rise 100bp, gold drops 15%",DBC,0.0
+"Short yields rise 100bp, gold drops 15%",DELL,0.0
+"Short yields rise 100bp, gold drops 15%",DINO,0.0
+"Short yields rise 100bp, gold drops 15%",EEMV,0.0
+"Short yields rise 100bp, gold drops 15%",ETSY,0.0
+"Short yields rise 100bp, gold drops 15%",EXEL,0.0
+"Short yields rise 100bp, gold drops 15%",FTNT,0.0
+"Short yields rise 100bp, gold drops 15%",GLD,-0.15
+"Short yields rise 100bp, gold drops 15%",HALO,0.0
+"Short yields rise 100bp, gold drops 15%",HPQ,0.0
+"Short yields rise 100bp, gold drops 15%",HRL,0.0
+"Short yields rise 100bp, gold drops 15%",ILMN,0.0
+"Short yields rise 100bp, gold drops 15%",KR,0.0
+"Short yields rise 100bp, gold drops 15%",LRCX,0.0
+"Short yields rise 100bp, gold drops 15%",MPC,0.0
+"Short yields rise 100bp, gold drops 15%",MU,0.0
+"Short yields rise 100bp, gold drops 15%",NTAP,0.0
+"Short yields rise 100bp, gold drops 15%",NTNX,0.0
+"Short yields rise 100bp, gold drops 15%",PSX,0.0
+"Short yields rise 100bp, gold drops 15%",RNG,0.0
+"Short yields rise 100bp, gold drops 15%",SCCO,0.0
+"Short yields rise 100bp, gold drops 15%",SCHD,0.0
+"Short yields rise 100bp, gold drops 15%",SHY,-0.0177
+"Short yields rise 100bp, gold drops 15%",SMTC,0.0
+"Short yields rise 100bp, gold drops 15%",SN,0.0
+"Short yields rise 100bp, gold drops 15%",SNDK,0.0
+"Short yields rise 100bp, gold drops 15%",SPY,0.0
+"Short yields rise 100bp, gold drops 15%",STIP,0.0
+"Short yields rise 100bp, gold drops 15%",TER,0.0
+"Short yields rise 100bp, gold drops 15%",TXN,0.0
+"Short yields rise 100bp, gold drops 15%",VGSH,0.0
+"Short yields rise 100bp, gold drops 15%",VICR,0.0
+"Short yields rise 100bp, gold drops 15%",VLO,0.0
+"Short yields rise 100bp, gold drops 15%",WDC,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",ADBE,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",ALAB,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",AMAT,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",AUGO,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",DBC,-0.2
+"Oil shock: commodity ETF -20%, energy shares -35%",DELL,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",DINO,-0.35
+"Oil shock: commodity ETF -20%, energy shares -35%",EEMV,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",ETSY,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",EXEL,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",FTNT,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",GLD,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",HALO,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",HPQ,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",HRL,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",ILMN,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",KR,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",LRCX,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",MPC,-0.35
+"Oil shock: commodity ETF -20%, energy shares -35%",MU,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",NTAP,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",NTNX,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",PSX,-0.35
+"Oil shock: commodity ETF -20%, energy shares -35%",RNG,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",SCCO,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",SCHD,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",SHY,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",SMTC,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",SN,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",SNDK,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",SPY,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",STIP,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",TER,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",TXN,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",VGSH,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",VICR,0.0
+"Oil shock: commodity ETF -20%, energy shares -35%",VLO,-0.35
+"Oil shock: commodity ETF -20%, energy shares -35%",WDC,0.0
+HP disappoints after trimming,ADBE,0.0
+HP disappoints after trimming,ALAB,0.0
+HP disappoints after trimming,AMAT,0.0
+HP disappoints after trimming,AUGO,0.0
+HP disappoints after trimming,DBC,0.0
+HP disappoints after trimming,DELL,0.0
+HP disappoints after trimming,DINO,0.0
+HP disappoints after trimming,EEMV,0.0
+HP disappoints after trimming,ETSY,0.0
+HP disappoints after trimming,EXEL,0.0
+HP disappoints after trimming,FTNT,0.0
+HP disappoints after trimming,GLD,0.0
+HP disappoints after trimming,HALO,0.0
+HP disappoints after trimming,HPQ,-0.25
+HP disappoints after trimming,HRL,0.0
+HP disappoints after trimming,ILMN,0.0
+HP disappoints after trimming,KR,0.0
+HP disappoints after trimming,LRCX,0.0
+HP disappoints after trimming,MPC,0.0
+HP disappoints after trimming,MU,0.0
+HP disappoints after trimming,NTAP,0.0
+HP disappoints after trimming,NTNX,0.0
+HP disappoints after trimming,PSX,0.0
+HP disappoints after trimming,RNG,0.0
+HP disappoints after trimming,SCCO,0.0
+HP disappoints after trimming,SCHD,0.0
+HP disappoints after trimming,SHY,0.0
+HP disappoints after trimming,SMTC,0.0
+HP disappoints after trimming,SN,0.0
+HP disappoints after trimming,SNDK,0.0
+HP disappoints after trimming,SPY,0.0
+HP disappoints after trimming,STIP,0.0
+HP disappoints after trimming,TER,0.0
+HP disappoints after trimming,TXN,0.0
+HP disappoints after trimming,VGSH,0.0
+HP disappoints after trimming,VICR,0.0
+HP disappoints after trimming,VLO,0.0
+HP disappoints after trimming,WDC,0.0

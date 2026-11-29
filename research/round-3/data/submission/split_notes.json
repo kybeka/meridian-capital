@@ -1,0 +1,62 @@
+[
+  {
+    "ticker": "CRWD",
+    "date": "2026-07-02",
+    "ratio": "4:1",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  },
+  {
+    "ticker": "KLAC",
+    "date": "2026-06-12",
+    "ratio": "10:1",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  },
+  {
+    "ticker": "SCCO",
+    "date": "2025-08-15",
+    "ratio": "101:100",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  },
+  {
+    "ticker": "SCCO",
+    "date": "2025-11-12",
+    "ratio": "1008:1000",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  },
+  {
+    "ticker": "SCCO",
+    "date": "2026-02-10",
+    "ratio": "1008:1000",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  },
+  {
+    "ticker": "SCCO",
+    "date": "2026-05-13",
+    "ratio": "101:100",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  },
+  {
+    "ticker": "SCCO",
+    "date": "2026-08-11",
+    "ratio": "1012:1000",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  },
+  {
+    "ticker": "SCCO",
+    "date": "2026-11-03",
+    "ratio": "101:100",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  },
+  {
+    "ticker": "SNDK",
+    "date": "2026-11-20",
+    "ratio": "8:1",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  },
+  {
+    "ticker": "TPL",
+    "date": "2025-12-23",
+    "ratio": "3:1",
+    "basis": "Saved closes and distributions already use post-split units; no reinvestment or discretionary trade. Dividend units checked against adjustment factors when applicable."
+  }
+]

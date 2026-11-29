@@ -1,0 +1,102 @@
+{
+  "verified_on": "2026-11-29",
+  "market_cutoff": "2026-11-27",
+  "observations": {
+    "manufacturing_PMI_October": 55.5,
+    "CFNAI_August": -0.13,
+    "CFNAI_September": 0.05,
+    "CFNAI_October": -0.06,
+    "CFNAI_3month_mean_derived": -0.04666666666666667,
+    "PCE_inflation_October_yoy": 3.8,
+    "core_PCE_October_yoy": 3.3,
+    "SHY_SEC_yield_pct_25Nov": 4.55,
+    "SHY_effective_duration_years_25Nov": 1.77,
+    "SHY_close_27Nov": 81.62,
+    "GLD_close_27Nov": 334.4,
+    "market_implied_December_hike_probability_verified": null
+  },
+  "sources": [
+    [
+      "Manufacturing activity",
+      "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/october/"
+    ],
+    [
+      "Broad activity and release date",
+      "https://fred.stlouisfed.org/series/CFNAI"
+    ],
+    [
+      "Inflation and next PCE release",
+      "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+    ],
+    [
+      "Fed policy stance",
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    ],
+    [
+      "FOMC calendar",
+      "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    ],
+    [
+      "Jobs and CPI calendar",
+      "https://www.bls.gov/schedule/2026/12_sched.htm"
+    ],
+    [
+      "SHY issuer characteristics and close",
+      "https://www.ishares.com/us/products/239452/ishares-13-year-treasury-bond-etf"
+    ],
+    [
+      "Gold demand and competing macro forces",
+      "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/outlook"
+    ],
+    [
+      "Quality research",
+      "https://www.aqr.com/Insights/Research/Working-Paper/Quality-Minus-Junk"
+    ],
+    [
+      "Momentum research",
+      "https://www.aqr.com/Insights/Research/Journal-Article/Value-and-Momentum-Everywhere"
+    ],
+    [
+      "Kroger earnings",
+      "https://ir.kroger.com/news/news-details/2026/Kroger-Announces-Third-Quarter-Conference-Call-with-Investors/default.aspx"
+    ],
+    [
+      "Hormel results and outlook",
+      "https://www.hormelfoods.com/newsroom/press-releases/hormel-foods-corporation-announces-fourth-quarter-earnings-call/"
+    ],
+    [
+      "Adobe earnings",
+      "https://www.adobe.com/investor-relations/calendar.html"
+    ],
+    [
+      "HP results",
+      "https://investor.hp.com/news-events/news/news-details/2026/HP-Inc--Reports-Fiscal-2026-Full-Year-and-Fourth-Quarter-Results-Announces-Dividend-Increase/default.aspx"
+    ],
+    [
+      "BMY lupus readout",
+      "https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-Announces-Results-from-Phase-3-POETYK-SLE-1-and-POETYK-SLE-2-Trials-Evaluating-Sotyktu-deucravacitinib-in-Systemic-Lupus-Erythematosus/default.aspx"
+    ],
+    [
+      "Exxon Uaru startup",
+      "https://investor.exxonmobil.com/company-information/press-releases/detail/1216/exxonmobil-starts-production-at-uaru-raising-guyanas"
+    ],
+    [
+      "Trading calendar",
+      "https://www.nyse.com/trade/hours-calendars"
+    ],
+    [
+      "One-month Treasury daily yields",
+      "https://fred.stlouisfed.org/series/DGS1MO"
+    ],
+    [
+      "CPI and the October comparison gap",
+      "https://www.bls.gov/charts/consumer-price-index/"
+    ]
+  ],
+  "source_caveats": [
+    "CFNAI is a revised series, not a real-time vintage archive. No historical macro-timing backtest is claimed in this rebuild.",
+    "Manufacturing PMI and broad activity measure different parts of growth. Their disagreement is retained in the view.",
+    "The short Treasury SEC yield is income information, not a guaranteed return or measured alpha over cash.",
+    "No secondary-source Fed probability is substituted for the unavailable WIRP export."
+  ]
+}

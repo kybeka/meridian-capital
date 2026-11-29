@@ -1,42 +1,53 @@
 # Rebuilding the reports and slides
 
-Both rounds include editable LaTeX, the DM Sans font files, logos and every figure used by the documents. The presentations were downloaded from the shared Overleaf projects on **12 November 2026** and compiled locally. Their latest wording is reflected in the repository and website PDFs. The submitted reports are unchanged.
+The repository contains the editable LaTeX, fonts, logos and figures for the saved Round 1 and Round 2 reports and presentations. Their slide sources reflect the 12 November Overleaf versions. Round 3 contains the final report source downloaded on 29 November, including the adjusted quant diagram spacing.
 
-| Document | Main source | Saved PDF | Pages |
-| --- | --- | --- | ---: |
-| Round 1 report | [main.tex](round-1/submission/latex/main.tex) | [report.pdf](round-1/submission/report.pdf) | 13 |
-| Round 1 presentation | [main.tex](round-1/submission/presentation/main.tex) | [presentation.pdf](round-1/submission/presentation.pdf) | 16 |
-| Round 2 report | [main.tex](round-2/submission/latex/main.tex) | [AMC2_Report.pdf](round-2/submission/AMC2_Report.pdf) | 12 |
-| Round 2 portfolio description | [portfolio_description.tex](round-2/submission/latex/portfolio_description.tex) | [AMC2_Portfolio_Description.pdf](round-2/submission/AMC2_Portfolio_Description.pdf) | 3 |
-| Round 2 presentation | [main.tex](round-2/submission/presentation/main.tex) | [AMC2_Presentation.pdf](round-2/submission/AMC2_Presentation.pdf) | 17 |
+| Document | Main source | Saved PDF | Pages | Engine |
+|---|---|---|---:|---|
+| Round 1 report | [main.tex](round-1/submission/latex/main.tex) | [report.pdf](round-1/submission/report.pdf) | 13 | XeLaTeX |
+| Round 1 presentation | [main.tex](round-1/submission/presentation/main.tex) | [presentation.pdf](round-1/submission/presentation.pdf) | 16 | XeLaTeX |
+| Round 2 report | [main.tex](round-2/submission/latex/main.tex) | [AMC2_Report.pdf](round-2/submission/AMC2_Report.pdf) | 12 | XeLaTeX |
+| Round 2 portfolio description | [portfolio_description.tex](round-2/submission/latex/portfolio_description.tex) | [AMC2_Portfolio_Description.pdf](round-2/submission/AMC2_Portfolio_Description.pdf) | 3 | XeLaTeX |
+| Round 2 presentation | [main.tex](round-2/submission/presentation/main.tex) | [AMC2_Presentation.pdf](round-2/submission/AMC2_Presentation.pdf) | 17 | XeLaTeX |
+| Round 3 report | [main.tex](round-3/submission/latex/main.tex) | [AMC3_Report.pdf](round-3/submission/AMC3_Report.pdf) | 12 | pdfLaTeX |
 
-## Build all five locally
+## Build the documents
 
-Use a TeX installation with **XeLaTeX** and **latexmk**. MacTeX is installed on the current Mac; TeX Live also works with the required packages. Python runs the small build helper and needs no extra Python packages.
+Use a TeX installation containing `latexmk`, XeLaTeX and pdfLaTeX, such as MacTeX or TeX Live. The small build helper uses Python's standard library. From the repository root:
 
-From the repository root:
-
-```bash
+```sh
 python scripts/build_documents.py
 ```
 
-The PDFs go into `build/documents/`. To rebuild just one:
+This builds all six documents into `build/documents/`. To build only Round 3:
 
-```bash
-python scripts/build_documents.py round-2-presentation
+```sh
+python scripts/build_documents.py round-3-report
 ```
 
-The helper runs enough LaTeX passes to resolve contents, slide counts and references. It reads the saved source folders and writes temporary compiler files outside them. It leaves the saved deliverables and website copies unchanged, so edits can be reviewed before publication. `build/` and temporary LaTeX files are ignored by Git.
+The helper selects the correct engine, resolves contents and references, and keeps compiler files in a temporary folder. It preserves the saved submission PDFs and website files. No market-data download or notebook execution is needed for the document builds.
 
-The checked-in fonts and figures are sufficient for these document builds; no market-data download or notebook execution is needed. Regenerating the analysis or changing chart inputs is a separate step described in each round's notebook.
+Round 3 uses Lato and pdfLaTeX. Its figures are drawn in `main.tex`; the adjacent logo is its only image dependency. Round 1 and Round 2 use the saved DM Sans fonts and require XeLaTeX because their sources use `fontspec`.
+
+## Edit in VS Code
+
+Open the Desktop `meridian-capital` folder and use LaTeX Workshop. For Round 1 and Round 2 choose the `latexmk (xelatex)` recipe. For the Round 3 report choose a pdfLaTeX recipe. Run **LaTeX Workshop: Build LaTeX project**, then **View LaTeX PDF file**.
+
+Compiler output goes into a Git-ignored `build/` folder. Review a rebuilt document before replacing a saved submission PDF or website copy.
 
 ## Edit in Overleaf
 
-Upload the full source folder, including its font and figure subfolders, and choose **XeLaTeX**. Each document has a `main.tex` except the separate Round 2 portfolio description. The presentation source ZIPs can also be uploaded directly:
+Upload the full source folder for the document, including fonts and figures. Set the engine from the table above. For Round 3, upload `main.tex` and `Meridian-Capital-Official-Logo.png` and choose pdfLaTeX.
 
-- [Round 1 presentation source](round-1/submission/Presentation_Source.zip)
-- [Round 2 presentation source](round-2/submission/AMC2_Presentation_Source.zip)
+Shared projects: [Round 1 report](https://www.overleaf.com/project/6acea052fb4be150601f2382), [Round 1 presentation](https://www.overleaf.com/project/6acf74587cbaa56d0ba71183), [Round 2 report](https://www.overleaf.com/project/6ae9ddb29f60dfa97d0803c2), [Round 2 presentation](https://www.overleaf.com/project/6ae9e2672f6ea8c4f0fddc87), [Round 3 report](https://www.overleaf.com/project/6b01a9b0143915e4ba1d2ee1).
 
-Shared projects: [Round 1 report](https://www.overleaf.com/project/6acea052fb4be150601f2382), [Round 1 presentation](https://www.overleaf.com/project/6acf74587cbaa56d0ba71183), [Round 2 report](https://www.overleaf.com/project/6ae9ddb29f60dfa97d0803c2), [Round 2 presentation](https://www.overleaf.com/project/6ae9e2672f6ea8c4f0fddc87).
+## Recalculate the research
 
-[document-build-verification.json](document-build-verification.json) records the build checks and file hashes. A TeX rebuild can change PDF metadata or small rendering details across TeX versions; the stored report PDFs remain the submission record. Earlier presentation versions remain in Git history.
+The [Round 1](round-1/readme.md) and [Round 2](round-2/readme.md) folders contain their submitted research notebooks and saved data. The [Round 3 notebooks](round-3/readme.md) cover performance, signals, macro and the final portfolio.
+
+```sh
+conda activate base
+python research/round-3/code/run_notebooks.py
+```
+
+Notebook outputs and CSV tables recalculate from saved inputs. The report records the final allocation and dated observations; its inline diagrams do not update automatically when assumptions change. Review the report, model and quantities together after any change. This repository update does not publish a Round 3 website page or update the presentation.
