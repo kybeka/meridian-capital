@@ -35,7 +35,7 @@ conda activate base
 python scripts/build_round3_page.py
 ```
 
-The builder copies the final report, model and holdings from `research/round-3`, updates the research-library links and adds the review label. This command prepares local files only. Publication happens separately after review.
+The builder copies the final report, model and holdings from `research/round-3`, updates the research-library links and adds the review label. Use `python scripts/build_round3_page.py --release` for the approved publication version. Both commands prepare local files; GitHub Pages publishes the committed `dist` files when the change reaches `main`.
 
 Use relative links for local assets and documents so the site works under the repository's Pages path. Put published PDFs in `dist/materials/` and link to `materials/filename.pdf`. Keep each website PDF identical to its corresponding file under `research/round-1/submission/` or `research/round-2/submission/`.
 

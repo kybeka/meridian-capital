@@ -35,7 +35,7 @@ def heading(identifier, title, intro):
     return f'<div class="editorial-heading"><h2 id="{identifier}">{title}</h2><p>{intro}</p></div>'
 
 
-def update_home(dist):
+def update_home(dist, preview=True):
     path = dist / "index.html"
     page = path.read_text()
     panel = f'''<div id="round3-panel" role="tabpanel" aria-labelledby="round3-tab" class="round-panel">
@@ -64,6 +64,8 @@ def update_home(dist):
     page = re.sub(r'<div class="chapter-bar">.*?</div>', '<div class="chapter-bar"><span class="chapter-label">CURRENT ROUND</span><strong>03 · Quantitative &amp; macro investing</strong><span class="stage">Research ready for review</span><a href="round-3.html">Explore the Round 3 allocation</a></div>', page, count=1)
     page = page.replace('In Round 3, we’ll use quantitative signals and macroeconomic analysis to guide our positions, within the challenge’s tracking error limit.', 'We combine a momentum–profitability stock screen with short Treasuries and gold. <a class="text-link" href="round-3.html">Explore Round 3</a>')
     page = page.replace('<span>Current allocation</span><a class="text-link" href="round-2.html">', '<span>Round 2 tracker holdings</span><a class="text-link" href="round-2.html">')
+    if not preview:
+        page = page.replace("Research ready for review", "Report and notebooks available")
     path.write_text(page)
 
 
@@ -250,7 +252,7 @@ def build(root, preview=True):
     shutil.copyfile(research / 'submission/AMC3_Report.pdf', dist / 'materials/round-3-report.pdf')
     shutil.copyfile(results / 'Meridian_Round3_Model.xlsx', dist / 'materials/round-3-model.xlsx')
     shutil.copyfile(results / 'selected_positions.csv', dist / 'data/round3-holdings.csv')
-    update_home(dist)
+    update_home(dist, preview=preview)
     print(f"Prepared Round 3 {'review preview' if preview else 'page'}: {len(positions)} records, NAV {dollars(nav)}, cash {dollars(cash)}")
 
 
