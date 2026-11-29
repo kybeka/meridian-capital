@@ -28,6 +28,15 @@ node preview.mjs
 
 Open http://127.0.0.1:4173. Stop the server with Ctrl+C.
 
+The Round 3 breakdown is at `http://127.0.0.1:4173/round-3.html`. It includes the final report, Excel model, holdings and links to all four notebooks. To refresh it after the submitted inputs or result tables change:
+
+```sh
+conda activate base
+python scripts/build_round3_page.py
+```
+
+The builder copies the final report, model and holdings from `research/round-3`, updates the research-library links and adds the review label. This command prepares local files only. Publication happens separately after review.
+
 Use relative links for local assets and documents so the site works under the repository's Pages path. Put published PDFs in `dist/materials/` and link to `materials/filename.pdf`. Keep each website PDF identical to its corresponding file under `research/round-1/submission/` or `research/round-2/submission/`.
 
 ## Round 1 code
