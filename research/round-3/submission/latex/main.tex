@@ -489,40 +489,40 @@ Results are also saved for 15, 23 and 38 sessions and 30 calendar days. The long
 \node[anchor=north west,text=navy,font=\sffamily\bfseries\small] at (5.7,1.7) {Regime};
 \node[anchor=north west,text=navy,font=\sffamily\bfseries\small] at (11.4,1.7) {Allocation};
 \draw[line] (0,1.2)--(4.8,1.2);\draw[line] (5.7,1.2)--(10.5,1.2);\draw[line] (11.4,1.2)--(16.2,1.2);
-\node[anchor=north west,text width=4.8cm,align=left] at (0,1.07) {PMI 54.5 $>50$\\CPI 3.7\% $>3.0\%$ a year earlier\\September observations};
+\node[anchor=north west,text width=4.8cm,align=left] at (0,1.07) {PMI: Sep 54.5; Oct 55.5\\Sep CPI: $3.7\%>3.0\%$ (2025)\\Latest full pair: Sep 2026};
 \node[anchor=north west,text width=4.8cm,align=left] at (5.7,1.07) {\textbf{Overheating}\\CFNAI cross-check: -0.047\\Broad growth near trend};
-\node[anchor=north west,text width=4.8cm,align=left] at (11.4,1.07) {\textbf{5\% SHY: short Treasury income}\\\textbf{3\% GLD: gold protection}\\8\% of portfolio NAV};
+\node[anchor=north west,text width=4.8cm,align=left] at (11.4,1.07) {\textbf{5\% SHY: short Treasury income}\\\textbf{3\% GLD: gold diversification}\\8\% of portfolio NAV};
 \draw[->,navy] (4.95,.65)--(5.5,.65);\draw[->,navy] (10.65,.65)--(11.2,.65);
 \end{tikzpicture}\end{center}
-Our baseline is \textbf{overheating}. October manufacturing PMI is 55.5; personal consumption expenditures (PCE) inflation is 3.8\% year-on-year, core 3.3\%. The slightly negative August--October Chicago Fed National Activity Index (CFNAI) average adds \textbf{stagflation risk}. October CPI year-on-year comparisons are unavailable, so the diagram uses September's actual figures. The portfolio already holds \textbf{56.4\% in equities and 15.1\% in DBC}, participating in continued expansion. Our discretionary macro allocation balances that cyclical exposure around the December Fed and inflation releases.
+We use short Treasury income and gold to balance our cyclical holdings ahead of the 9 December Fed decision and 10 December CPI release. Our baseline is \textbf{overheating}: October manufacturing PMI is 55.5; personal consumption expenditures (PCE) inflation is 3.8\% year-on-year, core 3.3\%. The slightly negative August--October Chicago Fed National Activity Index (CFNAI) average adds \textbf{stagflation risk}. September is the latest complete PMI/CPI pair because October CPI year-on-year is unavailable. Equities and DBC already account for \textbf{56.4\% and 15.1\% of NAV}.
 
 \subsection{Instruments, Return Case and Sizing}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
 \hd{Long USD-listed ETF}&\hd{Why this exposure and weight}\\\midrule
-\textbf{5\% SHY}&iShares 1--3 Year Treasury Bond ETF. SEC yield 4.55\%, effective duration 1.77 years (25 Nov). Income is the base return case; rate relief offers upside. Short duration limits the price loss if overheating keeps yields high.\\[3pt]
-\textbf{3\% GLD}&SPDR Gold Shares, holding physical gold. Central-bank and investment demand support the case for policy and fiscal protection through December. Gold pays no income and can fall with higher real yields or a stronger dollar.\\\bottomrule
+\textbf{5\% SHY}&iShares 1--3 Year Treasury Bond ETF. SEC yield 4.55\%, duration 1.77 years (25 Nov). Income drives the return case. Short duration limits exposure to further yield rises, which can still outweigh income over our short holding period.\\[3pt]
+\textbf{3\% GLD}&SPDR Gold Shares holds physical gold. Central-bank and investment demand support a modest allocation for policy and fiscal uncertainty. Gold pays no income and can fall when real yields or the dollar rise.\\\bottomrule
 \end{tabularx}\end{center}
-More capital goes into Treasury income, with a smaller allocation to the more volatile gold exposure. Treasury income compensates for lending and some duration risk; the gold case depends on demand for protection. A 100bp short-yield rise costs about 0.09\% of NAV in SHY; a 15\% gold fall costs 0.45\%. The combined scenario costs \textbf{0.54\% of NAV} before income. These loss tolerances determine the 5\%/3\% mix.
+We put more into Treasury income because gold is more volatile. Carry compensates for lending and duration risk; gold can benefit from demand for protection. A 100bp short-yield rise costs about 0.09\% of NAV in SHY; a 15\% gold fall costs 0.45\%. We accept a combined \textbf{0.54\% NAV loss} before income in this scenario.
 
-SHY overlaps VGSH; substitution leaves frozen-period results virtually unchanged. We retain SHY for its liquid 1--3 year Treasury exposure. IEF takes more duration risk, FLOT adds credit risk, and miners add operating risk. The quant holding AUGO already adds gold-miner exposure.
+STIP already provides short inflation-linked exposure at \textbf{17.39\% of current NAV} (29.03\% in the SAA benchmark). SHY overlaps VGSH; substitution barely changes our tests. IEF adds duration, FLOT adds credit risk, and miners add operating risk; the quant basket includes AUGO. In the TA's overheating example, IEF earns Sharpe 0.42, stocks 0.32, gold 0.27 and DBC 0.04. IEF/gold t-statistics are weak (1.52/0.98); IEF has longer maturity than SHY.
 
 \begin{center}\footnotesize\begin{tabular}{@{}lrrrr@{}}\toprule
 \hd{60-month fixed mix}&\hd{Sharpe}&\hd{Volatility}&\hd{Max drawdown}&\hd{Skew}\\\midrule
 SHY / GLD, 5:3&0.513&7.20\%&-10.08\%&-0.09\\
 Original SAA&0.627&7.89\%&-10.90\%&-0.68\\\bottomrule
 \end{tabular}\end{center}
-\figurenote{November 2021--October 2026, monthly USD total returns and the saved Treasury proxy; monthly rebalancing for this fixed-mix diagnostic. This tests the exposure, without a historical regime-timing rule.}
+\figurenote{November 2021--October 2026; monthly USD returns and Treasury proxy. Fixed 5:3 weights, rebalanced monthly, with no regime-switching rule.}
 
-Returning the 8\% macro capital to the core raises full-portfolio estimated volatility from 9.55\% to 9.95\%. Both versions beat SAA's Sharpe in 11 of 18 non-overlapping frozen windows. The case for macro is limited defensive exposure; these tests establish no clear Sharpe improvement from the addition.
+Putting the macro capital back in the core raises estimated volatility from 9.55\% to 9.95\%. Both versions beat SAA's Sharpe in 11 of 18 non-overlapping windows. Adding macro has no clear Sharpe advantage in these tests.
 
 \subsection{Failure Conditions and Exit Events}
-An inflation and real-yield shock can hurt both ETFs. A strong equity rally creates opportunity cost. Gold's 10.2\% Round 2 fall and the mix's -0.09 historical skew show that protection can lose money.
+Our whole-portfolio inflation/real-yield scenario loses 6.94\% versus 0.93\% for SAA; SHY/GLD contribute 0.525 percentage points of that loss. A strong equity rally creates opportunity cost. Gold fell 10.2\% in Round 2, and the mix's historical skew is -0.09.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
 \hd{Position}&\hd{Event that would make us close the position}\\\midrule
-SHY&Core CPI on 10 Dec or core PCE on 23 Dec at least 0.4\% month-on-month: roughly 4.9\% annualised, weakening our rate-relief case. This is our inflation risk threshold.\\
-GLD&CFNAI three-month average above zero on 21 Dec \emph{and} core PCE below 3.3\% year-on-year on 23 Dec: improving broad growth and easing inflation weaken the stress-protection case.\\\bottomrule
+SHY&Core CPI on 10 Dec or core PCE on 23 Dec at least 0.4\% month-on-month (about 4.9\% annualised): renewed inflation raises the risk that yield losses outweigh short-horizon income.\\
+GLD&Combined condition: CFNAI three-month average above zero on 21 Dec \emph{and} core PCE below 3.3\% year-on-year on 23 Dec. Improving growth with easing inflation weakens the stress-protection case.\\\bottomrule
 \end{tabularx}\end{center}
-Holdings stay frozen through 27 December; these monitoring thresholds define when our case for each position would fail.
+Holdings stay frozen through 27 December. These judgement-based thresholds define when we would review each position's investment case.
 
 \clearpage
 
