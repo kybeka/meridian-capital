@@ -232,3 +232,21 @@ html:has(.research-page){scroll-padding-top:0}
 .grouped-holdings .contribution-row{grid-template-columns:minmax(65px,1.3fr) minmax(18px,.6fr) 57px;gap:.35rem;font-size:.72rem;margin:.35rem 0;line-height:1.3}
 .grouped-holdings .contribution-row>span:first-child{overflow-wrap:normal}
 @media(max-width:600px){.contribution-sections{gap:.7rem}.grouped-holdings .contribution-row{grid-template-columns:minmax(0,1fr) 54px}.grouped-holdings .contribution-track{display:none}.contribution-group-heading{flex-wrap:wrap;font-size:.7rem}.peer-tooltip.grouped-holdings{padding:.7rem}.peer-plot.with-contributions{min-height:550px}}
+
+/* Published holdings directory */
+.team-directory{margin:1.5rem 0 2rem;border-top:1px solid #d7d9d1;border-bottom:1px solid #d7d9d1;padding:1.1rem 0;line-height:1.6}
+.team-directory>summary{font-size:1.1rem;font-weight:600;cursor:pointer;color:#173242}
+.team-directory>p{max-width:78ch}
+.team-directory a{color:#173242;text-underline-offset:3px}
+.team-directory-item{border-top:1px solid #d7d9d1;padding:.9rem 0}
+.team-directory-item>summary{cursor:pointer;display:list-item}
+.team-directory-item>summary strong{margin-right:1rem;font-size:1rem}
+.team-directory-item>summary span{display:inline-block;color:#5e6c72;font-size:.875rem}
+.team-directory-item>p{max-width:80ch}
+.team-holdings-table{max-height:22rem;overflow:auto;margin:1rem 0;border:1px solid #d7d9d1}
+.team-holdings-table table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.team-holdings-table caption{text-align:left;padding:.6rem .8rem;color:#5e6c72}
+.team-holdings-table th,.team-holdings-table td{padding:.45rem .8rem;text-align:left;border-top:1px solid #d7d9d1}
+.team-holdings-table th{position:sticky;top:0;background:#f7f5ef}
+.team-holdings-table td:nth-child(2),.team-holdings-table th:nth-child(2){text-align:right}
+@media(max-width:600px){.team-directory-item>summary span{display:block;margin-left:1rem}.team-holdings-table th,.team-holdings-table td{padding:.45rem .6rem}}

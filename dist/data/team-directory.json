@@ -1,0 +1,2101 @@
+{
+  "checked_on": "2026-11-30",
+  "official_directory_url": "https://sites.google.com/view/assetmanagementchallenge2026/home",
+  "teams": [
+    {
+      "id": "matterhorn",
+      "name": "Matterhorn Capital",
+      "website": "https://matterhorncapitalmanagement.com/",
+      "round": 3,
+      "reference_date": "2026-11-27",
+      "checked_on": "2026-11-30",
+      "chart_included": true,
+      "note": "Published Round 3 holdings; included in the common-price chart.",
+      "source_url": "https://matterhorncapitalmanagement.com/data/holdings.json",
+      "cash_usd": 12638.61,
+      "positions": [
+        {
+          "ticker": "VTI",
+          "shares": 21143,
+          "currency": "USD",
+          "price": 359.4
+        },
+        {
+          "ticker": "VEA",
+          "shares": 106772,
+          "currency": "USD",
+          "price": 66.86
+        },
+        {
+          "ticker": "IEMG",
+          "shares": 100675,
+          "currency": "USD",
+          "price": 70.84
+        },
+        {
+          "ticker": "BND",
+          "shares": 175684,
+          "currency": "USD",
+          "price": 71.38
+        },
+        {
+          "ticker": "BNDX",
+          "shares": 325641,
+          "currency": "USD",
+          "price": 47.61
+        },
+        {
+          "ticker": "TIP",
+          "shares": 100676,
+          "currency": "USD",
+          "price": 105.67
+        },
+        {
+          "ticker": "GLD",
+          "shares": 23245,
+          "currency": "USD",
+          "price": 334.4
+        },
+        {
+          "ticker": "BCI",
+          "shares": 366766,
+          "currency": "USD",
+          "price": 23.57
+        },
+        {
+          "ticker": "NVDA",
+          "shares": 12868,
+          "currency": "USD",
+          "price": 150.49
+        },
+        {
+          "ticker": "PEP",
+          "shares": 13392,
+          "currency": "USD",
+          "price": 144.6
+        },
+        {
+          "ticker": "ABBV",
+          "shares": 6634,
+          "currency": "USD",
+          "price": 291.88
+        },
+        {
+          "ticker": "DRI",
+          "shares": 7960,
+          "currency": "USD",
+          "price": 243.26
+        },
+        {
+          "ticker": "ASND",
+          "shares": 1493,
+          "currency": "USD",
+          "price": 279.48
+        },
+        {
+          "ticker": "CBOE",
+          "shares": 1188,
+          "currency": "USD",
+          "price": 351.12
+        },
+        {
+          "ticker": "CF",
+          "shares": 3492,
+          "currency": "USD",
+          "price": 119.5
+        },
+        {
+          "ticker": "CHE",
+          "shares": 740,
+          "currency": "USD",
+          "price": 563.86
+        },
+        {
+          "ticker": "CL",
+          "shares": 4183,
+          "currency": "USD",
+          "price": 99.76
+        },
+        {
+          "ticker": "COKE",
+          "shares": 1897,
+          "currency": "USD",
+          "price": 219.99
+        },
+        {
+          "ticker": "COP",
+          "shares": 3050,
+          "currency": "USD",
+          "price": 136.8
+        },
+        {
+          "ticker": "CVX",
+          "shares": 1964,
+          "currency": "USD",
+          "price": 212.45
+        },
+        {
+          "ticker": "DINO",
+          "shares": 4804,
+          "currency": "USD",
+          "price": 86.87
+        },
+        {
+          "ticker": "EOG",
+          "shares": 2806,
+          "currency": "USD",
+          "price": 148.7
+        },
+        {
+          "ticker": "EXEL",
+          "shares": 6173,
+          "currency": "USD",
+          "price": 67.61
+        },
+        {
+          "ticker": "FAST",
+          "shares": 7814,
+          "currency": "USD",
+          "price": 53.41
+        },
+        {
+          "ticker": "GWW",
+          "shares": 291,
+          "currency": "USD",
+          "price": 1431.87
+        },
+        {
+          "ticker": "HALO",
+          "shares": 4402,
+          "currency": "USD",
+          "price": 94.8
+        },
+        {
+          "ticker": "HRB",
+          "shares": 8851,
+          "currency": "USD",
+          "price": 47.15
+        },
+        {
+          "ticker": "JNJ",
+          "shares": 1514,
+          "currency": "USD",
+          "price": 275.51
+        },
+        {
+          "ticker": "KO",
+          "shares": 4285,
+          "currency": "USD",
+          "price": 97.4
+        },
+        {
+          "ticker": "LMT",
+          "shares": 688,
+          "currency": "USD",
+          "price": 605.88
+        },
+        {
+          "ticker": "MNST",
+          "shares": 9799,
+          "currency": "USD",
+          "price": 42.59
+        },
+        {
+          "ticker": "MO",
+          "shares": 5428,
+          "currency": "USD",
+          "price": 76.89
+        },
+        {
+          "ticker": "MPC",
+          "shares": 1159,
+          "currency": "USD",
+          "price": 359.8
+        },
+        {
+          "ticker": "MUSA",
+          "shares": 818,
+          "currency": "USD",
+          "price": 510.02
+        },
+        {
+          "ticker": "OXY",
+          "shares": 7704,
+          "currency": "USD",
+          "price": 54.17
+        },
+        {
+          "ticker": "PM",
+          "shares": 2222,
+          "currency": "USD",
+          "price": 187.8
+        },
+        {
+          "ticker": "PSX",
+          "shares": 1723,
+          "currency": "USD",
+          "price": 242.12
+        },
+        {
+          "ticker": "VLO",
+          "shares": 1267,
+          "currency": "USD",
+          "price": 329.39
+        },
+        {
+          "ticker": "VRSN",
+          "shares": 1303,
+          "currency": "USD",
+          "price": 320.2
+        },
+        {
+          "ticker": "WST",
+          "shares": 1139,
+          "currency": "USD",
+          "price": 366.17
+        },
+        {
+          "ticker": "XOM",
+          "shares": 2605,
+          "currency": "USD",
+          "price": 160.18
+        }
+      ]
+    },
+    {
+      "id": "meridian",
+      "name": "Meridian Capital",
+      "website": "https://kybeka.github.io/meridian-capital/",
+      "round": 3,
+      "reference_date": "2026-11-27",
+      "checked_on": "2026-11-30",
+      "chart_included": true,
+      "note": "Confirmed Round 3 holdings; included in the common-price chart.",
+      "source_url": "https://github.com/kybeka/meridian-capital/blob/main/research/tracking/round3-positions.json",
+      "cash_usd": 18.3,
+      "positions": [
+        {
+          "ticker": "ADBE",
+          "shares": 14382,
+          "currency": "USD",
+          "price": 234.79
+        },
+        {
+          "ticker": "ALAB",
+          "shares": 2152,
+          "currency": "USD",
+          "price": 206.84
+        },
+        {
+          "ticker": "AMAT",
+          "shares": 1382,
+          "currency": "USD",
+          "price": 322.04
+        },
+        {
+          "ticker": "AUGO",
+          "shares": 6539,
+          "currency": "USD",
+          "price": 68.09
+        },
+        {
+          "ticker": "DBC",
+          "shares": 494355,
+          "currency": "USD",
+          "price": 29.55
+        },
+        {
+          "ticker": "DELL",
+          "shares": 1404,
+          "currency": "USD",
+          "price": 316.96
+        },
+        {
+          "ticker": "DINO",
+          "shares": 5126,
+          "currency": "USD",
+          "price": 86.87
+        },
+        {
+          "ticker": "EEMV",
+          "shares": 80171,
+          "currency": "USD",
+          "price": 69.3
+        },
+        {
+          "ticker": "ETSY",
+          "shares": 5602,
+          "currency": "USD",
+          "price": 79.49
+        },
+        {
+          "ticker": "EXEL",
+          "shares": 6586,
+          "currency": "USD",
+          "price": 67.61
+        },
+        {
+          "ticker": "FTNT",
+          "shares": 3192,
+          "currency": "USD",
+          "price": 139.48
+        },
+        {
+          "ticker": "GLD",
+          "shares": 8655,
+          "currency": "USD",
+          "price": 334.4
+        },
+        {
+          "ticker": "HALO",
+          "shares": 4697,
+          "currency": "USD",
+          "price": 94.8
+        },
+        {
+          "ticker": "HPQ",
+          "shares": 63763,
+          "currency": "USD",
+          "price": 32.15
+        },
+        {
+          "ticker": "HRL",
+          "shares": 305167,
+          "currency": "USD",
+          "price": 22.72
+        },
+        {
+          "ticker": "ILMN",
+          "shares": 2164,
+          "currency": "USD",
+          "price": 205.74
+        },
+        {
+          "ticker": "KR",
+          "shares": 116215,
+          "currency": "USD",
+          "price": 69.36
+        },
+        {
+          "ticker": "LRCX",
+          "shares": 2310,
+          "currency": "USD",
+          "price": 192.69
+        },
+        {
+          "ticker": "MPC",
+          "shares": 1237,
+          "currency": "USD",
+          "price": 359.8
+        },
+        {
+          "ticker": "MU",
+          "shares": 688,
+          "currency": "USD",
+          "price": 646.95
+        },
+        {
+          "ticker": "NTAP",
+          "shares": 2578,
+          "currency": "USD",
+          "price": 172.67
+        },
+        {
+          "ticker": "NTNX",
+          "shares": 9576,
+          "currency": "USD",
+          "price": 46.5
+        },
+        {
+          "ticker": "PSX",
+          "shares": 1839,
+          "currency": "USD",
+          "price": 242.12
+        },
+        {
+          "ticker": "RNG",
+          "shares": 6240,
+          "currency": "USD",
+          "price": 71.36
+        },
+        {
+          "ticker": "SCCO",
+          "shares": 3029,
+          "currency": "USD",
+          "price": 146.99
+        },
+        {
+          "ticker": "SCHD",
+          "shares": 53956,
+          "currency": "USD",
+          "price": 35.67
+        },
+        {
+          "ticker": "SHY",
+          "shares": 59104,
+          "currency": "USD",
+          "price": 81.62
+        },
+        {
+          "ticker": "SMTC",
+          "shares": 4573,
+          "currency": "USD",
+          "price": 97.36
+        },
+        {
+          "ticker": "SN",
+          "shares": 1879,
+          "currency": "USD",
+          "price": 236.98
+        },
+        {
+          "ticker": "SNDK",
+          "shares": 5216,
+          "currency": "USD",
+          "price": 85.36
+        },
+        {
+          "ticker": "SPY",
+          "shares": 20520,
+          "currency": "USD",
+          "price": 728.32
+        },
+        {
+          "ticker": "STIP",
+          "shares": 167101,
+          "currency": "USD",
+          "price": 100.39
+        },
+        {
+          "ticker": "TER",
+          "shares": 1997,
+          "currency": "USD",
+          "price": 222.96
+        },
+        {
+          "ticker": "TXN",
+          "shares": 1579,
+          "currency": "USD",
+          "price": 281.85
+        },
+        {
+          "ticker": "VGSH",
+          "shares": 49995,
+          "currency": "USD",
+          "price": 57.84
+        },
+        {
+          "ticker": "VICR",
+          "shares": 3394,
+          "currency": "USD",
+          "price": 131.17
+        },
+        {
+          "ticker": "VLO",
+          "shares": 1351,
+          "currency": "USD",
+          "price": 329.39
+        },
+        {
+          "ticker": "WDC",
+          "shares": 1524,
+          "currency": "USD",
+          "price": 292.11
+        }
+      ]
+    },
+    {
+      "id": "rivemont",
+      "name": "Rivemont Capital",
+      "website": "https://rivemontcap.netlify.app/",
+      "round": 3,
+      "reference_date": "2026-11-27",
+      "checked_on": "2026-11-30",
+      "chart_included": true,
+      "note": "Published Round 3 holdings; included in the common-price chart.",
+      "source_url": "https://rivemontcap.netlify.app/js/live-data.js?v=20261130a",
+      "cash_usd": 3340.17,
+      "positions": [
+        {
+          "ticker": "IVV",
+          "shares": 20251,
+          "currency": "USD",
+          "price": 731.9
+        },
+        {
+          "ticker": "VXUS",
+          "shares": 74558,
+          "currency": "USD",
+          "price": 79.52
+        },
+        {
+          "ticker": "VGIT",
+          "shares": 226176,
+          "currency": "USD",
+          "price": 57.67
+        },
+        {
+          "ticker": "VTIP",
+          "shares": 210486,
+          "currency": "USD",
+          "price": 48.73
+        },
+        {
+          "ticker": "BCI",
+          "shares": 377316,
+          "currency": "USD",
+          "price": 23.57
+        },
+        {
+          "ticker": "GLDM",
+          "shares": 88736,
+          "currency": "USD",
+          "price": 72.16
+        },
+        {
+          "ticker": "HQY",
+          "shares": 64262,
+          "currency": "USD",
+          "price": 96.79
+        },
+        {
+          "ticker": "EWT",
+          "shares": 32884,
+          "currency": "USD",
+          "price": 86.69
+        },
+        {
+          "ticker": "SMH",
+          "shares": 6478,
+          "currency": "USD",
+          "price": 440.06
+        },
+        {
+          "ticker": "MO",
+          "shares": 7535,
+          "currency": "USD",
+          "price": 76.89
+        },
+        {
+          "ticker": "APA",
+          "shares": 12568,
+          "currency": "USD",
+          "price": 46.1
+        },
+        {
+          "ticker": "AUGO",
+          "shares": 8509,
+          "currency": "USD",
+          "price": 68.09
+        },
+        {
+          "ticker": "BBWI",
+          "shares": 28306,
+          "currency": "USD",
+          "price": 20.47
+        },
+        {
+          "ticker": "BBY",
+          "shares": 5561,
+          "currency": "USD",
+          "price": 104.18
+        },
+        {
+          "ticker": "BJ",
+          "shares": 5764,
+          "currency": "USD",
+          "price": 100.51
+        },
+        {
+          "ticker": "CF",
+          "shares": 4848,
+          "currency": "USD",
+          "price": 119.5
+        },
+        {
+          "ticker": "LNG",
+          "shares": 1899,
+          "currency": "USD",
+          "price": 305.04
+        },
+        {
+          "ticker": "CVX",
+          "shares": 2727,
+          "currency": "USD",
+          "price": 212.45
+        },
+        {
+          "ticker": "CHRD",
+          "shares": 4324,
+          "currency": "USD",
+          "price": 134.0
+        },
+        {
+          "ticker": "COLM",
+          "shares": 7153,
+          "currency": "USD",
+          "price": 81.0
+        },
+        {
+          "ticker": "COP",
+          "shares": 4235,
+          "currency": "USD",
+          "price": 136.8
+        },
+        {
+          "ticker": "CROX",
+          "shares": 3576,
+          "currency": "USD",
+          "price": 162.02
+        },
+        {
+          "ticker": "DLTR",
+          "shares": 3901,
+          "currency": "USD",
+          "price": 148.53
+        },
+        {
+          "ticker": "DBX",
+          "shares": 15601,
+          "currency": "USD",
+          "price": 37.14
+        },
+        {
+          "ticker": "EOG",
+          "shares": 3896,
+          "currency": "USD",
+          "price": 148.7
+        },
+        {
+          "ticker": "ETSY",
+          "shares": 7289,
+          "currency": "USD",
+          "price": 79.49
+        },
+        {
+          "ticker": "EXEL",
+          "shares": 8570,
+          "currency": "USD",
+          "price": 67.61
+        },
+        {
+          "ticker": "FIVE",
+          "shares": 2693,
+          "currency": "USD",
+          "price": 215.14
+        },
+        {
+          "ticker": "HRB",
+          "shares": 12289,
+          "currency": "USD",
+          "price": 47.15
+        },
+        {
+          "ticker": "HALO",
+          "shares": 6112,
+          "currency": "USD",
+          "price": 94.8
+        },
+        {
+          "ticker": "DINO",
+          "shares": 6670,
+          "currency": "USD",
+          "price": 86.87
+        },
+        {
+          "ticker": "M",
+          "shares": 23727,
+          "currency": "USD",
+          "price": 24.42
+        },
+        {
+          "ticker": "MPC",
+          "shares": 1610,
+          "currency": "USD",
+          "price": 359.8
+        },
+        {
+          "ticker": "MAS",
+          "shares": 6642,
+          "currency": "USD",
+          "price": 87.23
+        },
+        {
+          "ticker": "MTCH",
+          "shares": 13611,
+          "currency": "USD",
+          "price": 42.57
+        },
+        {
+          "ticker": "MU",
+          "shares": 895,
+          "currency": "USD",
+          "price": 646.95
+        },
+        {
+          "ticker": "MUSA",
+          "shares": 1136,
+          "currency": "USD",
+          "price": 510.02
+        },
+        {
+          "ticker": "NTAP",
+          "shares": 3355,
+          "currency": "USD",
+          "price": 172.67
+        },
+        {
+          "ticker": "OVV",
+          "shares": 9386,
+          "currency": "USD",
+          "price": 61.73
+        },
+        {
+          "ticker": "PR",
+          "shares": 26900,
+          "currency": "USD",
+          "price": 21.54
+        },
+        {
+          "ticker": "PSX",
+          "shares": 2393,
+          "currency": "USD",
+          "price": 242.12
+        },
+        {
+          "ticker": "RNG",
+          "shares": 8119,
+          "currency": "USD",
+          "price": 71.36
+        },
+        {
+          "ticker": "RHI",
+          "shares": 15316,
+          "currency": "USD",
+          "price": 37.83
+        },
+        {
+          "ticker": "SNDK",
+          "shares": 6788,
+          "currency": "USD",
+          "price": 85.36
+        },
+        {
+          "ticker": "SCCO",
+          "shares": 3941,
+          "currency": "USD",
+          "price": 146.99
+        },
+        {
+          "ticker": "TPR",
+          "shares": 4526,
+          "currency": "USD",
+          "price": 128.02
+        },
+        {
+          "ticker": "TGT",
+          "shares": 3369,
+          "currency": "USD",
+          "price": 171.97
+        },
+        {
+          "ticker": "FTI",
+          "shares": 9599,
+          "currency": "USD",
+          "price": 60.36
+        },
+        {
+          "ticker": "VLO",
+          "shares": 1759,
+          "currency": "USD",
+          "price": 329.39
+        },
+        {
+          "ticker": "WSM",
+          "shares": 2722,
+          "currency": "USD",
+          "price": 212.86
+        }
+      ]
+    },
+    {
+      "id": "sixfold",
+      "name": "Sixfold Capital",
+      "website": "https://sixfold-capital.github.io/",
+      "round": 3,
+      "reference_date": "2026-11-27",
+      "checked_on": "2026-11-30",
+      "chart_included": true,
+      "note": "Published Round 3 holdings; included in the common-price chart.",
+      "source_url": "https://sixfold-capital.github.io/performance.html?lang=en#holdings-r3",
+      "cash_usd": 3763.79,
+      "positions": [
+        {
+          "ticker": "SPY",
+          "shares": 11433,
+          "currency": "USD",
+          "price": 728.32
+        },
+        {
+          "ticker": "XLE",
+          "shares": 106493,
+          "currency": "USD",
+          "price": 61.67
+        },
+        {
+          "ticker": "HEEM",
+          "shares": 384608,
+          "currency": "USD",
+          "price": 36.99
+        },
+        {
+          "ticker": "STIP",
+          "shares": 236183,
+          "currency": "USD",
+          "price": 100.39
+        },
+        {
+          "ticker": "GLD",
+          "shares": 17886,
+          "currency": "USD",
+          "price": 334.4
+        },
+        {
+          "ticker": "SGOV",
+          "shares": 153173,
+          "currency": "USD",
+          "price": 100.71
+        },
+        {
+          "ticker": "ADBE",
+          "shares": 14441,
+          "currency": "USD",
+          "price": 234.79
+        },
+        {
+          "ticker": "FDS",
+          "shares": 13005,
+          "currency": "USD",
+          "price": 323.12
+        },
+        {
+          "ticker": "ANF",
+          "shares": 2610,
+          "currency": "USD",
+          "price": 184.43
+        },
+        {
+          "ticker": "BBWI",
+          "shares": 23515,
+          "currency": "USD",
+          "price": 20.47
+        },
+        {
+          "ticker": "CHE",
+          "shares": 853,
+          "currency": "USD",
+          "price": 563.86
+        },
+        {
+          "ticker": "CORT",
+          "shares": 7251,
+          "currency": "USD",
+          "price": 66.38
+        },
+        {
+          "ticker": "CROX",
+          "shares": 2971,
+          "currency": "USD",
+          "price": 162.02
+        },
+        {
+          "ticker": "DBX",
+          "shares": 12960,
+          "currency": "USD",
+          "price": 37.14
+        },
+        {
+          "ticker": "EAT",
+          "shares": 2289,
+          "currency": "USD",
+          "price": 210.24
+        },
+        {
+          "ticker": "EXEL",
+          "shares": 7119,
+          "currency": "USD",
+          "price": 67.61
+        },
+        {
+          "ticker": "EXPO",
+          "shares": 5222,
+          "currency": "USD",
+          "price": 92.17
+        },
+        {
+          "ticker": "FHI",
+          "shares": 7883,
+          "currency": "USD",
+          "price": 61.06
+        },
+        {
+          "ticker": "HALO",
+          "shares": 5077,
+          "currency": "USD",
+          "price": 94.8
+        },
+        {
+          "ticker": "HRB",
+          "shares": 10209,
+          "currency": "USD",
+          "price": 47.15
+        },
+        {
+          "ticker": "IESC",
+          "shares": 2694,
+          "currency": "USD",
+          "price": 178.64
+        },
+        {
+          "ticker": "KRYS",
+          "shares": 1381,
+          "currency": "USD",
+          "price": 348.5
+        },
+        {
+          "ticker": "LECO",
+          "shares": 1869,
+          "currency": "USD",
+          "price": 257.43
+        },
+        {
+          "ticker": "LOPE",
+          "shares": 4175,
+          "currency": "USD",
+          "price": 115.29
+        },
+        {
+          "ticker": "MANH",
+          "shares": 1899,
+          "currency": "USD",
+          "price": 253.36
+        },
+        {
+          "ticker": "MEDP",
+          "shares": 796,
+          "currency": "USD",
+          "price": 603.98
+        },
+        {
+          "ticker": "MLI",
+          "shares": 8892,
+          "currency": "USD",
+          "price": 54.13
+        },
+        {
+          "ticker": "MTSI",
+          "shares": 2297,
+          "currency": "USD",
+          "price": 209.55
+        },
+        {
+          "ticker": "NTNX",
+          "shares": 10351,
+          "currency": "USD",
+          "price": 46.5
+        },
+        {
+          "ticker": "QLYS",
+          "shares": 2332,
+          "currency": "USD",
+          "price": 206.33
+        },
+        {
+          "ticker": "SEIC",
+          "shares": 4594,
+          "currency": "USD",
+          "price": 104.76
+        },
+        {
+          "ticker": "SMTC",
+          "shares": 4944,
+          "currency": "USD",
+          "price": 97.36
+        },
+        {
+          "ticker": "SN",
+          "shares": 2031,
+          "currency": "USD",
+          "price": 236.98
+        },
+        {
+          "ticker": "STRL",
+          "shares": 1768,
+          "currency": "USD",
+          "price": 272.25
+        },
+        {
+          "ticker": "UTHR",
+          "shares": 805,
+          "currency": "USD",
+          "price": 597.72
+        },
+        {
+          "ticker": "VICR",
+          "shares": 3669,
+          "currency": "USD",
+          "price": 131.17
+        },
+        {
+          "ticker": "VMI",
+          "shares": 1149,
+          "currency": "USD",
+          "price": 418.78
+        },
+        {
+          "ticker": "WTS",
+          "shares": 1348,
+          "currency": "USD",
+          "price": 356.94
+        }
+      ]
+    },
+    {
+      "id": "swissstreet",
+      "name": "SwissStreet",
+      "website": "https://assetmanagement-theta.vercel.app/",
+      "round": 3,
+      "reference_date": "2026-11-27",
+      "checked_on": "2026-11-30",
+      "chart_included": true,
+      "note": "Published Round 3 holdings; included in the common-price chart.",
+      "source_url": "https://assetmanagement-theta.vercel.app/assets/aistudio/SwissStreet_Round3_Portfolio_Description_59f0c403.pdf",
+      "cash_usd": 3090.43,
+      "positions": [
+        {
+          "ticker": "BIL",
+          "shares": 156526,
+          "currency": "USD",
+          "price": 91.67
+        },
+        {
+          "ticker": "GLD",
+          "shares": 10445,
+          "currency": "USD",
+          "price": 334.4
+        },
+        {
+          "ticker": "VEA",
+          "shares": 63891,
+          "currency": "USD",
+          "price": 66.86
+        },
+        {
+          "ticker": "VTI",
+          "shares": 30429,
+          "currency": "USD",
+          "price": 359.4
+        },
+        {
+          "ticker": "VWO",
+          "shares": 34748,
+          "currency": "USD",
+          "price": 54.08
+        },
+        {
+          "ticker": "CRM",
+          "shares": 7310,
+          "currency": "USD",
+          "price": 198.21
+        },
+        {
+          "ticker": "ENS",
+          "shares": 22419,
+          "currency": "USD",
+          "price": 132.4
+        },
+        {
+          "ticker": "ADC",
+          "shares": 10395,
+          "currency": "USD",
+          "price": 73.15
+        },
+        {
+          "ticker": "ADM",
+          "shares": 11212,
+          "currency": "USD",
+          "price": 67.82
+        },
+        {
+          "ticker": "AM",
+          "shares": 36701,
+          "currency": "USD",
+          "price": 20.72
+        },
+        {
+          "ticker": "AR",
+          "shares": 20327,
+          "currency": "USD",
+          "price": 37.41
+        },
+        {
+          "ticker": "ATO",
+          "shares": 4391,
+          "currency": "USD",
+          "price": 173.16
+        },
+        {
+          "ticker": "BIO",
+          "shares": 2099,
+          "currency": "USD",
+          "price": 362.17
+        },
+        {
+          "ticker": "BYD",
+          "shares": 9612,
+          "currency": "USD",
+          "price": 79.11
+        },
+        {
+          "ticker": "CPT",
+          "shares": 7685,
+          "currency": "USD",
+          "price": 98.95
+        },
+        {
+          "ticker": "CVX",
+          "shares": 3579,
+          "currency": "USD",
+          "price": 212.45
+        },
+        {
+          "ticker": "DAR",
+          "shares": 15554,
+          "currency": "USD",
+          "price": 48.89
+        },
+        {
+          "ticker": "DINO",
+          "shares": 8753,
+          "currency": "USD",
+          "price": 86.87
+        },
+        {
+          "ticker": "DLB",
+          "shares": 13086,
+          "currency": "USD",
+          "price": 58.11
+        },
+        {
+          "ticker": "ED",
+          "shares": 6327,
+          "currency": "USD",
+          "price": 120.18
+        },
+        {
+          "ticker": "EOG",
+          "shares": 5114,
+          "currency": "USD",
+          "price": 148.7
+        },
+        {
+          "ticker": "EQT",
+          "shares": 14663,
+          "currency": "USD",
+          "price": 51.86
+        },
+        {
+          "ticker": "EXE",
+          "shares": 8695,
+          "currency": "USD",
+          "price": 87.45
+        },
+        {
+          "ticker": "FDX",
+          "shares": 2440,
+          "currency": "USD",
+          "price": 311.6
+        },
+        {
+          "ticker": "FR",
+          "shares": 13748,
+          "currency": "USD",
+          "price": 55.31
+        },
+        {
+          "ticker": "GGG",
+          "shares": 10641,
+          "currency": "USD",
+          "price": 71.46
+        },
+        {
+          "ticker": "GLPI",
+          "shares": 19538,
+          "currency": "USD",
+          "price": 38.92
+        },
+        {
+          "ticker": "GNTX",
+          "shares": 38271,
+          "currency": "USD",
+          "price": 19.87
+        },
+        {
+          "ticker": "HON",
+          "shares": 3328,
+          "currency": "USD",
+          "price": 228.48
+        },
+        {
+          "ticker": "INGR",
+          "shares": 8273,
+          "currency": "USD",
+          "price": 91.91
+        },
+        {
+          "ticker": "KIM",
+          "shares": 29214,
+          "currency": "USD",
+          "price": 26.03
+        },
+        {
+          "ticker": "MDT",
+          "shares": 7970,
+          "currency": "USD",
+          "price": 95.41
+        },
+        {
+          "ticker": "MKC",
+          "shares": 15313,
+          "currency": "USD",
+          "price": 49.66
+        },
+        {
+          "ticker": "MLM",
+          "shares": 1401,
+          "currency": "USD",
+          "price": 542.57
+        },
+        {
+          "ticker": "MRP",
+          "shares": 29102,
+          "currency": "USD",
+          "price": 26.13
+        },
+        {
+          "ticker": "NFG",
+          "shares": 10065,
+          "currency": "USD",
+          "price": 75.55
+        },
+        {
+          "ticker": "NNN",
+          "shares": 18088,
+          "currency": "USD",
+          "price": 42.04
+        },
+        {
+          "ticker": "NVST",
+          "shares": 30737,
+          "currency": "USD",
+          "price": 24.74
+        },
+        {
+          "ticker": "OGE",
+          "shares": 14864,
+          "currency": "USD",
+          "price": 51.16
+        },
+        {
+          "ticker": "OHI",
+          "shares": 16060,
+          "currency": "USD",
+          "price": 47.35
+        },
+        {
+          "ticker": "OXY",
+          "shares": 14038,
+          "currency": "USD",
+          "price": 54.17
+        },
+        {
+          "ticker": "PHM",
+          "shares": 5654,
+          "currency": "USD",
+          "price": 134.49
+        },
+        {
+          "ticker": "PR",
+          "shares": 35304,
+          "currency": "USD",
+          "price": 21.54
+        },
+        {
+          "ticker": "PSX",
+          "shares": 3140,
+          "currency": "USD",
+          "price": 242.12
+        },
+        {
+          "ticker": "REG",
+          "shares": 10035,
+          "currency": "USD",
+          "price": 75.78
+        },
+        {
+          "ticker": "REYN",
+          "shares": 29327,
+          "currency": "USD",
+          "price": 25.93
+        },
+        {
+          "ticker": "RS",
+          "shares": 1796,
+          "currency": "USD",
+          "price": 423.25
+        },
+        {
+          "ticker": "SFD",
+          "shares": 39856,
+          "currency": "USD",
+          "price": 19.08
+        },
+        {
+          "ticker": "SNA",
+          "shares": 2095,
+          "currency": "USD",
+          "price": 362.98
+        },
+        {
+          "ticker": "TAP",
+          "shares": 18823,
+          "currency": "USD",
+          "price": 40.4
+        },
+        {
+          "ticker": "UGI",
+          "shares": 22080,
+          "currency": "USD",
+          "price": 34.44
+        },
+        {
+          "ticker": "UHS",
+          "shares": 3941,
+          "currency": "USD",
+          "price": 192.96
+        },
+        {
+          "ticker": "VICI",
+          "shares": 30272,
+          "currency": "USD",
+          "price": 25.12
+        },
+        {
+          "ticker": "WPC",
+          "shares": 11355,
+          "currency": "USD",
+          "price": 66.97
+        },
+        {
+          "ticker": "XOM",
+          "shares": 4747,
+          "currency": "USD",
+          "price": 160.18
+        },
+        {
+          "ticker": "SCHP",
+          "shares": 745362,
+          "currency": "USD",
+          "price": 25.44
+        }
+      ]
+    },
+    {
+      "id": "blackhawk",
+      "name": "BlackHawk Capital",
+      "website": "https://amg-challenge.github.io/blackhawk-capital/",
+      "round": 2,
+      "reference_date": "2026-11-06",
+      "checked_on": "2026-11-30",
+      "chart_included": false,
+      "note": "Round 2 report lists 12 positions, including Canadian National Railway and Sanofi in local currencies. No Round 3 holdings were found on the site or in its public repository.",
+      "source_url": "https://amg-challenge.github.io/blackhawk-capital/BlackHawk_Capital_Round2_Report1.pdf",
+      "cash_usd": 1156,
+      "positions": [
+        {
+          "ticker": "VOO US",
+          "shares": 12284,
+          "currency": "USD",
+          "price": 675.99
+        },
+        {
+          "ticker": "VTV US",
+          "shares": 39602,
+          "currency": "USD",
+          "price": 223.01
+        },
+        {
+          "ticker": "IEFA US",
+          "shares": 74937,
+          "currency": "USD",
+          "price": 94.8
+        },
+        {
+          "ticker": "EEM US",
+          "shares": 117221,
+          "currency": "USD",
+          "price": 59.33
+        },
+        {
+          "ticker": "IEF US",
+          "shares": 219400,
+          "currency": "USD",
+          "price": 91.86
+        },
+        {
+          "ticker": "IGSB US",
+          "shares": 195070,
+          "currency": "USD",
+          "price": 51.57
+        },
+        {
+          "ticker": "GLD US",
+          "shares": 26435,
+          "currency": "USD",
+          "price": 372.52
+        },
+        {
+          "ticker": "DBC US",
+          "shares": 398690,
+          "currency": "USD",
+          "price": 31.54
+        },
+        {
+          "ticker": "VZ US",
+          "shares": 2398,
+          "currency": "USD",
+          "price": 45.69
+        },
+        {
+          "ticker": "CNR CN",
+          "shares": 50031,
+          "currency": "CAD",
+          "price": 175.21
+        },
+        {
+          "ticker": "SAN FP",
+          "shares": 31194,
+          "currency": "EUR",
+          "price": 83.74
+        },
+        {
+          "ticker": "KBR US",
+          "shares": 137227,
+          "currency": "USD",
+          "price": 37.17
+        }
+      ]
+    },
+    {
+      "id": "duck",
+      "name": "Duck Capital Partners",
+      "website": "https://gonneg.wixsite.com/duck",
+      "round": 3,
+      "reference_date": "2026-11-27",
+      "checked_on": "2026-11-30",
+      "chart_included": false,
+      "note": "55 positions: seven core ETFs, 47 quant stocks and 15% in TBF. Full-challenge comparison still needs cross-currency Round 2 accounting and the London-listed CMOD price history. No reconstructed return is shown yet.",
+      "source_url": "https://04afe022-4350-43f8-ab39-ffd4f5f6fbb7.filesusr.com/ugd/842a43_5f3c8b92fec04464b925fef39cdd7936.pdf",
+      "cash_usd": 7693,
+      "positions": [
+        {
+          "ticker": "IVV US",
+          "shares": 9638,
+          "currency": "USD",
+          "price": 731.9
+        },
+        {
+          "ticker": "HEFA US",
+          "shares": 196871,
+          "currency": "USD",
+          "price": 46.07
+        },
+        {
+          "ticker": "IEMG US",
+          "shares": 104323,
+          "currency": "USD",
+          "price": 70.84
+        },
+        {
+          "ticker": "AGG US",
+          "shares": 87261,
+          "currency": "USD",
+          "price": 96.24
+        },
+        {
+          "ticker": "VTIP US",
+          "shares": 166593,
+          "currency": "USD",
+          "price": 48.73
+        },
+        {
+          "ticker": "IAU US",
+          "shares": 81685,
+          "currency": "USD",
+          "price": 68.54
+        },
+        {
+          "ticker": "CMOD LN",
+          "shares": 322139,
+          "currency": "USD",
+          "price": 32.15
+        },
+        {
+          "ticker": "TBF US",
+          "shares": 556209,
+          "currency": "USD",
+          "price": 25.67
+        },
+        {
+          "ticker": "GWW US",
+          "shares": 370,
+          "currency": "USD",
+          "price": 1431.87
+        },
+        {
+          "ticker": "TGT US",
+          "shares": 3083,
+          "currency": "USD",
+          "price": 171.97
+        },
+        {
+          "ticker": "CL US",
+          "shares": 5315,
+          "currency": "USD",
+          "price": 99.76
+        },
+        {
+          "ticker": "RS US",
+          "shares": 1252,
+          "currency": "USD",
+          "price": 423.25
+        },
+        {
+          "ticker": "FAST US",
+          "shares": 9927,
+          "currency": "USD",
+          "price": 53.41
+        },
+        {
+          "ticker": "EXPD US",
+          "shares": 2658,
+          "currency": "USD",
+          "price": 199.46
+        },
+        {
+          "ticker": "HLT US",
+          "shares": 1433,
+          "currency": "USD",
+          "price": 369.94
+        },
+        {
+          "ticker": "TTC US",
+          "shares": 4983,
+          "currency": "USD",
+          "price": 106.4
+        },
+        {
+          "ticker": "HAS US",
+          "shares": 4860,
+          "currency": "USD",
+          "price": 109.09
+        },
+        {
+          "ticker": "AAPL US",
+          "shares": 1478,
+          "currency": "USD",
+          "price": 358.54
+        },
+        {
+          "ticker": "MO US",
+          "shares": 6896,
+          "currency": "USD",
+          "price": 76.89
+        },
+        {
+          "ticker": "EXEL US",
+          "shares": 7842,
+          "currency": "USD",
+          "price": 67.61
+        },
+        {
+          "ticker": "MSM US",
+          "shares": 4829,
+          "currency": "USD",
+          "price": 109.79
+        },
+        {
+          "ticker": "CTAS US",
+          "shares": 2319,
+          "currency": "USD",
+          "price": 228.58
+        },
+        {
+          "ticker": "VRSN US",
+          "shares": 1655,
+          "currency": "USD",
+          "price": 320.2
+        },
+        {
+          "ticker": "ROST US",
+          "shares": 2364,
+          "currency": "USD",
+          "price": 224.21
+        },
+        {
+          "ticker": "MNST US",
+          "shares": 12449,
+          "currency": "USD",
+          "price": 42.59
+        },
+        {
+          "ticker": "WTS US",
+          "shares": 1485,
+          "currency": "USD",
+          "price": 356.94
+        },
+        {
+          "ticker": "PEN US",
+          "shares": 1643,
+          "currency": "USD",
+          "price": 322.57
+        },
+        {
+          "ticker": "PM US",
+          "shares": 2823,
+          "currency": "USD",
+          "price": 187.8
+        },
+        {
+          "ticker": "GILD US",
+          "shares": 2995,
+          "currency": "USD",
+          "price": 177.0
+        },
+        {
+          "ticker": "EBAY US",
+          "shares": 4678,
+          "currency": "USD",
+          "price": 113.33
+        },
+        {
+          "ticker": "CHE US",
+          "shares": 940,
+          "currency": "USD",
+          "price": 563.86
+        },
+        {
+          "ticker": "USFD US",
+          "shares": 4712,
+          "currency": "USD",
+          "price": 112.52
+        },
+        {
+          "ticker": "WSM US",
+          "shares": 2491,
+          "currency": "USD",
+          "price": 212.86
+        },
+        {
+          "ticker": "ITW US",
+          "shares": 1866,
+          "currency": "USD",
+          "price": 284.14
+        },
+        {
+          "ticker": "SN US",
+          "shares": 2237,
+          "currency": "USD",
+          "price": 236.98
+        },
+        {
+          "ticker": "VLO US",
+          "shares": 1609,
+          "currency": "USD",
+          "price": 329.39
+        },
+        {
+          "ticker": "JNJ US",
+          "shares": 1924,
+          "currency": "USD",
+          "price": 275.51
+        },
+        {
+          "ticker": "EOG US",
+          "shares": 3565,
+          "currency": "USD",
+          "price": 148.7
+        },
+        {
+          "ticker": "KO US",
+          "shares": 5443,
+          "currency": "USD",
+          "price": 97.4
+        },
+        {
+          "ticker": "WMT US",
+          "shares": 3982,
+          "currency": "USD",
+          "price": 133.13
+        },
+        {
+          "ticker": "BMY US",
+          "shares": 8675,
+          "currency": "USD",
+          "price": 61.12
+        },
+        {
+          "ticker": "GRMN US",
+          "shares": 1844,
+          "currency": "USD",
+          "price": 287.46
+        },
+        {
+          "ticker": "HALO US",
+          "shares": 5593,
+          "currency": "USD",
+          "price": 94.8
+        },
+        {
+          "ticker": "ABBV US",
+          "shares": 1816,
+          "currency": "USD",
+          "price": 291.88
+        },
+        {
+          "ticker": "MSI US",
+          "shares": 973,
+          "currency": "USD",
+          "price": 544.83
+        },
+        {
+          "ticker": "MTCH US",
+          "shares": 12455,
+          "currency": "USD",
+          "price": 42.57
+        },
+        {
+          "ticker": "MRK US",
+          "shares": 3752,
+          "currency": "USD",
+          "price": 141.32
+        },
+        {
+          "ticker": "YUM US",
+          "shares": 3175,
+          "currency": "USD",
+          "price": 166.97
+        },
+        {
+          "ticker": "AIT US",
+          "shares": 1828,
+          "currency": "USD",
+          "price": 289.99
+        },
+        {
+          "ticker": "CHD US",
+          "shares": 4708,
+          "currency": "USD",
+          "price": 112.62
+        },
+        {
+          "ticker": "LLY US",
+          "shares": 380,
+          "currency": "USD",
+          "price": 1392.38
+        },
+        {
+          "ticker": "NDSN US",
+          "shares": 1635,
+          "currency": "USD",
+          "price": 324.17
+        },
+        {
+          "ticker": "DINO US",
+          "shares": 6103,
+          "currency": "USD",
+          "price": 86.87
+        },
+        {
+          "ticker": "BJ US",
+          "shares": 5275,
+          "currency": "USD",
+          "price": 100.51
+        },
+        {
+          "ticker": "MTD US",
+          "shares": 315,
+          "currency": "USD",
+          "price": 1680.49
+        }
+      ]
+    },
+    {
+      "id": "quontech",
+      "name": "Quontech",
+      "website": "https://davidrizzi.github.io/quontech/",
+      "round": 2,
+      "reference_date": "2026-11-06",
+      "checked_on": "2026-11-30",
+      "chart_included": false,
+      "note": "Public tracker stops at 27 November pending the next holdings period. It reports \u22124.57% since inception through that date; this is its own price reconstruction, with a different method from our chart. The nine core ETFs are joined by DG, CHWY and MU.",
+      "source_url": "https://github.com/davidrizzi/quontech/blob/main/data/portfolio_config.json",
+      "cash_usd": 528.07,
+      "positions": [
+        {
+          "ticker": "IVV",
+          "shares": 12944,
+          "currency": "USD",
+          "price": 738.68
+        },
+        {
+          "ticker": "VEA",
+          "shares": 142810,
+          "currency": "USD",
+          "price": 67.9
+        },
+        {
+          "ticker": "XLV",
+          "shares": 56159,
+          "currency": "USD",
+          "price": 184.8
+        },
+        {
+          "ticker": "XLE",
+          "shares": 145426,
+          "currency": "USD",
+          "price": 61.62
+        },
+        {
+          "ticker": "TIP",
+          "shares": 94170.738,
+          "currency": "USD",
+          "price": 106.27
+        },
+        {
+          "ticker": "SHY",
+          "shares": 122354.125,
+          "currency": "USD",
+          "price": 81.63
+        },
+        {
+          "ticker": "IGSB",
+          "shares": 193834.222,
+          "currency": "USD",
+          "price": 51.57
+        },
+        {
+          "ticker": "GLD",
+          "shares": 25978,
+          "currency": "USD",
+          "price": 372.52
+        },
+        {
+          "ticker": "PDBC",
+          "shares": 493478,
+          "currency": "USD",
+          "price": 18.77
+        },
+        {
+          "ticker": "DG",
+          "shares": 14753,
+          "currency": "USD",
+          "price": 133.75
+        },
+        {
+          "ticker": "CHWY",
+          "shares": 272671,
+          "currency": "USD",
+          "price": 22.56
+        },
+        {
+          "ticker": "MU",
+          "shares": 3401,
+          "currency": "USD",
+          "price": 690.0
+        }
+      ],
+      "reported_performance": {
+        "through": "2026-11-27",
+        "return_percent": -4.570441,
+        "nav_usd": 95429558.56,
+        "source_url": "https://davidrizzi.github.io/quontech/data/portfolio_performance.json"
+      }
+    },
+    {
+      "id": "trilac",
+      "name": "Trilac Capital",
+      "website": "https://sites.google.com/view/trilac-capital",
+      "round": 2,
+      "reference_date": "2026-11-06",
+      "checked_on": "2026-11-30",
+      "chart_included": false,
+      "note": "Latest published book found is Round 2; the site is dated 16 November. Round 3 holdings are not published. Older quantities are not carried into the current comparison.",
+      "source_url": "https://sites.google.com/view/trilac-capital",
+      "cash_usd": 1228.64,
+      "positions": [
+        {
+          "ticker": "VTI",
+          "shares": 17418,
+          "currency": "USD"
+        },
+        {
+          "ticker": "VEA",
+          "shares": 92219,
+          "currency": "USD"
+        },
+        {
+          "ticker": "VWO",
+          "shares": 121379,
+          "currency": "USD"
+        },
+        {
+          "ticker": "IEF",
+          "shares": 150573.48,
+          "currency": "USD"
+        },
+        {
+          "ticker": "BNDX",
+          "shares": 413623.74,
+          "currency": "USD"
+        },
+        {
+          "ticker": "TIP",
+          "shares": 161423.6,
+          "currency": "USD"
+        },
+        {
+          "ticker": "GLD",
+          "shares": 15800,
+          "currency": "USD"
+        },
+        {
+          "ticker": "BCI",
+          "shares": 253163,
+          "currency": "USD"
+        },
+        {
+          "ticker": "IBIT",
+          "shares": 36578,
+          "currency": "USD"
+        },
+        {
+          "ticker": "KBR",
+          "shares": 171992,
+          "currency": "USD"
+        },
+        {
+          "ticker": "MMS",
+          "shares": 81034,
+          "currency": "USD"
+        },
+        {
+          "ticker": "SAIC",
+          "shares": 15227,
+          "currency": "USD"
+        },
+        {
+          "ticker": "FDS",
+          "shares": 4648,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "whiterabbit",
+      "name": "White Rabbit Capital",
+      "website": "https://white-rabbit-capital.netlify.app/",
+      "round": 2,
+      "reference_date": "2026-11-06",
+      "checked_on": "2026-11-30",
+      "chart_included": false,
+      "note": "Round 2 holdings include EUR and GBP stocks and London/Swiss ETF listings. The site labels Round 3 as scheduled. Currency conversion and a confirmed Round 3 book are needed before adding a comparable line.",
+      "source_url": "https://white-rabbit-capital.netlify.app/",
+      "cash_usd": 300.84,
+      "positions": [
+        {
+          "ticker": "TLX GY",
+          "shares": 66754,
+          "currency": "EUR",
+          "price": 129.9
+        },
+        {
+          "ticker": "UCG IM",
+          "shares": 25980,
+          "currency": "EUR",
+          "price": 76.8
+        },
+        {
+          "ticker": "IMB LN",
+          "shares": 25132,
+          "currency": "GBp",
+          "price": 2973
+        },
+        {
+          "ticker": "ACWV US",
+          "shares": 61768,
+          "currency": "USD",
+          "price": 128.23
+        },
+        {
+          "ticker": "MXWO LN",
+          "shares": 39097,
+          "currency": "USD",
+          "price": 152.57
+        },
+        {
+          "ticker": "IWVL LN",
+          "shares": 66884,
+          "currency": "USD",
+          "price": 75.38
+        },
+        {
+          "ticker": "IEMG US",
+          "shares": 66080,
+          "currency": "USD",
+          "price": 72.2
+        },
+        {
+          "ticker": "IEI US",
+          "shares": 156523.25,
+          "currency": "USD",
+          "price": 115.29
+        },
+        {
+          "ticker": "IEF US",
+          "shares": 181011.33,
+          "currency": "USD",
+          "price": 91.86
+        },
+        {
+          "ticker": "VTIP US",
+          "shares": 83520,
+          "currency": "USD",
+          "price": 48.79
+        },
+        {
+          "ticker": "CMOD LN",
+          "shares": 396598,
+          "currency": "USD",
+          "price": 33.575
+        },
+        {
+          "ticker": "ZGLDUS SW",
+          "shares": 2564,
+          "currency": "USD",
+          "price": 3777
+        }
+      ]
+    }
+  ]
+}

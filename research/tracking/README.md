@@ -101,3 +101,14 @@ the last complete comparison visible and does not stop Meridian's update.
 The workflow explicitly deploys Pages after saving a successful main-branch
 update. The chart shows the latest completed valuation date; during a US
 trading session it continues to show the previous completed close.
+
+## All participating teams
+
+The official directory lists ten teams. `dist/data/team-directory.json` records
+all ten names and the latest public quantities found on 30 November. The
+homepage's expandable directory and `dist/data/team-holdings.csv` use that same
+snapshot. It is a dated research snapshot, not an automatic holdings scraper.
+See [the team coverage review](team-coverage-review.md) for the missing data.
+Only the five portfolios with completed common-price accounting appear in the
+performance chart. A team listed in the directory is not automatically added to
+the chart, and an older book is not assumed to remain unchanged after Round 3.
