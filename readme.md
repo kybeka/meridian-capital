@@ -51,7 +51,7 @@ The [Checkpoint 2 research folder](research/round-2/readme.md) follows the Round
 
 The [Round 3 folder](research/round-3/readme.md) contains four executed notebooks: Round 2 performance and stock decisions, quant signals, macro, and the full portfolio. They recalculate the implemented 12% quant / 5% SHY / 3% GLD allocation from saved inputs, including all eleven Bloomberg backtests. KR and HRL keep their shares, Adobe is about 3.5%, HPQ ends at 63,763 shares, and the six core ETF quantities are trimmed proportionally. Cash is $18.30.
 
-The [final report](research/round-3/submission/AMC3_Report.pdf), [LaTeX](research/round-3/submission/latex/main.tex), [Excel model](research/round-3/results/submission/Meridian_Round3_Model.xlsx) and [holdings](research/round-3/results/submission/selected_positions.csv) accompany the notebooks. The report uses pdfLaTeX. Run `python research/round-3/code/run_notebooks.py` for the analysis and `python scripts/build_documents.py round-3-report` for the document. Historical tests and their limitations are shown in the notebooks. The Round 3 website and presentation are separate from this repository update.
+The [final report](research/round-3/submission/AMC3_Report.pdf), [LaTeX](research/round-3/submission/latex/main.tex), [Excel model](research/round-3/results/submission/Meridian_Round3_Model.xlsx) and [holdings](research/round-3/results/submission/selected_positions.csv) accompany the notebooks. The report uses pdfLaTeX. Run `python research/round-3/code/run_notebooks.py` for the analysis and `python scripts/build_documents.py round-3-report` for the document. Historical tests and their limitations are shown in the notebooks. The Round 3 website is published at `round-3.html`. Its report and download links follow the submitted files. The presentation is maintained separately.
 
 ## Round 2 website
 
@@ -69,9 +69,9 @@ The team approved publication on 8 November 2026. The website report matches [th
 
 ## Content status
 
-This is an academic simulation. Rounds 1 and 2 are published. The Round 3 analysis and deliverables are available for local review; they have not been submitted or published. The research uses saved inputs at each round’s cutoff. The homepage tracker updates public-price estimates using the confirmed opening holdings and Round 2 rebalance. Its calculation method and update commands are in the [tracking guide](research/tracking/README.md). Historical backtests remain separate from the challenge tracker.
+This is an academic simulation. All three rounds’ research pages and reports are published. The research uses saved inputs at each round’s cutoff. The homepage tracker follows the confirmed holdings across all three rounds, including the 27 November closing-price rebalance. The comparison also includes all four peers’ published Round 3 positions, checked on 30 November 2026. Its calculation method and update commands are in the [tracking guide](research/tracking/README.md). Historical backtests remain separate from the challenge tracker.
 
-See the [Round 3 overview](research/round-3/readme.md) for the current recommendation, tests, uncertainty and local deliverables. Superseded proposals remain clearly identified in the research history.
+See the [Round 3 overview](research/round-3/readme.md) for the current recommendation, tests, uncertainty and local deliverables. Superseded proposals remain in Git history.
 
 ## Reproducing the work
 

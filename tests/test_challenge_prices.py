@@ -150,6 +150,57 @@ class RebalanceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'snapshot price'):
             prices.calculate_timeline([self.opening,self.rebalance],self.histories)
 
+    def test_third_round_keeps_earned_dividends_and_changes_future_entitlements(self):
+        self.histories['ETF']['closes'].update({'2026-11-27':108, '2026-11-30':109})
+        self.histories['STOCK']['closes'].update({'2026-11-27':49, '2026-11-30':48})
+        self.histories['STOCK']['dividends'].update({'2026-11-27':1, '2026-11-30':2})
+        self.histories['NEW'] = dict(closes={'2026-11-27':31, '2026-11-30':32},
+                                    dividends={'2026-11-30':.5}, splits=[])
+        third = dict(reference_date='2026-11-27', capital_usd=1110, cash_usd=1,
+                     receivables_usd=11, positions={'ETF':dict(shares=4,price=108),
+                     'STOCK':dict(shares=6,price=49), 'NEW':dict(shares=12,price=31)})
+        rows, attribution, boundaries = prices.calculate_timeline(
+            [self.opening,self.rebalance,third],self.histories)
+        self.assertEqual([row[1] for row in rows],['1000.00','1110.00','1136.00','1110.00','1138.00'])
+        self.assertEqual(len(boundaries),2)
+        self.assertEqual(attribution['rebalance_dates'],['2026-11-06','2026-11-27'])
+        self.assertAlmostEqual(sum(attribution['rows'][-1]['daily'].values()),28/1110*100)
+        self.assertAlmostEqual(sum(attribution['rows'][-1]['since'].values()),13.8)
+        self.assertEqual(attribution['rows'][-2]['since']['NEW'],0)
+
+    def test_pre_purchase_split_uses_the_new_snapshot_price(self):
+        stamp=int(datetime(2026,11,2,9,30,tzinfo=prices.NY).timestamp())
+        self.histories['STOCK']['splits']=[{'date':stamp,'numerator':8,'denominator':1}]
+        rows,_,_=prices.calculate_timeline([self.opening,self.rebalance],self.histories)
+        self.assertEqual(rows[-1][1],'1136.00')
+
+    def test_split_while_held_still_requires_reconciliation(self):
+        stamp=int(datetime(2026,11,9,9,30,tzinfo=prices.NY).timestamp())
+        self.histories['STOCK']['splits']=[{'date':stamp,'numerator':8,'denominator':1}]
+        with self.assertRaisesRegex(ValueError,'split detected'):
+            prices.calculate_timeline([self.opening,self.rebalance],self.histories)
+
+    def test_negative_or_invalid_receivable_is_rejected(self):
+        for amount in [-1,float('nan')]:
+            self.rebalance['receivables_usd']=amount
+            with self.subTest(amount=amount),self.assertRaisesRegex(ValueError,'receivables'):
+                prices.calculate_timeline([self.opening,self.rebalance],self.histories)
+
+    def test_round3_snapshot_matches_every_submitted_quantity(self):
+        import csv
+        root=Path(__file__).resolve().parents[1]
+        snapshot=json.loads((root/'research/tracking/round3-positions.json').read_text())
+        with (root/'research/round-3/results/submission/selected_positions.csv').open() as f:
+            expected={r['ticker']:(int(r['target_shares']),float(r['price']))
+                      for r in csv.DictReader(f) if int(r['target_shares'])>0}
+        self.assertEqual(set(snapshot['positions']),set(expected))
+        for ticker,(shares,price) in expected.items():
+            self.assertEqual(snapshot['positions'][ticker],{'shares':shares,'price':price})
+        self.assertEqual(snapshot['cash_usd'],18.30)
+        self.assertEqual(snapshot['receivables_usd'],68008.92)
+        balance=prices.non_security_balance(snapshot)
+        self.assertAlmostEqual(balance+sum(s*p for s,p in expected.values()),snapshot['capital_usd'],places=2)
+
     def test_published_contributions_and_peer_line_match_nav(self):
         import csv
         root=Path(__file__).resolve().parents[1]

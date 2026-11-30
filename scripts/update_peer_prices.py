@@ -1,10 +1,10 @@
-"""Reconstruct published Round 1 baskets on one daily-price and dividend basis."""
+"""Track each team's published holdings across the three challenge rounds."""
 import argparse
 import json
 import math
 from datetime import datetime
 from pathlib import Path
-from update_challenge_prices import ROOT, NY, calculate, calculate_timeline, fetch_history, apply_verified_distributions
+from update_challenge_prices import ROOT, NY, calculate, calculate_timeline, fetch_histories, apply_verified_distributions
 
 
 def build_comparison(teams, histories):
@@ -27,8 +27,9 @@ def build_comparison(teams, histories):
             raise ValueError(f"{team['name']}: opening capital fails reconciliation")
         normalized = {**team, 'capital_usd': initial}
         boundaries = []
-        if team.get('round2'):
-            rows, _, boundaries = calculate_timeline([normalized, team['round2']], histories, link_rounds=team['id'] != 'meridian')
+        snapshots = [normalized] + [team[key] for key in ('round2', 'round3') if team.get(key)]
+        if len(snapshots) > 1:
+            rows, _, boundaries = calculate_timeline(snapshots, histories, link_rounds=team['id'] != 'meridian')
         else:
             rows = calculate(normalized, selected)
         current_dates = [row[0] for row in rows]
@@ -36,11 +37,17 @@ def build_comparison(teams, histories):
             raise ValueError('Teams have different valuation dates')
         dates = current_dates
         series.append({key: team[key] for key in ('id', 'name', 'source_url', 'holdings_verified_on')} | {
+            'holdings_round': len(snapshots),
+            'holdings_count': len(snapshots[-1]['positions']),
+            'holdings_reference_date': snapshots[-1]['reference_date'],
+            'source_url': snapshots[-1].get('source_url', team['source_url']),
             'rebalance_reconciliation': boundaries,
             'opening_reconciliation_usd': round(initial - team['capital_usd'], 2),
             'values': [round(float(row[1]) / initial * 100, 8) for row in rows],
         })
-    return {'dates': dates, 'series': series, 'basis': 'Published holdings through Round 2; daily USD closes and ex-date dividends. Peer round returns are linked at the rebalance to avoid jumps from differing published NAV bases.'}
+    return {'dates': dates, 'series': series,
+        'rebalance_dates': sorted({boundary['date'] for item in series for boundary in item['rebalance_reconciliation']}),
+        'basis': 'Published holdings through Round 3; daily USD closes and ex-date dividends. Peer round returns are linked at each rebalance to avoid jumps from differing published NAV bases.'}
 
 
 def main():
@@ -50,14 +57,18 @@ def main():
     own = json.loads((ROOT / 'research/tracking/opening-positions.json').read_text())
     own.update(id='meridian', name='Meridian Capital', source_url='https://github.com/kybeka/meridian-capital/blob/main/research/tracking/opening-positions.json', holdings_verified_on='2026-10-16')
     own['round2'] = json.loads((ROOT / 'research/tracking/round2-positions.json').read_text())
+    own['round3'] = json.loads((ROOT / 'research/tracking/round3-positions.json').read_text())
+    own['holdings_verified_on'] = own['round3']['holdings_verified_on']
     teams = [own] + json.loads((ROOT / 'research/tracking/peer-positions.json').read_text())
     updates = json.loads((ROOT / 'research/tracking/peer-round2-positions.json').read_text())
+    round3_updates = json.loads((ROOT / 'research/tracking/peer-round3-positions.json').read_text())
     for team in teams[1:]:
         team['round2'] = updates[team['id']]
-        team['holdings_verified_on'] = team['round2']['holdings_verified_on']
+        team['round3'] = round3_updates[team['id']]
+        team['holdings_verified_on'] = team['round3']['holdings_verified_on']
     now = datetime.now(NY)
-    tickers = sorted({t for team in teams for phase in (team, team['round2']) for t in phase['positions']})
-    histories = json.loads(args.history_file.read_text()) if args.history_file else {t: fetch_history(t, own['reference_date'], now) for t in tickers}
+    tickers = {t for team in teams for phase in (team, team['round2'], team['round3']) for t in phase['positions']}
+    histories = json.loads(args.history_file.read_text()) if args.history_file else fetch_histories(tickers, own['reference_date'], now)
     ledger = json.loads((ROOT / 'research/tracking/verified-distributions.json').read_text())
     ledger += json.loads((ROOT / 'research/tracking/peer-distributions.json').read_text())
     histories = {t: apply_verified_distributions(t, h, ledger) for t, h in histories.items()}

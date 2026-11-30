@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - name: Verify accounting
         run: python -m unittest discover -s tests -p 'test_*prices.py'
+      - name: Verify chart calculations
+        run: node --test tests/*.test.cjs
       - name: Fetch completed daily prices
         run: python scripts/update_challenge_prices.py
       - name: Refresh peer comparison

@@ -35,14 +35,23 @@
     {
       "id": "meridian",
       "name": "Meridian Capital",
-      "source_url": "https://github.com/kybeka/meridian-capital/blob/main/research/tracking/opening-positions.json",
-      "holdings_verified_on": "2026-10-16",
+      "source_url": "https://github.com/kybeka/meridian-capital/blob/main/research/round-3/results/submission/selected_positions.csv",
+      "holdings_verified_on": "2026-11-30",
+      "holdings_round": 3,
+      "holdings_count": 38,
+      "holdings_reference_date": "2026-11-27",
       "rebalance_reconciliation": [
         {
           "date": "2026-11-06",
           "prior_nav_usd": 97115068.58,
           "published_basket_usd": 97115068.58,
           "difference_usd": -0.0
+        },
+        {
+          "date": "2026-11-27",
+          "prior_nav_usd": 96482817.11,
+          "published_basket_usd": 96482817.11,
+          "difference_usd": 0.0
         }
       ],
       "opening_reconciliation_usd": 0.0,
@@ -82,14 +91,23 @@
     {
       "id": "sixfold",
       "name": "Sixfold Capital",
-      "source_url": "https://sixfold-capital.github.io/performance.html?lang=en",
-      "holdings_verified_on": "2026-11-11",
+      "source_url": "https://sixfold-capital.github.io/performance.html?lang=en#holdings-r3",
+      "holdings_verified_on": "2026-11-30",
+      "holdings_round": 3,
+      "holdings_count": 38,
+      "holdings_reference_date": "2026-11-27",
       "rebalance_reconciliation": [
         {
           "date": "2026-11-06",
           "prior_nav_usd": 97737451.39,
           "published_basket_usd": 97736900.37,
           "difference_usd": -551.02
+        },
+        {
+          "date": "2026-11-27",
+          "prior_nav_usd": 96273213.46,
+          "published_basket_usd": 96272670.42,
+          "difference_usd": -543.04
         }
       ],
       "opening_reconciliation_usd": 0.0,
@@ -129,14 +147,23 @@
     {
       "id": "swissstreet",
       "name": "SwissStreet",
-      "source_url": "https://assetmanagement-theta.vercel.app/#/portfolio",
-      "holdings_verified_on": "2026-11-11",
+      "source_url": "https://assetmanagement-theta.vercel.app/assets/aistudio/SwissStreet_Round3_Portfolio_Description_59f0c403.pdf",
+      "holdings_verified_on": "2026-11-30",
+      "holdings_round": 3,
+      "holdings_count": 56,
+      "holdings_reference_date": "2026-11-27",
       "rebalance_reconciliation": [
         {
           "date": "2026-11-06",
           "prior_nav_usd": 98290632.95,
           "published_basket_usd": 98290544.25,
           "difference_usd": -88.7
+        },
+        {
+          "date": "2026-11-27",
+          "prior_nav_usd": 94810149.04,
+          "published_basket_usd": 94810063.48,
+          "difference_usd": -85.56
         }
       ],
       "opening_reconciliation_usd": 0.0,
@@ -177,13 +204,22 @@
       "id": "matterhorn",
       "name": "Matterhorn Capital",
       "source_url": "https://matterhorncapitalmanagement.com/data/holdings.json",
-      "holdings_verified_on": "2026-11-11",
+      "holdings_verified_on": "2026-11-30",
+      "holdings_round": 3,
+      "holdings_count": 41,
+      "holdings_reference_date": "2026-11-27",
       "rebalance_reconciliation": [
         {
           "date": "2026-11-06",
           "prior_nav_usd": 98212695.68,
           "published_basket_usd": 98212801.35,
           "difference_usd": 105.67
+        },
+        {
+          "date": "2026-11-27",
+          "prior_nav_usd": 96827472.79,
+          "published_basket_usd": 96827576.89,
+          "difference_usd": 104.1
         }
       ],
       "opening_reconciliation_usd": 0.0,
@@ -223,14 +259,23 @@
     {
       "id": "rivemont",
       "name": "Rivemont Capital",
-      "source_url": "https://rivemontcap.netlify.app/performance.html",
-      "holdings_verified_on": "2026-11-11",
+      "source_url": "https://rivemontcap.netlify.app/js/live-data.js?v=20261130a",
+      "holdings_verified_on": "2026-11-30",
+      "holdings_round": 3,
+      "holdings_count": 50,
+      "holdings_reference_date": "2026-11-27",
       "rebalance_reconciliation": [
         {
           "date": "2026-11-06",
           "prior_nav_usd": 97858713.54,
           "published_basket_usd": 97858700.39,
           "difference_usd": -13.15
+        },
+        {
+          "date": "2026-11-27",
+          "prior_nav_usd": 95026600.36,
+          "published_basket_usd": 95026579.75,
+          "difference_usd": -20.61
         }
       ],
       "opening_reconciliation_usd": 0.08,
@@ -268,5 +313,9 @@
       ]
     }
   ],
-  "basis": "Published holdings through Round 2; daily USD closes and ex-date dividends. Peer round returns are linked at the rebalance to avoid jumps from differing published NAV bases."
+  "rebalance_dates": [
+    "2026-11-06",
+    "2026-11-27"
+  ],
+  "basis": "Published holdings through Round 3; daily USD closes and ex-date dividends. Peer round returns are linked at each rebalance to avoid jumps from differing published NAV bases."
 }

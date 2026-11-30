@@ -1,0 +1,786 @@
+{
+  "sixfold": {
+    "reference_date": "2026-11-27",
+    "entry_date": "2026-11-28",
+    "capital_usd": 96272670.42,
+    "cash_usd": 3763.79,
+    "positions": {
+      "SPY": {
+        "shares": 11433,
+        "price": 728.32
+      },
+      "XLE": {
+        "shares": 106493,
+        "price": 61.67
+      },
+      "HEEM": {
+        "shares": 384608,
+        "price": 36.99
+      },
+      "STIP": {
+        "shares": 236183,
+        "price": 100.39
+      },
+      "GLD": {
+        "shares": 17886,
+        "price": 334.4
+      },
+      "SGOV": {
+        "shares": 153173,
+        "price": 100.71
+      },
+      "ADBE": {
+        "shares": 14441,
+        "price": 234.79
+      },
+      "FDS": {
+        "shares": 13005,
+        "price": 323.12
+      },
+      "ANF": {
+        "shares": 2610,
+        "price": 184.43
+      },
+      "BBWI": {
+        "shares": 23515,
+        "price": 20.47
+      },
+      "CHE": {
+        "shares": 853,
+        "price": 563.86
+      },
+      "CORT": {
+        "shares": 7251,
+        "price": 66.38
+      },
+      "CROX": {
+        "shares": 2971,
+        "price": 162.02
+      },
+      "DBX": {
+        "shares": 12960,
+        "price": 37.14
+      },
+      "EAT": {
+        "shares": 2289,
+        "price": 210.24
+      },
+      "EXEL": {
+        "shares": 7119,
+        "price": 67.61
+      },
+      "EXPO": {
+        "shares": 5222,
+        "price": 92.17
+      },
+      "FHI": {
+        "shares": 7883,
+        "price": 61.06
+      },
+      "HALO": {
+        "shares": 5077,
+        "price": 94.8
+      },
+      "HRB": {
+        "shares": 10209,
+        "price": 47.15
+      },
+      "IESC": {
+        "shares": 2694,
+        "price": 178.64
+      },
+      "KRYS": {
+        "shares": 1381,
+        "price": 348.5
+      },
+      "LECO": {
+        "shares": 1869,
+        "price": 257.43
+      },
+      "LOPE": {
+        "shares": 4175,
+        "price": 115.29
+      },
+      "MANH": {
+        "shares": 1899,
+        "price": 253.36
+      },
+      "MEDP": {
+        "shares": 796,
+        "price": 603.98
+      },
+      "MLI": {
+        "shares": 8892,
+        "price": 54.13
+      },
+      "MTSI": {
+        "shares": 2297,
+        "price": 209.55
+      },
+      "NTNX": {
+        "shares": 10351,
+        "price": 46.5
+      },
+      "QLYS": {
+        "shares": 2332,
+        "price": 206.33
+      },
+      "SEIC": {
+        "shares": 4594,
+        "price": 104.76
+      },
+      "SMTC": {
+        "shares": 4944,
+        "price": 97.36
+      },
+      "SN": {
+        "shares": 2031,
+        "price": 236.98
+      },
+      "STRL": {
+        "shares": 1768,
+        "price": 272.25
+      },
+      "UTHR": {
+        "shares": 805,
+        "price": 597.72
+      },
+      "VICR": {
+        "shares": 3669,
+        "price": 131.17
+      },
+      "VMI": {
+        "shares": 1149,
+        "price": 418.78
+      },
+      "WTS": {
+        "shares": 1348,
+        "price": 356.94
+      }
+    },
+    "source_url": "https://sixfold-capital.github.io/performance.html?lang=en#holdings-r3",
+    "holdings_verified_on": "2026-11-30",
+    "price_source": "Published Round 3 quantities and 27 November unadjusted closing prices."
+  },
+  "swissstreet": {
+    "reference_date": "2026-11-27",
+    "entry_date": "2026-11-28",
+    "capital_usd": 94810063.48,
+    "cash_usd": 3090.43,
+    "positions": {
+      "BIL": {
+        "shares": 156526,
+        "price": 91.67
+      },
+      "GLD": {
+        "shares": 10445,
+        "price": 334.4
+      },
+      "VEA": {
+        "shares": 63891,
+        "price": 66.86
+      },
+      "VTI": {
+        "shares": 30429,
+        "price": 359.4
+      },
+      "VWO": {
+        "shares": 34748,
+        "price": 54.08
+      },
+      "CRM": {
+        "shares": 7310,
+        "price": 198.21
+      },
+      "ENS": {
+        "shares": 22419,
+        "price": 132.4
+      },
+      "ADC": {
+        "shares": 10395,
+        "price": 73.15
+      },
+      "ADM": {
+        "shares": 11212,
+        "price": 67.82
+      },
+      "AM": {
+        "shares": 36701,
+        "price": 20.72
+      },
+      "AR": {
+        "shares": 20327,
+        "price": 37.41
+      },
+      "ATO": {
+        "shares": 4391,
+        "price": 173.16
+      },
+      "BIO": {
+        "shares": 2099,
+        "price": 362.17
+      },
+      "BYD": {
+        "shares": 9612,
+        "price": 79.11
+      },
+      "CPT": {
+        "shares": 7685,
+        "price": 98.95
+      },
+      "CVX": {
+        "shares": 3579,
+        "price": 212.45
+      },
+      "DAR": {
+        "shares": 15554,
+        "price": 48.89
+      },
+      "DINO": {
+        "shares": 8753,
+        "price": 86.87
+      },
+      "DLB": {
+        "shares": 13086,
+        "price": 58.11
+      },
+      "ED": {
+        "shares": 6327,
+        "price": 120.18
+      },
+      "EOG": {
+        "shares": 5114,
+        "price": 148.7
+      },
+      "EQT": {
+        "shares": 14663,
+        "price": 51.86
+      },
+      "EXE": {
+        "shares": 8695,
+        "price": 87.45
+      },
+      "FDX": {
+        "shares": 2440,
+        "price": 311.6
+      },
+      "FR": {
+        "shares": 13748,
+        "price": 55.31
+      },
+      "GGG": {
+        "shares": 10641,
+        "price": 71.46
+      },
+      "GLPI": {
+        "shares": 19538,
+        "price": 38.92
+      },
+      "GNTX": {
+        "shares": 38271,
+        "price": 19.87
+      },
+      "HON": {
+        "shares": 3328,
+        "price": 228.48
+      },
+      "INGR": {
+        "shares": 8273,
+        "price": 91.91
+      },
+      "KIM": {
+        "shares": 29214,
+        "price": 26.03
+      },
+      "MDT": {
+        "shares": 7970,
+        "price": 95.41
+      },
+      "MKC": {
+        "shares": 15313,
+        "price": 49.66
+      },
+      "MLM": {
+        "shares": 1401,
+        "price": 542.57
+      },
+      "MRP": {
+        "shares": 29102,
+        "price": 26.13
+      },
+      "NFG": {
+        "shares": 10065,
+        "price": 75.55
+      },
+      "NNN": {
+        "shares": 18088,
+        "price": 42.04
+      },
+      "NVST": {
+        "shares": 30737,
+        "price": 24.74
+      },
+      "OGE": {
+        "shares": 14864,
+        "price": 51.16
+      },
+      "OHI": {
+        "shares": 16060,
+        "price": 47.35
+      },
+      "OXY": {
+        "shares": 14038,
+        "price": 54.17
+      },
+      "PHM": {
+        "shares": 5654,
+        "price": 134.49
+      },
+      "PR": {
+        "shares": 35304,
+        "price": 21.54
+      },
+      "PSX": {
+        "shares": 3140,
+        "price": 242.12
+      },
+      "REG": {
+        "shares": 10035,
+        "price": 75.78
+      },
+      "REYN": {
+        "shares": 29327,
+        "price": 25.93
+      },
+      "RS": {
+        "shares": 1796,
+        "price": 423.25
+      },
+      "SFD": {
+        "shares": 39856,
+        "price": 19.08
+      },
+      "SNA": {
+        "shares": 2095,
+        "price": 362.98
+      },
+      "TAP": {
+        "shares": 18823,
+        "price": 40.4
+      },
+      "UGI": {
+        "shares": 22080,
+        "price": 34.44
+      },
+      "UHS": {
+        "shares": 3941,
+        "price": 192.96
+      },
+      "VICI": {
+        "shares": 30272,
+        "price": 25.12
+      },
+      "WPC": {
+        "shares": 11355,
+        "price": 66.97
+      },
+      "XOM": {
+        "shares": 4747,
+        "price": 160.18
+      },
+      "SCHP": {
+        "shares": 745362,
+        "price": 25.44
+      }
+    },
+    "source_url": "https://assetmanagement-theta.vercel.app/assets/aistudio/SwissStreet_Round3_Portfolio_Description_59f0c403.pdf",
+    "holdings_verified_on": "2026-11-30",
+    "price_source": "Published Round 3 portfolio description, Positions table, pages 1\u20132."
+  },
+  "rivemont": {
+    "reference_date": "2026-11-27",
+    "capital_usd": 95026580,
+    "cash_usd": 3340.17,
+    "positions": {
+      "IVV": {
+        "shares": 20251,
+        "price": 731.9
+      },
+      "VXUS": {
+        "shares": 74558,
+        "price": 79.52
+      },
+      "VGIT": {
+        "shares": 226176,
+        "price": 57.67
+      },
+      "VTIP": {
+        "shares": 210486,
+        "price": 48.73
+      },
+      "BCI": {
+        "shares": 377316,
+        "price": 23.57
+      },
+      "GLDM": {
+        "shares": 88736,
+        "price": 72.16
+      },
+      "HQY": {
+        "shares": 64262,
+        "price": 96.79
+      },
+      "EWT": {
+        "shares": 32884,
+        "price": 86.69
+      },
+      "SMH": {
+        "shares": 6478,
+        "price": 440.06
+      },
+      "MO": {
+        "shares": 7535,
+        "price": 76.89
+      },
+      "APA": {
+        "shares": 12568,
+        "price": 46.1
+      },
+      "AUGO": {
+        "shares": 8509,
+        "price": 68.09
+      },
+      "BBWI": {
+        "shares": 28306,
+        "price": 20.47
+      },
+      "BBY": {
+        "shares": 5561,
+        "price": 104.18
+      },
+      "BJ": {
+        "shares": 5764,
+        "price": 100.51
+      },
+      "CF": {
+        "shares": 4848,
+        "price": 119.5
+      },
+      "LNG": {
+        "shares": 1899,
+        "price": 305.04
+      },
+      "CVX": {
+        "shares": 2727,
+        "price": 212.45
+      },
+      "CHRD": {
+        "shares": 4324,
+        "price": 134.0
+      },
+      "COLM": {
+        "shares": 7153,
+        "price": 81.0
+      },
+      "COP": {
+        "shares": 4235,
+        "price": 136.8
+      },
+      "CROX": {
+        "shares": 3576,
+        "price": 162.02
+      },
+      "DLTR": {
+        "shares": 3901,
+        "price": 148.53
+      },
+      "DBX": {
+        "shares": 15601,
+        "price": 37.14
+      },
+      "EOG": {
+        "shares": 3896,
+        "price": 148.7
+      },
+      "ETSY": {
+        "shares": 7289,
+        "price": 79.49
+      },
+      "EXEL": {
+        "shares": 8570,
+        "price": 67.61
+      },
+      "FIVE": {
+        "shares": 2693,
+        "price": 215.14
+      },
+      "HRB": {
+        "shares": 12289,
+        "price": 47.15
+      },
+      "HALO": {
+        "shares": 6112,
+        "price": 94.8
+      },
+      "DINO": {
+        "shares": 6670,
+        "price": 86.87
+      },
+      "M": {
+        "shares": 23727,
+        "price": 24.42
+      },
+      "MPC": {
+        "shares": 1610,
+        "price": 359.8
+      },
+      "MAS": {
+        "shares": 6642,
+        "price": 87.23
+      },
+      "MTCH": {
+        "shares": 13611,
+        "price": 42.57
+      },
+      "MU": {
+        "shares": 895,
+        "price": 646.95
+      },
+      "MUSA": {
+        "shares": 1136,
+        "price": 510.02
+      },
+      "NTAP": {
+        "shares": 3355,
+        "price": 172.67
+      },
+      "OVV": {
+        "shares": 9386,
+        "price": 61.73
+      },
+      "PR": {
+        "shares": 26900,
+        "price": 21.54
+      },
+      "PSX": {
+        "shares": 2393,
+        "price": 242.12
+      },
+      "RNG": {
+        "shares": 8119,
+        "price": 71.36
+      },
+      "RHI": {
+        "shares": 15316,
+        "price": 37.83
+      },
+      "SNDK": {
+        "shares": 6788,
+        "price": 85.36
+      },
+      "SCCO": {
+        "shares": 3941,
+        "price": 146.99
+      },
+      "TPR": {
+        "shares": 4526,
+        "price": 128.02
+      },
+      "TGT": {
+        "shares": 3369,
+        "price": 171.97
+      },
+      "FTI": {
+        "shares": 9599,
+        "price": 60.36
+      },
+      "VLO": {
+        "shares": 1759,
+        "price": 329.39
+      },
+      "WSM": {
+        "shares": 2722,
+        "price": 212.86
+      }
+    },
+    "source_url": "https://rivemontcap.netlify.app/js/live-data.js?v=20261130a",
+    "holdings_verified_on": "2026-11-30",
+    "price_source": "Published Round 3 LIVE positions, shares and entry prices."
+  },
+  "matterhorn": {
+    "reference_date": "2026-11-27",
+    "entry_date": "2026-11-28",
+    "capital_usd": 96827576.89,
+    "cash_usd": 12638.61,
+    "positions": {
+      "VTI": {
+        "shares": 21143,
+        "price": 359.4
+      },
+      "VEA": {
+        "shares": 106772,
+        "price": 66.86
+      },
+      "IEMG": {
+        "shares": 100675,
+        "price": 70.84
+      },
+      "BND": {
+        "shares": 175684,
+        "price": 71.38
+      },
+      "BNDX": {
+        "shares": 325641,
+        "price": 47.61
+      },
+      "TIP": {
+        "shares": 100676,
+        "price": 105.67
+      },
+      "GLD": {
+        "shares": 23245,
+        "price": 334.4
+      },
+      "BCI": {
+        "shares": 366766,
+        "price": 23.57
+      },
+      "NVDA": {
+        "shares": 12868,
+        "price": 150.49
+      },
+      "PEP": {
+        "shares": 13392,
+        "price": 144.6
+      },
+      "ABBV": {
+        "shares": 6634,
+        "price": 291.88
+      },
+      "DRI": {
+        "shares": 7960,
+        "price": 243.26
+      },
+      "ASND": {
+        "shares": 1493,
+        "price": 279.48
+      },
+      "CBOE": {
+        "shares": 1188,
+        "price": 351.12
+      },
+      "CF": {
+        "shares": 3492,
+        "price": 119.5
+      },
+      "CHE": {
+        "shares": 740,
+        "price": 563.86
+      },
+      "CL": {
+        "shares": 4183,
+        "price": 99.76
+      },
+      "COKE": {
+        "shares": 1897,
+        "price": 219.99
+      },
+      "COP": {
+        "shares": 3050,
+        "price": 136.8
+      },
+      "CVX": {
+        "shares": 1964,
+        "price": 212.45
+      },
+      "DINO": {
+        "shares": 4804,
+        "price": 86.87
+      },
+      "EOG": {
+        "shares": 2806,
+        "price": 148.7
+      },
+      "EXEL": {
+        "shares": 6173,
+        "price": 67.61
+      },
+      "FAST": {
+        "shares": 7814,
+        "price": 53.41
+      },
+      "GWW": {
+        "shares": 291,
+        "price": 1431.87
+      },
+      "HALO": {
+        "shares": 4402,
+        "price": 94.8
+      },
+      "HRB": {
+        "shares": 8851,
+        "price": 47.15
+      },
+      "JNJ": {
+        "shares": 1514,
+        "price": 275.51
+      },
+      "KO": {
+        "shares": 4285,
+        "price": 97.4
+      },
+      "LMT": {
+        "shares": 688,
+        "price": 605.88
+      },
+      "MNST": {
+        "shares": 9799,
+        "price": 42.59
+      },
+      "MO": {
+        "shares": 5428,
+        "price": 76.89
+      },
+      "MPC": {
+        "shares": 1159,
+        "price": 359.8
+      },
+      "MUSA": {
+        "shares": 818,
+        "price": 510.02
+      },
+      "OXY": {
+        "shares": 7704,
+        "price": 54.17
+      },
+      "PM": {
+        "shares": 2222,
+        "price": 187.8
+      },
+      "PSX": {
+        "shares": 1723,
+        "price": 242.12
+      },
+      "VLO": {
+        "shares": 1267,
+        "price": 329.39
+      },
+      "VRSN": {
+        "shares": 1303,
+        "price": 320.2
+      },
+      "WST": {
+        "shares": 1139,
+        "price": 366.17
+      },
+      "XOM": {
+        "shares": 2605,
+        "price": 160.18
+      }
+    },
+    "source_url": "https://matterhorncapitalmanagement.com/data/holdings.json",
+    "holdings_verified_on": "2026-11-30",
+    "price_source": "Yahoo unadjusted daily close on 27 November 2026, rounded to cents; the source publishes quantities and cash.",
+    "source_note": "Round 3 report, portfolio description (pages 12-13): Round 3 AMC/Macro/Macro TA - copy/r7_portfolio.csv (macro notebook 02 \u00a76), entered in Bloomberg PRTU on 28 Nov 2026 at the closes of 27 Nov 2026; cash USD 12,638.61 as in PRTU (the file has 12,638.69). Target weights: the file's. Target risk contribution = w_i(Vw)_i / w'Vw at the target weights, V = 12 x cov of the 60 monthly excess returns Nov 2021 - Oct 2026 (r3_prices.csv, r3_rf.csv: the report's risk model, ex-ante volatility 8.43%)"
+  }
+}

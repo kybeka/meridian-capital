@@ -23,7 +23,10 @@
     if (!rows.length) throw Error('Empty valuations');
     const contributionData = contributionResult.status === 'fulfilled' ? contributionResult.value : null;
     const contributionRows = new Map();
-    const holdingTickers = Object.freeze(['SPY','EEMV','DBC','VGSH','SCHD','STIP','ADBE','KR','HRL','BMY','XOM','HPQ']);
+    const declaredTickers = contributionData?.tickers;
+    const holdingTickers = Object.freeze(Array.isArray(declaredTickers) && declaredTickers.length > 0 && declaredTickers.length <= 150
+      && declaredTickers.every(t => typeof t === 'string' && /^[A-Z][A-Z0-9.-]{0,9}$/.test(t))
+      && new Set(declaredTickers).size === declaredTickers.length ? [...declaredTickers] : []);
     if (contributionData?.reference_date === rows[0].date && Array.isArray(contributionData.rows)) {
       for (const entry of contributionData.rows) {
         const matching = rows.find(r => r.date === entry.date);
@@ -45,7 +48,7 @@
     const chart = document.querySelector('#challenge-chart');
     chart.setAttribute('viewBox','0 0 1000 350');
     chart.insertAdjacentHTML('beforebegin', `<div class="peer-toolbar"><div class="peer-modes" role="group" aria-label="Portfolio chart view"><button type="button" aria-pressed="true" data-view="own">Meridian</button><button type="button" aria-pressed="false" data-view="peers" ${peers ? '' : 'disabled'}>Compare teams</button></div><span class="peer-chart-basis">Value of 100 · USD</span></div><p id="peer-availability" class="source-note" ${peers ? 'hidden' : ''}>Peer comparison is temporarily unavailable. Meridian’s tracker is shown below.</p><div id="peer-legend" class="peer-legend" role="group" aria-label="Portfolios shown" hidden></div>`);
-    chart.insertAdjacentHTML('afterend', `<p class="source-note peer-hint">Hover or tap for values. Use the arrow keys when the chart is focused.</p><div id="peer-method" class="peer-method" hidden><p>We follow each team’s published holdings through both rounds, including the rebalance at the 6 November close. Each portfolio starts at 100 on 16 October.</p><details><summary>Comparison method</summary><p>We value the shares held in each round at daily USD closing prices, including dividends from the ex-date. At the rebalance, the new shares and cash take over. Cash earns no interest; estimates use zero trading fees and taxes. Peer round returns are linked at the 6 November close, so differences between published starting NAVs and our reconstruction do not create a gain or loss on the chart.</p><p>Round 2 holdings checked on 11 November 2026. Prices update each trading day. We use vendor dividend events supplemented by documented distributions; source differences can still affect the estimates. The code records each rebalance reconciliation. Official results come from Bloomberg and the course team.</p><p>The other teams are labelled A–D throughout this chart.</p></details><p id="peer-through" class="source-note"></p></div>`);
+    chart.insertAdjacentHTML('afterend', `<p class="source-note peer-hint">Hover or tap for values. Use the arrow keys when the chart is focused.</p><div id="peer-method" class="peer-method" hidden><p>All five portfolios include the published Round 3 holdings. Each starts at 100 on 16 October, with rebalances at the 6 and 27 November closes.</p><details><summary>Comparison method</summary><p>We value each round’s shares at daily USD closing prices and include dividends from the ex-date. Earned dividends carry across rebalances, including those on positions sold. Cash earns no interest; estimates use zero trading fees and taxes. Each peer’s round returns are linked at the rebalance, so a difference between its published starting NAV and our reconstruction creates no gain or loss on the chart.</p><p>Round 3 holdings checked on 30 November 2026. Prices update after completed trading sessions. Documented distributions supplement the vendor events. Splits before a stock’s purchase date are already reflected in its entry price; a split while we hold it requires reconciliation. Official results come from Bloomberg and the course team.</p><p>The other teams are labelled A–D throughout this chart.</p><ul id="peer-holdings-sources"></ul></details><p id="peer-through" class="source-note"></p></div>`);
     const legend = document.querySelector('#peer-legend');
     let contributionMode = 'since';
     const contributionControls = document.createElement('div'); contributionControls.className = 'contribution-controls';
@@ -70,6 +73,26 @@
         input.addEventListener('change', () => { if (!input.checked && enabled.size === 1) { input.checked = true; return; } input.checked ? enabled.add(s.id) : enabled.delete(s.id); render(); });
       });
       document.querySelector('#peer-through').textContent = `All five portfolios valued through ${dateLabel(peers.dates.at(-1))}.`;
+      const sources = document.querySelector('#peer-holdings-sources');
+      peers.series.forEach(series => {
+        if (series.holdings_round !== 3) return;
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        const url = new URL(series.source_url);
+        if (url.protocol !== 'https:') return;
+        link.href = url.href; link.textContent = `${series.name}: ${series.holdings_count} positions`;
+        link.target = '_blank'; link.rel = 'noopener noreferrer';
+        item.append(link); sources.append(item);
+      });
+    }
+    function contributionItems(values, limit = 10) {
+      const nonzero = Object.entries(values).filter(([, value]) => Math.abs(value) > 1e-12)
+        .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+      const items = nonzero.slice(0, limit);
+      const remaining = nonzero.slice(limit);
+      if (remaining.length) items.push(['Other', remaining.reduce((total, [, value]) => total + value, 0)]);
+      items.sort((a, b) => b[1] - a[1]);
+      return {items, combined: remaining.length};
     }
     function inspect(index) {
       selected = Math.max(0, Math.min(data.dates.length-1, index));
@@ -91,22 +114,22 @@
         const section = document.createElement('div'); section.className = 'contribution-detail';
         if (entry) {
           const values = entry[contributionMode];
-          const magnitude = Math.max(...Object.values(values).map(Math.abs), .000001);
+          const {items, combined} = contributionItems(values);
+          const magnitude = Math.max(...items.map(([, value]) => Math.abs(value)), .000001);
           const title = document.createElement('p'); title.textContent = contributionMode === 'since' ? 'Return drivers since inception' : 'Return drivers for this close'; section.append(title);
           const list = document.createElement('div'); list.className = 'contribution-list';
-          const visibleTickers = data.dates[selected] <= '2026-11-06' ? holdingTickers.slice(0,6) : [...holdingTickers];
-          tooltip.classList.toggle('expanded-holdings', visibleTickers.length > 6);
-          visibleTickers.sort((a,b) => values[b]-values[a]).forEach(t => {
+          tooltip.classList.toggle('expanded-holdings', items.length > 6);
+          items.forEach(([t, contribution]) => {
             const row = document.createElement('div'); row.className = 'contribution-row';
             const label = document.createElement('span'); label.textContent = t;
             const track = document.createElement('span'); track.className = 'contribution-track';
-            const bar = document.createElement('span'); bar.className = values[t] < 0 ? 'negative' : 'positive';
-            bar.style.width = Math.abs(values[t])/magnitude*50+'%'; bar.style.left = (values[t]<0 ? 50-Math.abs(values[t])/magnitude*50 : 50)+'%'; track.append(bar);
-            const value = document.createElement('span'); value.textContent = pct(values[t]).replace('%',' pp');
+            const bar = document.createElement('span'); bar.className = contribution < 0 ? 'negative' : 'positive';
+            bar.style.width = Math.abs(contribution)/magnitude*50+'%'; bar.style.left = (contribution<0 ? 50-Math.abs(contribution)/magnitude*50 : 50)+'%'; track.append(bar);
+            const value = document.createElement('span'); value.textContent = pct(contribution).replace('%',' pp');
             row.append(label,track,value); list.append(row);
           });
           const total = document.createElement('p'); total.className = 'contribution-total'; total.textContent = (contributionMode === 'since' ? 'Return since inception: ' : 'Return for this close: ')+pct(Object.values(values).reduce((a,b)=>a+b,0));
-          const note = document.createElement('small'); note.textContent = 'Percentage points · Includes dividends receivable. Cash contributes 0; displayed values are rounded.';
+          const note = document.createElement('small'); note.textContent = (combined ? `Ten largest drivers; ${combined} others combined. ` : '') + 'Percentage points · Includes dividends receivable. Cash contributes 0; displayed values are rounded.';
           section.append(list,total,note);
         } else { section.textContent = 'Holding breakdown unavailable for this close.'; }
         readout.append(section);
@@ -142,8 +165,10 @@
       x = i => data.dates.length === 1 ? 70 : 70+(Date.parse(data.dates[i])-Date.parse(data.dates[0]))/(Date.parse(data.dates.at(-1))-Date.parse(data.dates[0]))*(right-70);
       y = value => 290-(value-low)/(high-low)*260;
       chart.innerHTML = [low,(low+high)/2,high].map(v => `<path d="M70 ${y(v)}H${right}" stroke="#d7d9d1"/><text x="55" y="${y(v)+5}" text-anchor="end">${v.toFixed(2)}</text>`).join('') + `<path d="M70 ${y(100)}H${right}" stroke="#9ca7a5" stroke-dasharray="3 5"/>` + shown.map(s => `<path d="${s.values.map((v,i) => `${i?'L':'M'}${x(i)},${y(v)}`).join(' ')}" stroke="${s.colour}" stroke-width="${s.id==='meridian'?3.5:2.5}" stroke-dasharray="${s.pattern}" fill="none"/>`).join('') + `<g class="peer-cursor"></g><text x="70" y="330">${dateLabel(data.dates[0])}</text><text x="${right}" y="330" text-anchor="end">${dateLabel(data.dates.at(-1))}</text>`;
-      const rebalanceIndex = data.dates.indexOf('2026-11-06');
-      if (rebalanceIndex >= 0 && rebalanceIndex < data.dates.length-1) chart.insertAdjacentHTML('beforeend', `<path d="M${x(rebalanceIndex)} 30V290" stroke="#a59577" stroke-dasharray="3 5"/><text x="${x(rebalanceIndex)-6}" y="22" text-anchor="end">Round 2</text>`);
+      ['2026-11-06', '2026-11-27'].forEach((date, index) => {
+        const rebalanceIndex = data.dates.indexOf(date);
+        if (rebalanceIndex >= 0) chart.insertAdjacentHTML('beforeend', `<path d="M${x(rebalanceIndex)} 30V290" stroke="#a59577" stroke-dasharray="3 5"/><text x="${x(rebalanceIndex)-6}" y="22" text-anchor="end">Round ${index+2}</text>`);
+      });
       chart.setAttribute('aria-label', `${comparing?'Five-team portfolio comparison':'Meridian portfolio performance'}, indexed to 100. Use left and right arrow keys to explore dates.`);
       hideTooltip();
     }

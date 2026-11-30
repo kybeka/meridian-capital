@@ -6,12 +6,27 @@ import json
 import math
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 NY = ZoneInfo('America/New_York')
+
+
+def non_security_balance(snapshot):
+    balances = [snapshot['cash_usd'], snapshot.get('receivables_usd', 0)]
+    if any(not math.isfinite(value) or value < 0 for value in balances):
+        raise ValueError('Invalid snapshot cash or receivables')
+    return sum(balances)
+
+
+def split_during_holding(event, start, end):
+    if event.get('date') is None:
+        return True
+    day = datetime.fromtimestamp(event['date'], NY).date().isoformat()
+    return start < day and (end is None or day <= end)
 
 
 def apply_verified_distributions(ticker, history, ledger):
@@ -47,12 +62,13 @@ def calculate(positions, histories):
             dates = available
         elif dates != available:
             raise ValueError('ETF trading dates do not match; refusing a partial valuation')
-    initial = positions['cash_usd'] + sum(p['shares'] * p['price'] for p in positions['positions'].values())
+    balance = non_security_balance(positions)
+    initial = balance + sum(p['shares'] * p['price'] for p in positions['positions'].values())
     if abs(initial - positions['capital_usd']) > .01:
         raise ValueError('Opening holdings and cash do not reconcile')
     rows = [(opening, f'{initial:.2f}', 'User-confirmed Bloomberg holdings at closing prices')]
     for day in sorted(d for d in dates if d > opening):
-        nav = positions['cash_usd']
+        nav = balance
         for ticker, holding in positions['positions'].items():
             history = histories[ticker]
             # Ex-date entitlements remain in NAV as receivables, without reinvestment.
@@ -110,12 +126,13 @@ def calculate_timeline(snapshots, histories, link_rounds=False):
             close = history['closes'].get(start)
             if close is None or abs(round(close, 2) - holding['price']) > .011:
                 raise ValueError(f'{ticker}: snapshot price differs from closing price')
-            selected[ticker] = {**history, 'closes': {
+            selected[ticker] = {**history,
+                'splits': [event for event in history['splits'] if split_during_holding(event, start, end)],
+                'closes': {
                 d: v for d, v in history['closes'].items() if d >= start and (end is None or d <= end)
             }}
-        if not math.isfinite(snapshot['cash_usd']) or snapshot['cash_usd'] < 0:
-            raise ValueError('Invalid snapshot cash')
-        basket = snapshot['cash_usd'] + sum(p['shares'] * p['price'] for p in snapshot['positions'].values())
+        balance = non_security_balance(snapshot)
+        basket = balance + sum(p['shares'] * p['price'] for p in snapshot['positions'].values())
         if abs(basket - snapshot['capital_usd']) > (1 if link_rounds else .011):
             raise ValueError('Snapshot holdings and cash do not reconcile to published capital')
         phase_rows = calculate({**snapshot, 'capital_usd': basket}, selected)
@@ -137,7 +154,7 @@ def calculate_timeline(snapshots, histories, link_rounds=False):
             values = {t: h['shares'] * (h['price'] if day == start else
                 round(selected[t]['closes'][day], 2) + sum(v for ex, v in selected[t]['dividends'].items() if start < ex <= day))
                 for t, h in snapshot['positions'].items()}
-            nav = (snapshot['cash_usd'] + sum(values.values())) * scale
+            nav = (balance + sum(values.values())) * scale
             pnl = {t: (values.get(t, 0)-previous_values.get(t, 0))*scale for t in tickers}
             for ticker in tickers:
                 cumulative[ticker] += pnl[ticker]
@@ -186,20 +203,29 @@ def fetch_history(ticker, opening, now):
     return {'closes': closes, 'dividends': dividends, 'splits': splits}
 
 
+def fetch_histories(tickers, opening, now):
+    tickers = sorted(tickers)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        responses = pool.map(lambda ticker: fetch_history(ticker, opening, now), tickers)
+        return dict(zip(tickers, responses))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--history-file', type=Path)
     args = parser.parse_args()
-    positions = json.loads((ROOT / 'research/tracking/opening-positions.json').read_text())
-    round2 = json.loads((ROOT / 'research/tracking/round2-positions.json').read_text())
+    snapshots = [json.loads((ROOT / f'research/tracking/{name}').read_text()) for name in
+                 ('opening-positions.json', 'round2-positions.json', 'round3-positions.json')]
+    positions = snapshots[0]
     ledger = json.loads((ROOT / 'research/tracking/verified-distributions.json').read_text())
     now = datetime.now(NY)
-    tickers = set(positions['positions']) | set(round2['positions'])
+    tickers = {ticker for snapshot in snapshots for ticker in snapshot['positions']}
     saved = json.loads(args.history_file.read_text()) if args.history_file else None
+    downloaded = saved if saved is not None else fetch_histories(tickers, positions['reference_date'], now)
     histories = {ticker: apply_verified_distributions(ticker,
-        saved[ticker] if saved else fetch_history(ticker, positions['reference_date'], now), ledger
+        downloaded[ticker], ledger
     ) for ticker in sorted(tickers)}
-    rows, attribution, _ = calculate_timeline([positions, round2], histories)
+    rows, attribution, _ = calculate_timeline(snapshots, histories)
     if (now.date() - datetime.fromisoformat(rows[-1][0]).date()).days > 4:
         raise ValueError('Latest complete valuation is stale; preserving published data')
     output = ROOT / 'dist/data/challenge-valuations.csv'
