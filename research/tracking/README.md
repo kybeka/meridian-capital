@@ -51,8 +51,9 @@ preserve the saved data. Weekends and exchange holidays add no observations.
 Cumulative contributions divide by the initial $100 million; daily contributions
 divide by the previous close's NAV. Sold positions keep their earlier P&L and
 stop contributing after sale. New positions contribute only after purchase.
-The tooltip shows the ten largest nonzero drivers and combines the rest, so
-its displayed contributions still sum to the portfolio return. The historical
+The tooltip separates core ETFs, Round 2 stocks, quant sectors and macro ETFs.
+Quant sectors combine all 26 stocks by business activity. Every ticker appears
+once, so the subgroup totals sum to the portfolio return. The historical
 Round 1 contribution export remains available separately.
 
 ## Team comparison
@@ -80,7 +81,7 @@ tracker.
 ## Updates and local checks
 
 The [weekday workflow](../../.github/workflows/update-prices.yml) runs at
-23:37 UTC, after the US close. Scheduled runs may be delayed. It values the
+21:37 UTC, after the US close. Scheduled runs may be delayed. It values the
 saved snapshots; it does not scrape new holdings automatically. Source pages
 must be checked before adding a later snapshot.
 
@@ -93,7 +94,9 @@ node --test tests/*.test.cjs
 
 Either updater accepts `--history-file PATH`, a JSON mapping of ticker to
 `closes`, `dividends` and `splits`, for a reproducible run without downloading.
-Downloads use at most five concurrent requests. A failed peer refresh leaves
+The current session is included 30 minutes after its scheduled regular close,
+including early closes; missing session metadata retains the 18:00 New York
+fallback. Downloads use at most five concurrent requests. A failed peer refresh leaves
 the last complete comparison visible and does not stop Meridian's update.
 
 The workflow explicitly deploys Pages after saving a successful main-branch

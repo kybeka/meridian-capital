@@ -225,3 +225,10 @@ html:has(.research-page){scroll-padding-top:0}
 .expanded-holdings .contribution-row{grid-template-columns:34px 1fr 58px;gap:.35rem;font-size:.7rem}
 @media(max-width:600px){.expanded-holdings .contribution-list{gap:0 .7rem}.expanded-holdings .contribution-row{grid-template-columns:30px 1fr 52px;font-size:.65rem;gap:.2rem}}
 .peer-plot.with-contributions{min-height:450px}
+
+.peer-tooltip.grouped-holdings{width:590px;box-sizing:border-box}
+.contribution-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.2rem}
+.contribution-group-heading{display:flex;justify-content:space-between;gap:.4rem;border-bottom:1px solid #d7d9d1;padding:.3rem 0 .4rem;font-size:.75rem}
+.grouped-holdings .contribution-row{grid-template-columns:minmax(65px,1.3fr) minmax(18px,.6fr) 57px;gap:.35rem;font-size:.72rem;margin:.35rem 0;line-height:1.3}
+.grouped-holdings .contribution-row>span:first-child{overflow-wrap:normal}
+@media(max-width:600px){.contribution-sections{gap:.7rem}.grouped-holdings .contribution-row{grid-template-columns:minmax(0,1fr) 54px}.grouped-holdings .contribution-track{display:none}.contribution-group-heading{flex-wrap:wrap;font-size:.7rem}.peer-tooltip.grouped-holdings{padding:.7rem}.peer-plot.with-contributions{min-height:550px}}

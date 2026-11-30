@@ -85,14 +85,13 @@
         item.append(link); sources.append(item);
       });
     }
-    function contributionItems(values, limit = 10) {
-      const nonzero = Object.entries(values).filter(([, value]) => Math.abs(value) > 1e-12)
-        .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
-      const items = nonzero.slice(0, limit);
-      const remaining = nonzero.slice(limit);
-      if (remaining.length) items.push(['Other', remaining.reduce((total, [, value]) => total + value, 0)]);
-      items.sort((a, b) => b[1] - a[1]);
-      return {items, combined: remaining.length};
+    function contributionSections(values) {
+      return (contributionData?.groups || []).map(group => {
+        const items = group.items.map(item => [item.label,
+          item.tickers.reduce((total, ticker) => total + (values[ticker] || 0), 0), item.tickers]);
+        return {label: group.label, total: items.reduce((sum, item) => sum + item[1], 0),
+          items: items.filter(item => Math.abs(item[1]) > 1e-12)};
+      }).filter(group => group.items.length);
     }
     function inspect(index) {
       selected = Math.max(0, Math.min(data.dates.length-1, index));
@@ -108,28 +107,37 @@
         item.append(name,value,indexValue); readout.append(item);
       });
       tooltip.classList.toggle('has-contributions', !comparing);
-      tooltip.classList.remove('expanded-holdings');
+      tooltip.classList.remove('expanded-holdings', 'grouped-holdings');
       if (!comparing) {
         const entry = contributionRows.get(data.dates[selected]);
         const section = document.createElement('div'); section.className = 'contribution-detail';
         if (entry) {
           const values = entry[contributionMode];
-          const {items, combined} = contributionItems(values);
-          const magnitude = Math.max(...items.map(([, value]) => Math.abs(value)), .000001);
+          const sections = contributionSections(values);
+          const magnitude = Math.max(...sections.flatMap(group => group.items.map(item => Math.abs(item[1]))), .000001);
           const title = document.createElement('p'); title.textContent = contributionMode === 'since' ? 'Return drivers since inception' : 'Return drivers for this close'; section.append(title);
-          const list = document.createElement('div'); list.className = 'contribution-list';
-          tooltip.classList.toggle('expanded-holdings', items.length > 6);
-          items.forEach(([t, contribution]) => {
+          const list = document.createElement('div'); list.className = 'contribution-sections';
+          tooltip.classList.add('grouped-holdings');
+          sections.forEach(group => {
+            const block = document.createElement('section'); block.className = 'contribution-group';
+            const heading = document.createElement('div'); heading.className = 'contribution-group-heading';
+            const name = document.createElement('strong'); name.textContent = group.label;
+            const sum = document.createElement('span'); sum.textContent = pct(group.total).replace('%',' pp');
+            heading.append(name,sum); block.append(heading);
+            group.items.forEach(([t, contribution, members]) => {
             const row = document.createElement('div'); row.className = 'contribution-row';
             const label = document.createElement('span'); label.textContent = t;
             const track = document.createElement('span'); track.className = 'contribution-track';
             const bar = document.createElement('span'); bar.className = contribution < 0 ? 'negative' : 'positive';
             bar.style.width = Math.abs(contribution)/magnitude*50+'%'; bar.style.left = (contribution<0 ? 50-Math.abs(contribution)/magnitude*50 : 50)+'%'; track.append(bar);
             const value = document.createElement('span'); value.textContent = pct(contribution).replace('%',' pp');
-            row.append(label,track,value); list.append(row);
+            row.title = members.join(', ');
+            row.append(label,track,value); block.append(row);
+            });
+            list.append(block);
           });
           const total = document.createElement('p'); total.className = 'contribution-total'; total.textContent = (contributionMode === 'since' ? 'Return since inception: ' : 'Return for this close: ')+pct(Object.values(values).reduce((a,b)=>a+b,0));
-          const note = document.createElement('small'); note.textContent = (combined ? `Ten largest drivers; ${combined} others combined. ` : '') + 'Percentage points · Includes dividends receivable. Cash contributes 0; displayed values are rounded.';
+          const note = document.createElement('small'); note.textContent = 'Quant stocks are grouped by business activity. Percentage points include dividends; all groups sum to the portfolio return.';
           section.append(list,total,note);
         } else { section.textContent = 'Holding breakdown unavailable for this close.'; }
         readout.append(section);
@@ -138,7 +146,10 @@
       const px = cx / chart.viewBox.baseVal.width * plot.clientWidth;
       const left = px + tooltip.offsetWidth + 24 > plot.clientWidth ? px - tooltip.offsetWidth - 16 : px + 16;
       tooltip.style.left = Math.max(4, Math.min(left, plot.clientWidth-tooltip.offsetWidth-4)) + 'px';
-      tooltip.style.top = '12px';
+      const plotTop = plot.getBoundingClientRect().top;
+      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+      const viewportTop = Math.max(headerBottom + 8, Math.min(plotTop + 12, innerHeight - tooltip.offsetHeight - 12));
+      tooltip.style.top = (viewportTop - plotTop) + 'px';
     }
     function updateSummary(view) {
       const date = view.dates.at(-1);
