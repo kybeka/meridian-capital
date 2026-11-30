@@ -1,0 +1,167 @@
+[
+  {
+    "label": "Core ETFs",
+    "items": [
+      {
+        "label": "SPY",
+        "tickers": [
+          "SPY"
+        ]
+      },
+      {
+        "label": "EEMV",
+        "tickers": [
+          "EEMV"
+        ]
+      },
+      {
+        "label": "DBC",
+        "tickers": [
+          "DBC"
+        ]
+      },
+      {
+        "label": "VGSH",
+        "tickers": [
+          "VGSH"
+        ]
+      },
+      {
+        "label": "SCHD",
+        "tickers": [
+          "SCHD"
+        ]
+      },
+      {
+        "label": "STIP",
+        "tickers": [
+          "STIP"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Round 2 stocks",
+    "items": [
+      {
+        "label": "ADBE",
+        "tickers": [
+          "ADBE"
+        ]
+      },
+      {
+        "label": "KR",
+        "tickers": [
+          "KR"
+        ]
+      },
+      {
+        "label": "HRL",
+        "tickers": [
+          "HRL"
+        ]
+      },
+      {
+        "label": "HPQ",
+        "tickers": [
+          "HPQ"
+        ]
+      },
+      {
+        "label": "BMY",
+        "tickers": [
+          "BMY"
+        ]
+      },
+      {
+        "label": "XOM",
+        "tickers": [
+          "XOM"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Quant sectors",
+    "items": [
+      {
+        "label": "Chips & equipment",
+        "tickers": [
+          "ALAB",
+          "AMAT",
+          "LRCX",
+          "MU",
+          "SMTC",
+          "TER",
+          "TXN",
+          "VICR"
+        ]
+      },
+      {
+        "label": "Hardware & storage",
+        "tickers": [
+          "DELL",
+          "NTAP",
+          "SNDK",
+          "WDC"
+        ]
+      },
+      {
+        "label": "Software",
+        "tickers": [
+          "FTNT",
+          "NTNX",
+          "RNG"
+        ]
+      },
+      {
+        "label": "Energy",
+        "tickers": [
+          "DINO",
+          "MPC",
+          "PSX",
+          "VLO"
+        ]
+      },
+      {
+        "label": "Metals & mining",
+        "tickers": [
+          "AUGO",
+          "SCCO"
+        ]
+      },
+      {
+        "label": "Healthcare",
+        "tickers": [
+          "EXEL",
+          "HALO",
+          "ILMN"
+        ]
+      },
+      {
+        "label": "Consumer",
+        "tickers": [
+          "ETSY",
+          "SN"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Macro ETFs",
+    "items": [
+      {
+        "label": "SHY",
+        "tickers": [
+          "SHY"
+        ]
+      },
+      {
+        "label": "GLD",
+        "tickers": [
+          "GLD"
+        ]
+      }
+    ]
+  }
+]

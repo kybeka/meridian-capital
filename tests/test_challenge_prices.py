@@ -217,3 +217,16 @@ class RebalanceTests(unittest.TestCase):
             self.assertAlmostEqual(sum(entry['daily'].values()),(nav/previous-1)*100,places=7)
             if row['date'] in peer_values:
                 self.assertAlmostEqual(peer_values[row['date']],nav/1e6,places=7)
+
+
+class CompletedSessionTests(unittest.TestCase):
+    def test_regular_and_early_close_buffer(self):
+        for hour in [13,16]:
+            end=datetime(2026,11,30,hour,0,tzinfo=prices.NY)
+            meta={'currentTradingPeriod':{'regular':{'end':int(end.timestamp())}}}
+            self.assertFalse(prices.completed_session(end+prices.timedelta(minutes=29),meta))
+            self.assertTrue(prices.completed_session(end+prices.timedelta(minutes=30),meta))
+
+    def test_missing_metadata_keeps_the_later_fallback(self):
+        self.assertFalse(prices.completed_session(datetime(2026,11,30,17,0,tzinfo=prices.NY),{}))
+        self.assertTrue(prices.completed_session(datetime(2026,11,30,18,0,tzinfo=prices.NY),{}))

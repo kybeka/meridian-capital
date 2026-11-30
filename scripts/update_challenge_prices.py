@@ -169,6 +169,14 @@ def calculate_timeline(snapshots, histories, link_rounds=False):
         'rebalance_dates': [s['reference_date'] for s in snapshots[1:]], 'rows': attribution}, boundaries
 
 
+def completed_session(now, metadata):
+    regular_end = metadata.get('currentTradingPeriod', {}).get('regular', {}).get('end')
+    if regular_end is None:
+        return now.hour >= 18
+    session_end = datetime.fromtimestamp(regular_end, NY)
+    return session_end.date() == now.date() and now >= session_end + timedelta(minutes=30)
+
+
 def fetch_history(ticker, opening, now):
     start = int(datetime.fromisoformat(opening).replace(tzinfo=NY).timestamp())
     url = f'https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={start}&period2={int(now.timestamp())}&interval=1d&events=div%2Csplits&includeAdjustedClose=false'
@@ -189,8 +197,8 @@ def fetch_history(ticker, opening, now):
     closes = {}
     for stamp, price in zip(result.get('timestamp', []), result['indicators']['quote'][0]['close']):
         date = datetime.fromtimestamp(stamp, NY).date()
-        # Wait until 18:00 New York time even on early-close sessions.
-        if date > now.date() or (date == now.date() and now.hour < 18):
+        # Allow the regular-session closing bar to settle, including early closes.
+        if date > now.date() or (date == now.date() and not completed_session(now, result['meta'])):
             continue
         if price is None or not math.isfinite(price) or price <= 0:
             raise ValueError(f'{ticker}: invalid close on {date}')
@@ -236,6 +244,11 @@ def main():
     writer = csv.writer(buffer, lineterminator='\n')
     writer.writerow(['date', 'nav_usd', 'source'])
     writer.writerows(rows)
+    groups = json.loads((ROOT / 'research/tracking/contribution-groups.json').read_text())
+    grouped_tickers = [ticker for group in groups for item in group['items'] for ticker in item['tickers']]
+    if len(grouped_tickers) != len(set(grouped_tickers)) or set(grouped_tickers) != set(attribution['tickers']):
+        raise ValueError('Contribution groups must cover every ticker exactly once')
+    attribution['groups'] = groups
     attribution_path = ROOT / 'dist/data/portfolio-contributions.json'
     attribution_temp = attribution_path.with_suffix('.tmp')
     attribution_temp.write_text(json.dumps(attribution, indent=2) + '\n')
