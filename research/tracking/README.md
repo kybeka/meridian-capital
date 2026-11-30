@@ -61,8 +61,7 @@ Round 1 contribution export remains available separately.
 The four peers have opening snapshots in `peer-positions.json`, Round 2 in
 `peer-round2-positions.json`, and Round 3 in `peer-round3-positions.json`.
 The Round 3 quantities, cash and source URLs were checked on 30 November 2026.
-See [the holdings review](round3-holdings-review.md). The chart keeps the Team
-A–D display labels.
+See [the holdings review](round3-holdings-review.md). The chart shows each team’s published name.
 
 All five series use the same closes and dividend convention. Each peer's round
 return is linked to its preceding reconstructed closing index. Differences in

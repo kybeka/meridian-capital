@@ -1,8 +1,7 @@
 # Team comparison
 
 The homepage follows Meridian, Sixfold, SwissStreet, Matterhorn and Rivemont
-from the 16 October 2026 close through the three challenge rounds. Other teams
-appear as Team A–D on the chart. Opening snapshots, Round 2 snapshots and Round
+from the 16 October 2026 close through the three challenge rounds. The chart shows each team’s published name. Opening snapshots, Round 2 snapshots and Round
 3 snapshots remain separate, dated files in this folder.
 
 Round 3 holdings were checked on 30 November against each team's public
