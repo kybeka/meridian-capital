@@ -1,0 +1,165 @@
+{
+  "reference_date": "2026-11-27",
+  "entry_date": "2026-11-28",
+  "capital_usd": 96482817.11,
+  "principal_usd": 96414808.19,
+  "cash_usd": 18.3,
+  "receivables_usd": 68008.92,
+  "receivables_note": "Round 2 entitlements: KR 116,215 \u00d7 $0.39 = $45,323.85 and XOM 21,201 \u00d7 $1.07 = $22,685.07, both ex-dividend on 16 November. Carry these earned amounts after the rebalance; later payment does not create new income.",
+  "positions": {
+    "ADBE": {
+      "shares": 14382,
+      "price": 234.79
+    },
+    "ALAB": {
+      "shares": 2152,
+      "price": 206.84
+    },
+    "AMAT": {
+      "shares": 1382,
+      "price": 322.04
+    },
+    "AUGO": {
+      "shares": 6539,
+      "price": 68.09
+    },
+    "DBC": {
+      "shares": 494355,
+      "price": 29.55
+    },
+    "DELL": {
+      "shares": 1404,
+      "price": 316.96
+    },
+    "DINO": {
+      "shares": 5126,
+      "price": 86.87
+    },
+    "EEMV": {
+      "shares": 80171,
+      "price": 69.3
+    },
+    "ETSY": {
+      "shares": 5602,
+      "price": 79.49
+    },
+    "EXEL": {
+      "shares": 6586,
+      "price": 67.61
+    },
+    "FTNT": {
+      "shares": 3192,
+      "price": 139.48
+    },
+    "GLD": {
+      "shares": 8655,
+      "price": 334.4
+    },
+    "HALO": {
+      "shares": 4697,
+      "price": 94.8
+    },
+    "HPQ": {
+      "shares": 63763,
+      "price": 32.15
+    },
+    "HRL": {
+      "shares": 305167,
+      "price": 22.72
+    },
+    "ILMN": {
+      "shares": 2164,
+      "price": 205.74
+    },
+    "KR": {
+      "shares": 116215,
+      "price": 69.36
+    },
+    "LRCX": {
+      "shares": 2310,
+      "price": 192.69
+    },
+    "MPC": {
+      "shares": 1237,
+      "price": 359.8
+    },
+    "MU": {
+      "shares": 688,
+      "price": 646.95
+    },
+    "NTAP": {
+      "shares": 2578,
+      "price": 172.67
+    },
+    "NTNX": {
+      "shares": 9576,
+      "price": 46.5
+    },
+    "PSX": {
+      "shares": 1839,
+      "price": 242.12
+    },
+    "RNG": {
+      "shares": 6240,
+      "price": 71.36
+    },
+    "SCCO": {
+      "shares": 3029,
+      "price": 146.99
+    },
+    "SCHD": {
+      "shares": 53956,
+      "price": 35.67
+    },
+    "SHY": {
+      "shares": 59104,
+      "price": 81.62
+    },
+    "SMTC": {
+      "shares": 4573,
+      "price": 97.36
+    },
+    "SN": {
+      "shares": 1879,
+      "price": 236.98
+    },
+    "SNDK": {
+      "shares": 5216,
+      "price": 85.36
+    },
+    "SPY": {
+      "shares": 20520,
+      "price": 728.32
+    },
+    "STIP": {
+      "shares": 167101,
+      "price": 100.39
+    },
+    "TER": {
+      "shares": 1997,
+      "price": 222.96
+    },
+    "TXN": {
+      "shares": 1579,
+      "price": 281.85
+    },
+    "VGSH": {
+      "shares": 49995,
+      "price": 57.84
+    },
+    "VICR": {
+      "shares": 3394,
+      "price": 131.17
+    },
+    "VLO": {
+      "shares": 1351,
+      "price": 329.39
+    },
+    "WDC": {
+      "shares": 1524,
+      "price": 292.11
+    }
+  },
+  "source_url": "https://github.com/kybeka/meridian-capital/blob/main/research/round-3/results/submission/selected_positions.csv",
+  "holdings_verified_on": "2026-11-30"
+}
