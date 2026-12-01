@@ -73,6 +73,9 @@ def main():
     ledger += json.loads((ROOT / 'research/tracking/peer-distributions.json').read_text())
     histories = {t: apply_verified_distributions(t, h, ledger) for t, h in histories.items()}
     data = build_comparison(teams, histories)
+    from extra_peer_prices import extend_comparison
+    additions = json.loads((ROOT / 'research/tracking/additional-peer-positions.json').read_text())
+    data = extend_comparison(data, additions, now, known_histories=histories)
     if (now.date() - datetime.fromisoformat(data['dates'][-1]).date()).days > 4:
         raise ValueError('Stale prices; preserving comparison')
     output = ROOT / 'dist/data/peer-valuations.json'
@@ -81,7 +84,7 @@ def main():
     temp = output.with_suffix('.tmp')
     temp.write_text(json.dumps(data, indent=2) + '\n')
     temp.replace(output)
-    print(f"Validated {len(teams)} portfolios through {data['dates'][-1]}")
+    print(f"Validated {len(data['series'])} portfolios through {data['dates'][-1]}")
 
 
 if __name__ == '__main__':
