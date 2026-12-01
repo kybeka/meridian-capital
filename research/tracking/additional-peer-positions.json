@@ -1,0 +1,1006 @@
+[
+  {
+    "id": "duck",
+    "name": "Duck Capital Partners",
+    "source_url": "https://04afe022-4350-43f8-ab39-ffd4f5f6fbb7.filesusr.com/ugd/842a43_5f3c8b92fec04464b925fef39cdd7936.pdf",
+    "holdings_verified_on": "2026-11-30",
+    "holdings_round": 3,
+    "carry_forward": false,
+    "snapshots": [
+      {
+        "reference_date": "2026-10-16",
+        "cash_usd": 767,
+        "source_url": "https://gonneg.wixsite.com/duck/our-strategies",
+        "positions": {
+          "IVV": {
+            "shares": 16434,
+            "price": 766.67,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "HEFA": {
+            "shares": 348912,
+            "price": 46.43,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEMG": {
+            "shares": 171897,
+            "price": 76.79,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "AGG": {
+            "shares": 157265,
+            "price": 95.38,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VTIP": {
+            "shares": 297863,
+            "price": 48.68,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IAU": {
+            "shares": 127648,
+            "price": 78.34,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CMOD.L": {
+            "shares": 518606,
+            "price": 35.6725,
+            "currency": "USD",
+            "fx_rate": 1
+          }
+        }
+      },
+      {
+        "reference_date": "2026-11-06",
+        "cash_usd": 434,
+        "source_url": "https://gonneg.wixsite.com/duck/our-strategies",
+        "positions": {
+          "IVV": {
+            "shares": 14315,
+            "price": 738.68,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "HEFA": {
+            "shares": 296394,
+            "price": 45.87,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEMG": {
+            "shares": 153433,
+            "price": 72.2,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "AGG": {
+            "shares": 130383,
+            "price": 96.55,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VTIP": {
+            "shares": 249414,
+            "price": 48.79,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IAU": {
+            "shares": 109876,
+            "price": 76.38,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CMOD.L": {
+            "shares": 462423,
+            "price": 33.575,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "UCG.MI": {
+            "shares": 69325,
+            "price": 76.8,
+            "currency": "EUR",
+            "fx_rate": 1.1143
+          },
+          "KBC.BR": {
+            "shares": 39725,
+            "price": 117.4,
+            "currency": "EUR",
+            "fx_rate": 1.1143
+          },
+          "ABN.AS": {
+            "shares": 52122,
+            "price": 41,
+            "currency": "EUR",
+            "fx_rate": 1.1143
+          }
+        }
+      },
+      {
+        "reference_date": "2026-11-27",
+        "cash_usd": 7693,
+        "source_url": "https://04afe022-4350-43f8-ab39-ffd4f5f6fbb7.filesusr.com/ugd/842a43_5f3c8b92fec04464b925fef39cdd7936.pdf",
+        "positions": {
+          "IVV": {
+            "shares": 9638,
+            "price": 731.9,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "HEFA": {
+            "shares": 196871,
+            "price": 46.07,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEMG": {
+            "shares": 104323,
+            "price": 70.84,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "AGG": {
+            "shares": 87261,
+            "price": 96.24,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VTIP": {
+            "shares": 166593,
+            "price": 48.73,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IAU": {
+            "shares": 81685,
+            "price": 68.54,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CMOD.L": {
+            "shares": 322139,
+            "price": 32.15,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "TBF": {
+            "shares": 556209,
+            "price": 25.67,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "GWW": {
+            "shares": 370,
+            "price": 1431.87,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "TGT": {
+            "shares": 3083,
+            "price": 171.97,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CL": {
+            "shares": 5315,
+            "price": 99.76,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "RS": {
+            "shares": 1252,
+            "price": 423.25,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "FAST": {
+            "shares": 9927,
+            "price": 53.41,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "EXPD": {
+            "shares": 2658,
+            "price": 199.46,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "HLT": {
+            "shares": 1433,
+            "price": 369.94,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "TTC": {
+            "shares": 4983,
+            "price": 106.4,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "HAS": {
+            "shares": 4860,
+            "price": 109.09,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "AAPL": {
+            "shares": 1478,
+            "price": 358.54,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MO": {
+            "shares": 6896,
+            "price": 76.89,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "EXEL": {
+            "shares": 7842,
+            "price": 67.61,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MSM": {
+            "shares": 4829,
+            "price": 109.79,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CTAS": {
+            "shares": 2319,
+            "price": 228.58,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VRSN": {
+            "shares": 1655,
+            "price": 320.2,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "ROST": {
+            "shares": 2364,
+            "price": 224.21,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MNST": {
+            "shares": 12449,
+            "price": 42.59,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "WTS": {
+            "shares": 1485,
+            "price": 356.94,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "PEN": {
+            "shares": 1643,
+            "price": 322.57,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "PM": {
+            "shares": 2823,
+            "price": 187.8,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "GILD": {
+            "shares": 2995,
+            "price": 177.0,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "EBAY": {
+            "shares": 4678,
+            "price": 113.33,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CHE": {
+            "shares": 940,
+            "price": 563.86,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "USFD": {
+            "shares": 4712,
+            "price": 112.52,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "WSM": {
+            "shares": 2491,
+            "price": 212.86,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "ITW": {
+            "shares": 1866,
+            "price": 284.14,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "SN": {
+            "shares": 2237,
+            "price": 236.98,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VLO": {
+            "shares": 1609,
+            "price": 329.39,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "JNJ": {
+            "shares": 1924,
+            "price": 275.51,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "EOG": {
+            "shares": 3565,
+            "price": 148.7,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "KO": {
+            "shares": 5443,
+            "price": 97.4,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "WMT": {
+            "shares": 3982,
+            "price": 133.13,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "BMY": {
+            "shares": 8675,
+            "price": 61.12,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "GRMN": {
+            "shares": 1844,
+            "price": 287.46,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "HALO": {
+            "shares": 5593,
+            "price": 94.8,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "ABBV": {
+            "shares": 1816,
+            "price": 291.88,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MSI": {
+            "shares": 973,
+            "price": 544.83,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MTCH": {
+            "shares": 12455,
+            "price": 42.57,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MRK": {
+            "shares": 3752,
+            "price": 141.32,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "YUM": {
+            "shares": 3175,
+            "price": 166.97,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "AIT": {
+            "shares": 1828,
+            "price": 289.99,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CHD": {
+            "shares": 4708,
+            "price": 112.62,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "LLY": {
+            "shares": 380,
+            "price": 1392.38,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "NDSN": {
+            "shares": 1635,
+            "price": 324.17,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "DINO": {
+            "shares": 6103,
+            "price": 86.87,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "BJ": {
+            "shares": 5275,
+            "price": 100.51,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MTD": {
+            "shares": 315,
+            "price": 1680.49,
+            "currency": "USD",
+            "fx_rate": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "blackhawk",
+    "name": "BlackHawk Capital",
+    "source_url": "https://amg-challenge.github.io/blackhawk-capital/BlackHawk_Capital_Round2_Report1.pdf",
+    "holdings_verified_on": "2026-11-30",
+    "holdings_round": 2,
+    "carry_forward": true,
+    "snapshots": [
+      {
+        "reference_date": "2026-10-16",
+        "cash_usd": 546.39,
+        "source_url": "https://amg-challenge.github.io/blackhawk-capital/AMC_Round1_Portfolio_Analysis.pdf",
+        "positions": {
+          "VOO": {
+            "shares": 14123,
+            "price": 701.61,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VTV": {
+            "shares": 47173,
+            "price": 223.41,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEFA": {
+            "shares": 87735,
+            "price": 96.53,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "EEM": {
+            "shares": 132047,
+            "price": 62.85,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEF": {
+            "shares": 265843,
+            "price": 90.42,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IGSB": {
+            "shares": 233439,
+            "price": 51.4,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "GLD": {
+            "shares": 30755,
+            "price": 382.01,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "DBC": {
+            "shares": 444531,
+            "price": 33.74,
+            "currency": "USD",
+            "fx_rate": 1
+          }
+        }
+      },
+      {
+        "reference_date": "2026-11-06",
+        "cash_usd": 1156,
+        "source_url": "https://amg-challenge.github.io/blackhawk-capital/BlackHawk_Capital_Round2_Report1.pdf",
+        "positions": {
+          "VOO": {
+            "shares": 12284,
+            "price": 675.99,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VTV": {
+            "shares": 39602,
+            "price": 223.01,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEFA": {
+            "shares": 74937,
+            "price": 94.8,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "EEM": {
+            "shares": 117221,
+            "price": 59.33,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEF": {
+            "shares": 219400,
+            "price": 91.86,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IGSB": {
+            "shares": 195070,
+            "price": 51.57,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "GLD": {
+            "shares": 26435,
+            "price": 372.52,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "DBC": {
+            "shares": 398690,
+            "price": 31.54,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VZ": {
+            "shares": 2398,
+            "price": 45.69,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CNR.TO": {
+            "shares": 50031,
+            "price": 175.21,
+            "currency": "CAD",
+            "fx_rate": 0.70801
+          },
+          "SAN.PA": {
+            "shares": 31194,
+            "price": 83.74,
+            "currency": "EUR",
+            "fx_rate": 1.1145
+          },
+          "KBR": {
+            "shares": 137227,
+            "price": 37.17,
+            "currency": "USD",
+            "fx_rate": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "whiterabbit",
+    "name": "White Rabbit Capital",
+    "source_url": "https://white-rabbit-capital.netlify.app/",
+    "holdings_verified_on": "2026-11-30",
+    "holdings_round": 2,
+    "carry_forward": true,
+    "snapshots": [
+      {
+        "reference_date": "2026-10-16",
+        "cash_usd": 2473.7,
+        "source_url": "https://white-rabbit-capital.netlify.app/",
+        "positions": {
+          "IEI": {
+            "shares": 156008,
+            "price": 114.24,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEF": {
+            "shares": 180399,
+            "price": 90.42,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CMOD.L": {
+            "shares": 396598,
+            "price": 35.6725,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "ACWV": {
+            "shares": 93524,
+            "price": 127.37,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "ZGLDUS.SW": {
+            "shares": 2564,
+            "price": 3885.5,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MXWO.L": {
+            "shares": 60442,
+            "price": 157.615,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IWVL.L": {
+            "shares": 104414,
+            "price": 79.26,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEMG": {
+            "shares": 103830,
+            "price": 76.79,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VTIP": {
+            "shares": 83520,
+            "price": 48.68,
+            "currency": "USD",
+            "fx_rate": 1
+          }
+        }
+      },
+      {
+        "reference_date": "2026-11-06",
+        "cash_usd": 300.84,
+        "source_url": "https://white-rabbit-capital.netlify.app/",
+        "positions": {
+          "TLX.DE": {
+            "shares": 66754,
+            "price": 129.9,
+            "currency": "EUR",
+            "fx_rate": 1.1145
+          },
+          "UCG.MI": {
+            "shares": 25980,
+            "price": 76.8,
+            "currency": "EUR",
+            "fx_rate": 1.1145
+          },
+          "IMB.L": {
+            "shares": 25132,
+            "price": 2973,
+            "currency": "GBp",
+            "fx_rate": 1.335
+          },
+          "ACWV": {
+            "shares": 61768,
+            "price": 128.23,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MXWO.L": {
+            "shares": 39097,
+            "price": 152.57,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IWVL.L": {
+            "shares": 66884,
+            "price": 75.38,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEMG": {
+            "shares": 66080,
+            "price": 72.2,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEI": {
+            "shares": 156523.25,
+            "price": 115.29,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IEF": {
+            "shares": 181011.33,
+            "price": 91.86,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VTIP": {
+            "shares": 83520,
+            "price": 48.79,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CMOD.L": {
+            "shares": 396598,
+            "price": 33.575,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "ZGLDUS.SW": {
+            "shares": 2564,
+            "price": 3777,
+            "currency": "USD",
+            "fx_rate": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quontech",
+    "name": "Quontech",
+    "source_url": "https://github.com/davidrizzi/quontech/blob/main/data/portfolio_config.json",
+    "holdings_verified_on": "2026-11-30",
+    "holdings_round": 2,
+    "carry_forward": true,
+    "snapshots": [
+      {
+        "reference_date": "2026-10-16",
+        "cash_usd": 1134.93,
+        "source_url": "https://github.com/davidrizzi/quontech/blob/main/data/portfolio_config.json",
+        "positions": {
+          "IVV": {
+            "shares": 14492,
+            "price": 766.67,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VEA": {
+            "shares": 159895,
+            "price": 69.49,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "XLV": {
+            "shares": 62877,
+            "price": 176.71,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "XLE": {
+            "shares": 162824,
+            "price": 68.24,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "TIP": {
+            "shares": 105278,
+            "price": 105.54,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "SHY": {
+            "shares": 136567,
+            "price": 81.36,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IGSB": {
+            "shares": 216169,
+            "price": 51.4,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "GLD": {
+            "shares": 29085,
+            "price": 382.01,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "PDBC": {
+            "shares": 552516,
+            "price": 20.11,
+            "currency": "USD",
+            "fx_rate": 1
+          }
+        }
+      },
+      {
+        "reference_date": "2026-11-06",
+        "cash_usd": 528.07,
+        "source_url": "https://github.com/davidrizzi/quontech/blob/main/data/portfolio_config.json",
+        "positions": {
+          "IVV": {
+            "shares": 12944,
+            "price": 738.68,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "VEA": {
+            "shares": 142810,
+            "price": 67.9,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "XLV": {
+            "shares": 56159,
+            "price": 184.8,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "XLE": {
+            "shares": 145426,
+            "price": 61.62,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "TIP": {
+            "shares": 94170.738,
+            "price": 106.27,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "SHY": {
+            "shares": 122354.125,
+            "price": 81.63,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "IGSB": {
+            "shares": 193834.222,
+            "price": 51.57,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "GLD": {
+            "shares": 25978,
+            "price": 372.52,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "PDBC": {
+            "shares": 493478,
+            "price": 18.77,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "DG": {
+            "shares": 14753,
+            "price": 133.75,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "CHWY": {
+            "shares": 272671,
+            "price": 22.56,
+            "currency": "USD",
+            "fx_rate": 1
+          },
+          "MU": {
+            "shares": 3401,
+            "price": 690.0,
+            "currency": "USD",
+            "fx_rate": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "trilac",
+    "name": "Trilac Capital",
+    "source_url": "https://sites.google.com/view/trilac-capital",
+    "holdings_verified_on": "2026-11-30",
+    "holdings_round": 2,
+    "carry_forward": true,
+    "snapshots": [
+      {
+        "reference_date": "2026-11-06",
+        "cash_usd": 1228.64,
+        "source_url": "https://sites.google.com/view/trilac-capital",
+        "positions": {
+          "VTI": {
+            "shares": 17418,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "VEA": {
+            "shares": 92219,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "VWO": {
+            "shares": 121379,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "IEF": {
+            "shares": 150573.48,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "BNDX": {
+            "shares": 413623.74,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "TIP": {
+            "shares": 161423.6,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "GLD": {
+            "shares": 15800,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "BCI": {
+            "shares": 253163,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "IBIT": {
+            "shares": 36578,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "KBR": {
+            "shares": 171992,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "MMS": {
+            "shares": 81034,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "SAIC": {
+            "shares": 15227,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          },
+          "FDS": {
+            "shares": 4648,
+            "currency": "USD",
+            "fx_rate": 1,
+            "price": null
+          }
+        }
+      }
+    ],
+    "opening_index": 99.09,
+    "opening_index_note": "Published 6 November NAV USD 99.09m (rounded); no earlier daily path inferred."
+  }
+]

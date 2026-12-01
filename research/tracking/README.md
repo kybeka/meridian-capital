@@ -58,24 +58,37 @@ Round 1 contribution export remains available separately.
 
 ## Team comparison
 
-The four peers have opening snapshots in `peer-positions.json`, Round 2 in
-`peer-round2-positions.json`, and Round 3 in `peer-round3-positions.json`.
-The Round 3 quantities, cash and source URLs were checked on 30 November 2026.
-See [the holdings review](round3-holdings-review.md). The chart shows each team’s published name.
+All ten official participants appear on the same chart. The public legend and
+tooltip use Meridian Capital and stable Team A–I labels. The named directory
+below the graph has been removed.
 
-All five series use the same closes and dividend convention. Each peer's round
-return is linked to its preceding reconstructed closing index. Differences in
-published cash or NAV conventions therefore create no chart return at the
-rebalance. Published basket amounts and differences remain in each series'
-`rebalance_reconciliation`. Meridian uses its continuous dollar NAV directly.
+The four original peers have opening snapshots in `peer-positions.json`,
+Round 2 in `peer-round2-positions.json`, and Round 3 in
+`peer-round3-positions.json`. Those five series retain their existing accounting.
+`additional-peer-positions.json` supplies the other five published books.
+`extra_peer_prices.py` values actual exchange listings, including EUR, CAD,
+UK pence and USD-listed European ETFs. It applies local total-return relatives
+and daily USD FX relatives to each published basket and links known rebalances.
+GBp prices are divided by 100 before GBP/USD conversion. Cash earns no interest.
+Overseas market holidays use the latest close, at most four calendar days old.
+Price data are calibrated to each published reference basket, so differences
+between Bloomberg and vendor closing prices create no rebalance return.
 
+Trilac has no complete opening quantity record: its line starts on 6 November
+at the published rounded $99.09m NAV, indexed to 99.09. Earlier observations are
+null, not interpolated. Trilac, BlackHawk, White Rabbit and Quontech have no
+confirmed Round 3 update, so their Round 2 books are carried forward and marked
+with †. These are estimates of the published holdings, not confirmed current
+team performance or the official challenge ranking.
+
+Each peer's round return is linked to its preceding reconstructed closing
+index. Published cash or NAV differences do not create chart returns at the
+rebalance. Meridian uses its continuous dollar NAV directly.
 `peer-distributions.json` supplements vendor events with documented events.
-A matching event is counted once; matching three-decimal vendor rounding keeps
-the documented precision. Other conflicts stop the refresh.
-
-These are public-price estimates. Bloomberg and the course team provide the
-official challenge results. The research backtests remain separate from this
-tracker.
+A split during a holding period or an unexpected listing currency stops the
+refresh. FX quotes use their own daily session dates, avoiding a one-day shift
+from interpreting FX timestamps as New York equity timestamps.
+See [the source review](team-coverage-review.md) for public references.
 
 ## Updates and local checks
 
@@ -101,14 +114,3 @@ the last complete comparison visible and does not stop Meridian's update.
 The workflow explicitly deploys Pages after saving a successful main-branch
 update. The chart shows the latest completed valuation date; during a US
 trading session it continues to show the previous completed close.
-
-## All participating teams
-
-The official directory lists ten teams. `dist/data/team-directory.json` records
-all ten names and the latest public quantities found on 30 November. The
-homepage's expandable directory and `dist/data/team-holdings.csv` use that same
-snapshot. It is a dated research snapshot, not an automatic holdings scraper.
-See [the team coverage review](team-coverage-review.md) for the missing data.
-Only the five portfolios with completed common-price accounting appear in the
-performance chart. A team listed in the directory is not automatically added to
-the chart, and an older book is not assumed to remain unchanged after Round 3.

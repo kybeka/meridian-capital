@@ -62,7 +62,11 @@ class PeerAccountingTests(unittest.TestCase):
     def test_all_preview_series_share_dates_and_start_at_100(self):
         root=Path(__file__).resolve().parents[1]
         data=json.loads((root/'dist/data/peer-valuations.json').read_text())
-        self.assertEqual(len(data['series']),5)
+        self.assertEqual(len(data['series']),10)
         for s in data['series']:
-            self.assertEqual(s['values'][0],100)
+            if s['id']=='trilac':
+                self.assertIsNone(s['values'][0])
+                self.assertEqual(s['values'][data['dates'].index('2026-11-06')],99.09)
+            else:
+                self.assertEqual(s['values'][0],100)
             self.assertEqual(len(s['values']),len(data['dates']))
