@@ -14,8 +14,9 @@ DOCUMENTS = {
     'round-2-portfolio-description': 'research/round-2/submission/latex/portfolio_description.tex',
     'round-2-presentation': 'research/round-2/submission/presentation/main.tex',
     'round-3-report': 'research/round-3/submission/latex/main.tex',
+    'round-3-presentation': 'research/round-3/submission/presentation/main.tex',
 }
-ENGINES = {'round-3-report': ('-pdf', 'pdflatex')}
+ENGINES = {name: ('-pdf', 'pdflatex') for name in ('round-3-report', 'round-3-presentation')}
 
 
 def main():

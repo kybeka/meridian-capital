@@ -56,12 +56,12 @@ python research/round-3/code/run_notebooks.py 03_macro_strategy.ipynb
 - [Final Excel model](results/submission/Meridian_Round3_Model.xlsx).
 - [Full holdings](results/submission/selected_positions.csv), [trade list](results/submission/trades.csv) and [Bloomberg targets](results/submission/bloomberg_positions.csv).
 
-The report has ten content pages plus its cover and contents. Both class checkpoint assignments and the portfolio description are included in it. The Round 3 presentation is separate work.
+The report has ten content pages plus its cover and contents. Both class checkpoint assignments and the portfolio description are included in it. The [presentation](submission/AMC3_Presentation.pdf) has 14 main slides, an unnumbered thank-you page and five backup slides. Its [editable source and speaking prompts](submission/presentation/readme.md) match the 1 December Overleaf revision.
 
 Build the report from the saved source:
 
 ```sh
-python scripts/build_documents.py round-3-report
+python scripts/build_documents.py round-3-report round-3-presentation
 ```
 
 This writes `build/documents/round-3-report.pdf`. The report uses pdfLaTeX and Lato. All diagrams are contained in the LaTeX source; the adjacent logo is its only image dependency. [Document instructions](../documents.md) cover the earlier rounds too. The report records the submitted inputs; changing an assumption requires reviewing both the notebook results and report text.
