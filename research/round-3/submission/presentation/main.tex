@@ -53,18 +53,26 @@
 \begin{frame}[plain]
 \centering
 \vspace{.18cm}
-\includegraphics[width=4.4cm]{Meridian-Capital-Official-Logo.png}\par
+\includegraphics[width=4.0cm]{Meridian-Capital-Official-Logo.png}\par
 \vspace{.10cm}{\color{gold}\rule{3cm}{.8pt}}\par\vspace{.20cm}
 {\fontsize{25}{29}\selectfont\color{navy}Quantitative and Macro Strategies\par}
 \vspace{.13cm}{\large Tactical deviation\par}
 \vspace{.14cm}{\small\color{muted}27 November prices \textperiodcentered{} Entered 28 November 2026\par}
+\vspace{.20cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.24\textwidth}\centering{\large\color{navy}\textbf{58.8\%}}\\{\small ETF core}\end{column}
+\begin{column}{.24\textwidth}\centering{\large\color{gold}\textbf{21.2\%}}\\{\small Retained stocks}\end{column}
+\begin{column}{.24\textwidth}\centering{\large\color{navy}\textbf{12\%}}\\{\small Quant stocks}\end{column}
+\begin{column}{.24\textwidth}\centering{\large\color{gold}\textbf{8\%}}\\{\small Macro ETFs}\end{column}
+\end{columns}
+
 
 \vfill
 {\fontsize{8}{11}\selectfont Alessia Battistella\enspace\textperiodcentered\enspace Tze Qing Ginnie Lee\enspace\textperiodcentered\enspace Katherine Lerner-Teves\\
 Kyla Kaplan\enspace\textperiodcentered\enspace Lorenzo Comi\par}
 \vspace{.18cm}{\fontsize{7}{9}\selectfont\color{muted}USI\enspace\textperiodcentered\enspace Asset Management Challenge 2026\enspace\textperiodcentered\enspace Round 3\par}
 \vspace{.18cm}
-\note{We start with how Round 2 went and which stocks we keep. Then we present the two new strategies: a momentum and profitability stock basket, and a macro position in short Treasuries and gold. We finish with the risk budget and the final portfolio. The original SAA remains our benchmark.}
+\note{The portfolio has 58.8 percent in the ETF core, 21.2 percent in retained stocks, 12 percent in quant and 8 percent in macro. We start with how Round 2 went and which stocks we keep. Then we present the two new strategies: a momentum and profitability stock basket, and a macro position in short Treasuries and gold. We finish with the risk budget and the final portfolio. The original SAA remains our benchmark.}
 \end{frame}}
 
 % ---------- Performance of the second round ----------
@@ -128,9 +136,9 @@ Tactical deviation & +1.343 pp\\\bottomrule
 
 \begin{frame}{Round 2 performance: attribution}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.52\textwidth}
+\begin{column}{.62\textwidth}
 \labeltext{P\&L BY POSITION, USD MILLION}\par\vspace{.15cm}
-\begin{tikzpicture}[x=2.2cm,y=.33cm,font=\scriptsize]
+\begin{tikzpicture}[x=3.4cm,y=.34cm,font=\footnotesize]
 \draw[line] (0,.6)--(0,-11.6);
 \foreach \n/\v/\y in {SPY/-0.160/0,EEMV/-0.037/-1,DBC/-1.101/-2,SCHD/0.030/-3,VGSH/-0.001/-4,STIP/-0.022/-5,ADBE/-0.085/-6,KR/0.238/-7,HRL/0.235/-8,BMY/-0.101/-9,XOM/-0.098/-10,HPQ/0.470/-11}{
   \node[anchor=east] at (-1.15,\y) {\n};
@@ -141,9 +149,9 @@ Tactical deviation & +1.343 pp\\\bottomrule
 }
 \end{tikzpicture}
 \end{column}
-\begin{column}{.43\textwidth}
-\point{Losses}{DBC lost \$1.10m, more than the whole net loss. SPY, BMY, XOM and Adobe each cost \$85k--160k.}
-\point{Gains}{HPQ (+\$470k), Kroger (+\$238k) and Hormel (+\$235k) earned \$943k together.}
+\begin{column}{.34\textwidth}\small
+\point{Losses}{DBC lost \$1.10m, exceeding the net loss. SPY, BMY, XOM and Adobe each lost \$85k--160k.}
+\point{Gains}{HPQ, Kroger and Hormel earned \$943k together.}
 \point{Against the SAA}{Stock gains and lower ETF exposure both helped.}
 \end{column}\end{columns}
 \source{$P\&L_i = q_i\,(P_{i,27\,Nov} - P_{i,6\,Nov} + D_i)$. KR and XOM dividends (\$0.39 and \$1.07) are included. \reportsection{1.3}.}
@@ -180,13 +188,13 @@ ADBE & 9 Dec results and guidance: \textbf{pending} & 234.79 & 271.00 & Trim to 
 \labeltext{ALLOCATION}\par\vspace{.08cm}
 {\fontsize{22}{26}\selectfont\color{navy}12\% of NAV\par}
 \end{column}
-\begin{column}{.55\textwidth}
+\begin{column}{.55\textwidth}\small
 \point{Why momentum}{Slow reactions to news and trend chasing can let winners keep rising for several months: a \textbf{behavioural} explanation.}
 \point{Why profitability}{Profitability can reflect durable products or cost advantages. The premium may also \textbf{reflect risks} the accounts miss.}
-\point{Why together}{ROA adds an operating-performance check to price strength.}
+\point{Why together}{We choose profitable companies with strong price trends. Pure momentum performed similarly; ROA has no proven Sharpe benefit.}
 \end{column}\end{columns}
 \source{Asness, Moskowitz and Pedersen (2013); Asness, Frazzini and Pedersen (2019). \reportsection{2.1}.}
-\note{Our quantitative strategy combines momentum with profitability. Momentum has a behavioural explanation: investors underreact to news and then follow trends, so winners keep winning for a while. Profitability, measured by return on assets, can reflect durable competitive advantages, but it may also be a compensation for risks that the accounts do not show. Combining the two, we look for stocks with strong price trends that are also profitable. We expect earnings trends and underreaction to stay relevant over December.}
+\note{Our quantitative strategy combines momentum with profitability. Momentum has a behavioural explanation: investors underreact to news and then follow trends, so winners keep winning for a while. Profitability, measured by return on assets, can reflect durable competitive advantages, but it may also be a compensation for risks that the accounts do not show. Combining the two, we look for stocks with strong price trends that are also profitable. This is our economic rationale. Pure momentum performed similarly in our tests, so we cannot claim that ROA improves Sharpe. We keep the allocation limited and test it alongside the rest of the portfolio.}
 \end{frame}
 
 \begin{frame}{Quantitative strategy: construction rule}
@@ -220,26 +228,30 @@ Keep \mbox{\texttt{EXP8}\,$\mathord{\geq}$\,\texttt{98}}\quad$\longrightarrow$\q
 
 \begin{frame}{Quantitative strategy: backtest}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.50\textwidth}
-\labeltext{NOV 2006--OCT 2026, MONTHLY}\par\vspace{.12cm}
+\begin{column}{.46\textwidth}
+\labeltext{QUANT RULE: NOV 2006--OCT 2026}\par\vspace{.12cm}
+{\fontsize{25}{29}\selectfont\color{navy}\textbf{0.46}\quad vs\quad\textbf{0.65}\par}
+\small Sharpe: strategy / Russell 1000\par\vspace{.10cm}
 \tablefont
 \begin{tabular}{@{}lrr@{}}\toprule
  & Strategy & Russell 1000\\\midrule
 Mean return & 11.72\% & 11.63\%\\
 Volatility & 22.05\% & 15.58\%\\
-Sharpe & 0.461 & 0.647\\
 Max drawdown & $-$58.2\% & $-$51.1\%\\
 Beta & 1.13 & 1.00\\\bottomrule
-\end{tabular}\par\vspace{.25cm}
-\smallnote{Sharpe by period: 0.35 before 2016, 0.55 from 2016, 0.26 since 2021.}
+\end{tabular}\par\vspace{.10cm}
+\small\textbf{Similar return, higher volatility.}\\
+\smallnote{240 months; names change monthly in EQBT.}
 \end{column}
-\begin{column}{.45\textwidth}
-\point{Rule backtest}{240 months; the screen is reapplied monthly.}
-\point{Full-portfolio check}{The full portfolio beats SAA's Sharpe in 11 of 18 frozen windows; there is no clear statistical lead.}
-\point{Selection-bias sensitivity}{50\% haircut: Sharpe 0.23 (assumed). Portfolio risk limits the weight to 12\%.}
+\begin{column}{.49\textwidth}\small
+\labeltext{FULL PORTFOLIO VS THE ORIGINAL SAA}\par\vspace{.12cm}
+\point{19-session frozen holdings}{Higher Sharpe in \textbf{11 of 18} non-overlapping windows. The Sharpe-difference interval includes zero.}
+\point{Longer replay: Aug 2025--Oct 2026}{Sharpe \textbf{1.46 portfolio / 1.94 SAA}. The portfolio trails over this longer sample.}
+\smallnote{Current names replayed historically; no untouched holdout remains.}
 \end{column}\end{columns}
-\source{Bloomberg EQBT, gross of costs. Frozen-holding tests: 18 non-overlapping windows. \reportsection{2.3--2.5}.}
-\note{We followed the backtest protocol from class: design, validation, risk and discount. Over twenty years the strategy matches the Russell 1000's return but with more volatility, so its Sharpe is lower: 0.46 against 0.65. It is also weaker since 2021. We then tested the full portfolio over holding periods like ours: it beats the SAA's Sharpe in 11 of 18 windows, but the confidence interval includes zero. Halving the Sharpe is a sensitivity assumption, not a statistical correction. The 12 percent weight is set by joint portfolio risk, especially the short-history guard.}
+\par\vspace{.10cm}\smallnote{Sizing: 12\% in quant, constrained by joint portfolio risk.}
+\source{EQBT gross of costs. Replays use current names. Benchmarks and horizons differ across tests. \reportsection{2.3--2.6}.}
+\note{On the left is the changing Bloomberg selection rule over twenty years. Its Sharpe is 0.461 against 0.647 for the Russell 1000: returns are similar, but volatility is higher. On the right we test our whole portfolio against the original mixed-asset SAA. It has higher Sharpe in eleven of eighteen non-overlapping nineteen-session windows, but the uncertainty interval includes zero. Over the longer August 2025 to October 2026 replay it trails, 1.455 against 1.943. These are different portfolios, benchmarks and horizons, so we compare within each test. The frozen replays use today's names and do not provide an untouched out-of-sample test. The results support a limited allocation, without establishing reliable Sharpe outperformance. Joint risk checks set the quant allocation at twelve percent.}
 \end{frame}
 
 \begin{frame}{Quantitative strategy: risks}
@@ -262,10 +274,10 @@ Beta & 1.13 & 1.00\\\bottomrule
 % ---------- Macro strategy ----------
 \begin{frame}{Macro strategy: the view}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.40\textwidth}
-\labeltext{REGIME}\par\vspace{.12cm}
+\begin{column}{.39\textwidth}
+\labeltext{REGIME}\par\vspace{.10cm}
 {\fontsize{22}{26}\selectfont\color{navy}Overheating\par}\vspace{.06cm}
-\small with stagflation risk\par\vspace{.3cm}
+\small with stagflation risk\par\vspace{.22cm}
 \tablefont
 \begin{tabular}{@{}lr@{}}\toprule
 PMI, Sep / Oct & 54.5 / 55.5\\
@@ -273,15 +285,24 @@ Sep CPI / Sep 2025 & 3.7\% / 3.0\%\\
 PCE inflation, y/y & 3.8\%\\
 Core PCE, y/y & 3.3\%\\
 CFNAI, 3-month avg & $-$0.05\\\bottomrule
-\end{tabular}
+\end{tabular}\par\vspace{.16cm}
+\smallnote{PMI above 50 and CPI above its year-earlier rate support our baseline. Broad activity is near zero.}
 \end{column}
-\begin{column}{.55\textwidth}
-\point{The view}{PMI is above 50 and September CPI exceeds its year-earlier rate: our overheating baseline. Near-zero broad activity adds stagflation risk.}
-\point{From view to position}{A discretionary defensive macro tilt: with 56\% equities and 15\% DBC, we add short Treasury income and gold diversification.}
-\point{Timing}{Fed decision on 9 December and CPI on 10 December fall inside our holding period.}
+\begin{column}{.57\textwidth}
+\labeltext{WHY THIS POSITION FITS OUR PORTFOLIO}\par\vspace{.08cm}
+\begin{tikzpicture}[font=\small,>=Stealth,
+box/.style={draw=line,fill=paper,text width=6.8cm,align=center,inner sep=5pt}]
+\node[box] (view) at (0,2.3) {\textbf{Inflation pressure; uneven growth}\\Overheating baseline with stagflation risk};
+\node[box] (book) at (0,1.05) {\textbf{Existing portfolio exposure}\\About 56\% equities and 15\% DBC};
+\node[box,draw=gold] (trade) at (0,-.2) {\textbf{Discretionary defensive tilt}\\5\% SHY income + 3\% GLD diversification};
+\draw[->,navy,shorten <=2pt,shorten >=2pt] (view.south)--(book.north);
+\draw[->,navy,shorten <=2pt,shorten >=2pt] (book.south)--(trade.north);
+\end{tikzpicture}\par\vspace{.12cm}
+\small\textbf{Timing:} 9 Dec Fed decision; 10 Dec CPI.\\
+\smallnote{Neither ETF provides complete stagflation protection.}
 \end{column}\end{columns}
-\source{ISM, BEA, Chicago Fed. September is the latest complete PMI/CPI pair. \reportsection{3.1}.}
-\note{Our baseline is overheating. The latest complete pair is September: PMI is above 50 and CPI inflation exceeds its year-earlier rate. October PMI and PCE support continued inflation pressure. But the Chicago Fed activity index is slightly negative, so growth is not strong everywhere and stagflation is a risk. Our portfolio is already heavily exposed to growth through equities and commodities. We add short Treasury income and gold diversification, while accepting that both can lose in an inflation and real-yield shock. The Fed decision and the CPI release in December are key dates.}
+\source{ISM, BEA, Chicago Fed. September is the latest complete PMI/CPI pair in the saved analysis. \reportsection{3.1}.}
+\note{Our baseline is overheating. The saved September pair has PMI above fifty and CPI above its year-earlier rate. October PMI and PCE support inflation pressure, but the Chicago Fed activity index is near zero, which adds stagflation risk. The diagram explains our portfolio response. We already hold about fifty-six percent in equities and fifteen percent in commodities through DBC. We therefore add short Treasury income and gold diversification around the December releases. This is a discretionary defensive choice. We do not assume that overheating automatically means buying these ETFs, and neither gives complete stagflation protection.}
 \end{frame}
 
 \begin{frame}{Macro strategy: implementation}
@@ -305,23 +326,24 @@ CFNAI, 3-month avg & $-$0.05\\\bottomrule
 
 \begin{frame}{Macro strategy: risk and monitoring}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.40\textwidth}
-\labeltext{MACRO STRESS SCENARIO}\par\vspace{.12cm}
-\bigvalue{$-$0.54\%}\par\small of NAV if short yields rise 100bp and gold falls 15\%\par\vspace{.3cm}
-\point{Skewness}{Historical skew of the SHY/gold mix: $-$0.09, close to symmetric (SAA: $-$0.68).}
+\begin{column}{.44\textwidth}
+\labeltext{MACRO ETFs ONLY}\par\vspace{.08cm}
+{\fontsize{25}{29}\selectfont\color{navy}$-$0.54\%\par}
+\small of total NAV: short yields +100bp; gold $-$15\%.\par\vspace{.10cm}
+{\color{line}\rule{\linewidth}{.4pt}}\par\vspace{.10cm}
+\labeltext{SEPARATE FULL-PORTFOLIO SHOCK}\par\vspace{.08cm}
+{\fontsize{25}{29}\selectfont\color{loss}$-$6.94\%\par}
+\small Inflation / real-yield shock.\\SAA: $-$0.93\%.
 \end{column}
-\begin{column}{.55\textwidth}
-\point{If the regime changes}{The full inflation/real-yield scenario loses 6.94\% (SAA: 0.93\%). Bonds and gold can fall together; 0.54\% isolates the macro ETFs.}
-\labeltext{OBSERVABLE EXIT SIGNALS}\par\vspace{.08cm}
-\tablefont
-\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
-SHY & Core CPI (10 Dec) or core PCE (23 Dec) $\geq$ 0.4\% month-on-month\\
-GLD & CFNAI 3-month average $>0$ (21 Dec) \textbf{and} published core PCE $\leq$ 3.1\% y/y (23 Dec)\\\bottomrule
-\end{tabularx}
+\begin{column}{.52\textwidth}\small
+\labeltext{OBSERVABLE EXIT SIGNALS}\par\vspace{.10cm}
+\point{SHY: renewed inflation pressure}{Core CPI (10 Dec) \textbf{or} core PCE (23 Dec) $\geq$ 0.4\% month-on-month.}
+\point{GLD: growth improves and inflation eases}{CFNAI 3-month average $>0$ (21 Dec)\\\textbf{and} published core PCE $\leq$ 3.1\% year-on-year (23 Dec).}
+\small\textbf{During the freeze:} monitor and record the signals; holdings stay unchanged.
 \end{column}\end{columns}
-\par\vspace{.12cm}\smallnote{We monitor during the freeze; challenge holdings stay unchanged.}
-\source{Sensitivity before income: $\Delta NAV/NAV \approx -0.05(1.77)\Delta y + 0.03\,r_{gold}$. \reportsection{3.3}.}
-\note{If short yields rise by one percentage point and gold falls 15 percent, the macro positions lose about half a percent of NAV. The return distribution is almost symmetric. The worst case is an inflation and real-yield shock, where bonds, gold and equities can fall together. The SHY exit signal is monthly core inflation of at least 0.4 percent. Gold requires both a positive three-month CFNAI average on December 21 and published core PCE at or below 3.1 percent year on year on December 23. These would prompt an exit in an unconstrained portfolio. During the challenge we record these signals; we cannot trade before the freeze ends.}
+\par\vspace{.10cm}\smallnote{Historical skewness: SHY/gold $-$0.09; SAA $-$0.68. Bonds and gold can fall together. Stress losses are assumed.}
+\source{Macro sensitivity before income: $\Delta NAV/NAV \approx -0.05(1.77)\Delta y + 0.03\,r_{gold}$. \reportsection{3.3}.}
+\note{The two losses have different scopes and different shocks. First, if short yields rise one percentage point and gold falls fifteen percent, the macro ETFs alone cost about 0.54 percent of total NAV. Separately, the wider inflation and real-yield scenario shocks the whole portfolio and loses 6.94 percent, versus 0.93 percent for SAA. These are assumed stresses, not forecasts, and gold and bonds can fall together. For SHY we monitor monthly core inflation at or above 0.4 percent. For gold we require both positive three-month CFNAI and published core PCE at or below 3.1 percent year on year. Those are exit signals for an unconstrained portfolio. During the challenge freeze we record them and keep the holdings unchanged.}
 \end{frame}
 
 % ---------- Portfolio ----------
@@ -358,32 +380,32 @@ Volatility & 9.55\% & SAA 7.89\%\\\bottomrule
 \end{frame}
 
 \begin{frame}{The portfolio we entered}
+\labeltext{PORTFOLIO COMPOSITION, \% OF NAV}\par\vspace{.10cm}
+\begin{tikzpicture}[x=13.4cm,y=.64cm,font=\footnotesize]
+\node[anchor=west,text=muted] at (0,2.05) {Before};
+\fill[navy] (0,1.35) rectangle (.6577,1.85);\node[text=white] at (.3288,1.6) {ETF core 65.8};
+\fill[gold] (.6577,1.35) rectangle (.9993,1.85);\node[text=white] at (.8285,1.6) {Round 2 stocks 34.2};
+\node[anchor=west,text=muted] at (0,.95) {After};
+\fill[navy] (0,.25) rectangle (.5877,.75);\node[text=white] at (.2938,.5) {ETF core 58.8};
+\fill[gold] (.5877,.25) rectangle (.7993,.75);\node[text=white] at (.6935,.5) {Retained 21.2};
+\fill[muted] (.7993,.25) rectangle (.9193,.75);\node[text=white,font=\scriptsize] at (.8593,.5) {Quant 12};
+\fill[line] (.9193,.25) rectangle (.9993,.75);\node[text=ink,font=\scriptsize] at (.9593,.5) {Macro 8};
+\end{tikzpicture}\par\vspace{.12cm}
+\small\textbf{Funding:} 13\% of NAV from stock sales; 7\% from proportional core sales.\\
+Each core quantity falls about 10.6\%; the original SAA remains the benchmark.\par\vspace{.22cm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.40\textwidth}
-\labeltext{NEW STRATEGIES}\par\vspace{.12cm}\bigvalue{20\%}\par\small of NAV: 12\% quant, 5\% SHY, 3\% gold\par\vspace{.3cm}
-\point{Funding}{13\% of NAV from stock sales; 7\% from core. Each core quantity falls 10.6\%.}
-\point{Trades}{28 buys, 10 sales: \$19.29m each way.}
+\begin{column}{.31\textwidth}\small
+\point{Retained stocks: 21.2\%}{Keep KR/HRL quantities; Adobe at 3.5\%. Retain half of HPQ after profit-taking.}
 \end{column}
-\begin{column}{.55\textwidth}
-\labeltext{PORTFOLIO COMPOSITION, \% OF NAV}\par\vspace{.25cm}
-\begin{tikzpicture}[x=7.0cm,y=.9cm,font=\scriptsize]
-\node[anchor=west,text=muted] at (0,1.85) {Before};
-\fill[navy] (0,1.05) rectangle (.6577,1.55);\node[text=white] at (.3288,1.3) {Core 65.8};
-\fill[gold] (.6577,1.05) rectangle (.9993,1.55);\node[text=white] at (.8285,1.3) {Round 2: 34.2};
-\node[anchor=west,text=muted] at (0,.8) {After};
-\fill[navy] (0,0) rectangle (.5877,.5);\node[text=white] at (.2938,.25) {Core 58.8};
-\fill[gold] (.5877,0) rectangle (.7993,.5);\node[text=white] at (.6935,.25) {21.2};
-\fill[muted] (.7993,0) rectangle (.9193,.5);\node[text=white] at (.8593,.25) {12};
-\fill[line] (.9193,0) rectangle (.9993,.5);\node[text=ink] at (.9593,.25) {8};
-\node[anchor=north,text=gold] at (.6935,-.05) {Round 2};
-\node[anchor=north,text=muted] at (.8393,-.05) {Quant};
-\node[anchor=north,text=muted] at (.9793,-.05) {Macro};
-\end{tikzpicture}\par\vspace{.3cm}
-\small 30 stocks and 8 ETFs. Benchmark: the original SAA.
-\end{column}\end{columns}
-
-\source{Trade date 28 Nov; prices 27 Nov close. NAV \$96,482,817 incl.\ \$68,009 dividends receivable. \reportsection{5}.}
-\note{We traded on November 28 at the November 27 closing prices. We put 20 percent of NAV into the new strategies: 12 percent in the quant basket and 8 percent in the macro ETFs. We funded this by selling Round 2 stocks, which gives 13 percent, and by cutting each SAA ETF by the same 10.6 percent, which keeps their proportions. The final portfolio has 30 stocks and 8 ETFs, with 18 dollars of cash. The full list of holdings and trades is in the backup slides.}
+\begin{column}{.31\textwidth}\small
+\point{Quant: 12\%}{26 equal-weight stocks. At 14\%, stressed tracking error exceeds our 6.5\% guard.}
+\end{column}
+\begin{column}{.31\textwidth}\small
+\point{Macro: 8\%}{5\% SHY + 3\% GLD lower estimated volatility; no clear additional Sharpe benefit.}
+\end{column}
+\end{columns}
+\source{28 buys, 10 sales; \$19.29m each way. 30 stocks and 8 ETFs. Trade date 28 Nov; prices 27 Nov close. NAV \$96,482,817 incl.\ \$68,009 dividends receivable; cash \$18.30. \reportsection{5}.}
+\note{We put twenty percent of NAV into the new strategies: twelve percent in quant and eight percent in macro. Thirteen percentage points come from Round 2 stock reductions and seven from proportional core sales. Each core quantity falls about 10.6 percent, preserving the core proportions. The retained stocks keep the pending catalysts, with Adobe at 3.5 percent and about half of HPQ sold after its gain. The quant weight is limited by joint risk: fourteen percent would breach our stress guard. Five percent SHY and three percent gold lower estimated volatility, although the tests show no clear extra Sharpe benefit. We entered thirty stocks and eight ETFs, with eighteen dollars and thirty cents of cash. Our benchmark remains the original SAA.}
 \end{frame}
 
 {
@@ -504,10 +526,11 @@ All overlapping & 327 & 55.4\% & 0.31\%\\
 Non-overlapping & 18 & 61.1\% & 0.28\%\\
 2025 chronological sample & 99 & 61.6\% & 0.29\%\\
 2026 chronological sample & 209 & 56.0\% & 0.34\%\\\bottomrule
-\end{tabularx}\par\vspace{.2cm}\small
-\point{What is frozen}{Both portfolios buy once at each start and freeze shares for 19 sessions.}
-\point{What limits the conclusion}{Today's names are replayed historically. Mean active-return interval: $-$0.06\% to +0.71\%; the Sharpe-difference interval includes zero.}
-\smallnote{Longer Aug 2025--Oct 2026 replay: portfolio Sharpe 1.455, SAA 1.943. No untouched holdout remains after strategy selection.}
+\end{tabularx}\par\vspace{.02cm}\tablefont
+\point{Frozen holdings}{Buy once at each start and hold the shares for 19 sessions.}
+\point{Limits}{Current names replayed historically. Mean active-return interval: $-$0.06\% to +0.71\%; the Sharpe-difference interval includes zero. No untouched holdout remains.}
+\smallnote{Longer replay, Aug 2025--Oct 2026: portfolio Sharpe 1.455; SAA 1.943.}\par\vspace{.02cm}
+\smallnote{Quant-rule Sharpe: 0.35 before 2016; 0.55 from 2016; 0.26 since 2021. A 50\% haircut gives 0.23: an assumed sensitivity, not a statistical correction.}
 \source{The EQBT rule changes names monthly; these replays freeze the current holdings. \reportsection{2.4--2.6}.}
 \end{frame}
 
