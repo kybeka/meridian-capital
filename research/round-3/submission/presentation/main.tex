@@ -192,15 +192,21 @@ ADBE & 9 Dec results and guidance: \textbf{pending} & 234.79 & 271.00 & Trim to 
 \begin{frame}{Quantitative strategy: construction rule}
 \begin{center}
 \begin{tikzpicture}[font=\small,>=Stealth,
-  box/.style={draw=line,fill=paper,align=center,inner sep=5pt,minimum height=.95cm}]
-\node[box,text width=12.4cm] (u) at (0,2.4) {\textbf{Universe:} active Russell 1000 stocks, financials excluded};
-\node[box,text width=5.6cm] (q) at (-3.4,1.0) {\textbf{Profitability}\\ROA, last twelve months $\to$ percentile rank};
-\node[box,text width=5.6cm] (m) at (3.4,1.0) {\textbf{Momentum}\\Total return, months 12--1\\$\to$ percentile rank};
-\node[box,draw=gold,text width=12.4cm] (s) at (0,-.5) {\textbf{Signal:} average the ranks equally, then re-rank\\Keep $\mathrm{EXP8}\ge98$ $\to$ \textbf{26 stocks} (ties included)};
-\draw[->,navy] (u.south -| q.north)--(q.north);
-\draw[->,navy] (u.south -| m.north)--(m.north);
-\draw[->,navy] (q.south)--(s.north -| q.south);
-\draw[->,navy] (m.south)--(s.north -| m.south);
+  box/.style={draw=line,fill=paper,align=center,inner xsep=6pt,inner ysep=4pt},
+  connector/.style={->,navy,line width=.65pt,shorten <=2pt,shorten >=2pt}]
+\node[box,text width=12.6cm,minimum height=.7cm] (u) at (0,2.35)
+{\textbf{Universe:} active Russell 1000 stocks, financials excluded};
+\node[box,text width=5.9cm,minimum height=1.3cm] (q) at (-3.35,1.0)
+{\textbf{Profitability}\\ROA, last twelve months\\$\to$ percentile rank};
+\node[box,text width=5.9cm,minimum height=1.3cm] (m) at (3.35,1.0)
+{\textbf{Momentum}\\Total return, months 12--1\\$\to$ percentile rank};
+\node[box,draw=gold,text width=12.6cm,minimum height=1.0cm] (s) at (0,-.55)
+{\textbf{Signal:} average the ranks equally, then re-rank\\[3pt]
+Keep \mbox{\texttt{EXP8}\,$\mathord{\geq}$\,\texttt{98}}\quad$\longrightarrow$\quad\textbf{26 stocks} (ties included)};
+\draw[connector] (u.south -| q.north)--(q.north);
+\draw[connector] (u.south -| m.north)--(m.north);
+\draw[connector] (q.south)--(s.north -| q.south);
+\draw[connector] (m.south)--(s.north -| m.south);
 \end{tikzpicture}
 \end{center}\vspace{.1cm}
 \begin{columns}[T,onlytextwidth]
