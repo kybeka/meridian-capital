@@ -2,6 +2,7 @@ name: Update challenge portfolio prices
 on:
   schedule:
     - cron: '37 21 * * 1-5'
+    - cron: '17 5 * * 2-6'
   workflow_dispatch:
 permissions:
   contents: write
