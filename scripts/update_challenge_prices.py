@@ -184,9 +184,13 @@ def validate_reference_price(ticker, day, expected, observed):
             f'differs from feed close {observed!r}')
 
 
-def parse_history(ticker, opening, now, result):
+def parse_history(ticker, opening, now, result, cached_history=None):
     if result['meta'].get('currency') != 'USD':
         raise ValueError(f'{ticker}: unexpected currency')
+    cached_history = cached_history or {}
+    cached_closes = cached_history.get('closes', {})
+    if any(not math.isfinite(v) or v <= 0 for v in cached_closes.values()):
+        raise ValueError(f'{ticker}: invalid saved close')
     closes = {}
     for stamp, price in zip(result.get('timestamp', []), result['indicators']['quote'][0]['close']):
         date = datetime.fromtimestamp(stamp, NY).date()
@@ -196,17 +200,29 @@ def parse_history(ticker, opening, now, result):
         if date > now.date() or (date == now.date() and not completed_session(now, result['meta'])):
             continue
         if price is None or not math.isfinite(price) or price <= 0:
-            raise ValueError(f'{ticker}: invalid close on {date}')
+            price = cached_closes.get(date.isoformat())
+            if price is None:
+                raise ValueError(f'{ticker}: invalid close on {date}')
+        saved = cached_closes.get(date.isoformat())
+        if saved is not None and abs(round(price, 2) - round(saved, 2)) > .011:
+            raise ValueError(f'{ticker} on {date}: feed close {price!r} conflicts with validated close {saved!r}')
         closes[date.isoformat()] = price
+    for day, price in cached_closes.items():
+        date = datetime.fromisoformat(day).date()
+        if day >= opening and date < now.date():
+            closes.setdefault(day, price)
     events = result.get('events', {})
-    dividends = {datetime.fromtimestamp(v['date'], NY).date().isoformat(): v['amount'] for v in events.get('dividends', {}).values()}
+    dividends = {**cached_history.get('dividends', {}),
+        **{datetime.fromtimestamp(v['date'], NY).date().isoformat(): v['amount'] for v in events.get('dividends', {}).values()}}
     if any(not math.isfinite(v) or v < 0 for v in dividends.values()):
         raise ValueError(f'{ticker}: invalid dividend')
-    splits = [v for v in events.get('splits', {}).values() if datetime.fromtimestamp(v['date'], NY).date().isoformat() > opening]
+    split_events = {str(v['date']): v for v in cached_history.get('splits', [])}
+    split_events.update({str(v['date']): v for v in events.get('splits', {}).values()})
+    splits = [v for v in split_events.values() if datetime.fromtimestamp(v['date'], NY).date().isoformat() > opening]
     return {'closes': closes, 'dividends': dividends, 'splits': splits}
 
 
-def fetch_history(ticker, opening, now, reference_prices=None):
+def fetch_history(ticker, opening, now, reference_prices=None, cached_history=None):
     for attempt, host in enumerate(('query1', 'query2', 'query1')):
         # Include a calendar buffer so a provider's range boundary cannot omit the entry bar.
         first_day = datetime.fromisoformat(opening) - timedelta(days=(7, 14, 31)[attempt])
@@ -219,7 +235,7 @@ def fetch_history(ticker, opening, now, reference_prices=None):
                 'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
             with urllib.request.urlopen(request, timeout=30) as response:
                 result = json.load(response)['chart']['result'][0]
-            history = parse_history(ticker, opening, now, result)
+            history = parse_history(ticker, opening, now, result, cached_history)
             for day, expected in reference_prices or []:
                 try:
                     validate_reference_price(ticker, day, expected, history['closes'].get(day))
@@ -251,14 +267,31 @@ def holding_start_dates(snapshots):
     return starts
 
 
-def fetch_histories(tickers, opening, now, start_dates=None, reference_prices=None):
+def fetch_histories(tickers, opening, now, start_dates=None, reference_prices=None, cached_histories=None):
     tickers = sorted(tickers)
     start_dates = start_dates or {}
     reference_prices = reference_prices or {}
+    cached_histories = cached_histories or {}
     with ThreadPoolExecutor(max_workers=5) as pool:
         responses = pool.map(lambda ticker: fetch_history(
-            ticker, start_dates.get(ticker, opening), now, reference_prices.get(ticker)), tickers)
+            ticker, start_dates.get(ticker, opening), now, reference_prices.get(ticker),
+            cached_histories.get(ticker)), tickers)
         return dict(zip(tickers, responses))
+
+
+def load_price_cache():
+    path = ROOT / 'research/tracking/price-history.json'
+    return json.loads(path.read_text())['histories'] if path.exists() else {}
+
+
+def save_price_cache(histories, through):
+    path = ROOT / 'research/tracking/price-history.json'
+    state = {'validated_through': through,
+        'basis': 'Completed USD daily closes; distributions checked against the documented issuer ledger. Missing older feed bars retain their previously validated closes.',
+        'histories': {**load_price_cache(), **histories}}
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(state, indent=2, sort_keys=True) + '\n')
+    temporary.replace(path)
 
 
 def main():
@@ -274,7 +307,7 @@ def main():
     saved = json.loads(args.history_file.read_text()) if args.history_file else None
     downloaded = saved if saved is not None else fetch_histories(
         tickers, positions['reference_date'], now, holding_start_dates(snapshots),
-        holding_reference_prices(snapshots))
+        holding_reference_prices(snapshots), load_price_cache())
     histories = {ticker: apply_verified_distributions(ticker,
         downloaded[ticker], ledger
     ) for ticker in sorted(tickers)}
@@ -301,6 +334,8 @@ def main():
     temporary.write_text(buffer.getvalue())
     temporary.replace(output)
     attribution_temp.replace(attribution_path)
+    if not args.history_file:
+        save_price_cache(histories, rows[-1][0])
     print(f'Validated {len(rows)} valuations through {rows[-1][0]}')
 
 

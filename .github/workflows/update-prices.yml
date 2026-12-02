@@ -42,7 +42,7 @@ jobs:
       - name: Save validated valuations
         if: github.ref == 'refs/heads/main'
         run: |
-          git add dist/data/challenge-valuations.csv dist/data/peer-valuations.json dist/data/portfolio-contributions.json
+          git add dist/data/challenge-valuations.csv dist/data/peer-valuations.json dist/data/portfolio-contributions.json research/tracking/price-history.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

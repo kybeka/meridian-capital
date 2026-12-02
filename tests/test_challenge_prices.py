@@ -231,8 +231,8 @@ class CompletedSessionTests(unittest.TestCase):
         with patch.object(prices, 'fetch_history', return_value={}) as fetch:
             prices.fetch_histories(['SPY', 'SNDK'], '2026-10-16', None, starts)
         self.assertCountEqual(fetch.call_args_list, [
-            unittest.mock.call('SPY', '2026-10-16', None, None),
-            unittest.mock.call('SNDK', '2026-11-27', None, None),
+            unittest.mock.call('SPY', '2026-10-16', None, None, None),
+            unittest.mock.call('SNDK', '2026-11-27', None, None, None),
         ])
 
     def test_invalid_pre_purchase_close_does_not_block_later_holdings(self):
@@ -305,3 +305,35 @@ class FreshPriceResponseTests(unittest.TestCase):
                      dict(reference_date='2026-11-27', positions={'SPY': {'price': 728.32}})]
         self.assertEqual(prices.holding_reference_prices(snapshots),
                          {'SPY': [('2026-10-16', 700), ('2026-11-27', 728.32)]})
+
+
+class ValidatedHistoryTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 3, 4, tzinfo=prices.NY)
+        self.cache = {'closes': {'2026-11-27': 85.36, '2026-11-30': 89.83, '2026-12-01': 93.87},
+                      'dividends': {}, 'splits': []}
+
+    def chart(self, days, values):
+        return {'meta': {'currency': 'USD'},
+                'timestamp': [int(datetime.fromisoformat(d).replace(hour=16,tzinfo=prices.NY).timestamp()) for d in days],
+                'indicators': {'quote': [{'close': values}]}}
+
+    def test_missing_older_entry_bar_uses_validated_close_and_new_day_is_fresh(self):
+        raw = self.chart(['2026-11-30', '2026-12-01', '2026-12-02'], [None, 93.87, 95.00])
+        result = prices.parse_history('SNDK', '2026-11-27', self.now, raw, self.cache)
+        self.assertEqual(result['closes'], {**self.cache['closes'], '2026-12-02': 95.0})
+
+    def test_missing_new_day_is_not_filled_from_the_previous_price(self):
+        raw = self.chart(['2026-12-02'], [None])
+        with self.assertRaisesRegex(ValueError, 'invalid close on 2026-12-02'):
+            prices.parse_history('SNDK', '2026-11-27', self.now, raw, self.cache)
+
+    def test_conflicting_valid_price_is_not_silently_replaced(self):
+        raw = self.chart(['2026-11-27'], [682.88])
+        with self.assertRaisesRegex(ValueError, 'conflicts with validated close'):
+            prices.parse_history('SNDK', '2026-11-27', self.now, raw, self.cache)
+
+    def test_invalid_saved_price_is_rejected(self):
+        self.cache['closes']['2026-11-27'] = float('nan')
+        with self.assertRaisesRegex(ValueError, 'invalid saved close'):
+            prices.parse_history('SNDK', '2026-11-27', self.now, self.chart([], []), self.cache)

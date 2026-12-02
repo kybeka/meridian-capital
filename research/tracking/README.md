@@ -109,7 +109,7 @@ Either updater accepts `--history-file PATH`, a JSON mapping of ticker to
 `closes`, `dividends` and `splits`, for a reproducible run without downloading.
 Each security is downloaded from the first snapshot that holds it. Earlier
 missing prices and pre-purchase splits cannot block a later purchase; missing
-prices from its required holding history still stop publication. Peer downloads
+required prices with no previously validated close still stop publication. Peer downloads
 use the earliest holding date across the published books.
 
 Downloads validate every recorded entry and rebalance close before returning
@@ -119,6 +119,13 @@ response gets up to three fresh requests with wider windows, alternating
 Yahoo's query1/query2 endpoints, with cache bypass and short backoff. Prices
 are never rescaled to force agreement. A persistent mismatch still fails and
 preserves the last published data; the error includes the date and both prices.
+
+`price-history.json` retains the histories from successful, reconciled runs.
+If Yahoo later omits an old row or returns a null close, that date keeps its
+previously validated price. A conflicting valid price is still rejected, and
+no prior close is carried forward to manufacture a new trading day's return.
+The seed SNDK closes reproduce its published contributions through 1 December.
+The cache is saved only after the full portfolio or peer calculation validates.
 
 The current session is included 30 minutes after its scheduled regular close,
 including early closes; missing session metadata retains the 18:00 New York
