@@ -112,6 +112,12 @@ missing prices and pre-purchase splits cannot block a later purchase; missing
 prices from its required holding history still stop publication. Peer downloads
 use the earliest holding date across the published books.
 
+Downloads validate every recorded entry and rebalance close before returning
+history. A conflicting response gets up to three fresh requests, alternating
+Yahoo's query1/query2 endpoints, with cache bypass and short backoff. Prices
+are never rescaled to force agreement. A persistent mismatch still fails and
+preserves the last published data; the error includes the date and both prices.
+
 The current session is included 30 minutes after its scheduled regular close,
 including early closes; missing session metadata retains the 18:00 New York
 fallback. Downloads use at most five concurrent requests. A failed peer refresh leaves

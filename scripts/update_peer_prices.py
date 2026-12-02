@@ -4,7 +4,7 @@ import json
 import math
 from datetime import datetime
 from pathlib import Path
-from update_challenge_prices import ROOT, NY, calculate, calculate_timeline, fetch_histories, apply_verified_distributions, holding_start_dates
+from update_challenge_prices import ROOT, NY, calculate, calculate_timeline, fetch_histories, apply_verified_distributions, holding_start_dates, holding_reference_prices
 
 
 def build_comparison(teams, histories):
@@ -69,10 +69,11 @@ def main():
     now = datetime.now(NY)
     additions = json.loads((ROOT / 'research/tracking/additional-peer-positions.json').read_text())
     phases = [phase for team in teams for phase in (team, team['round2'], team['round3'])]
+    references = holding_reference_prices(phases)
     phases += [phase for team in additions for phase in team['snapshots']]
     tickers = {t for team in teams for phase in (team, team['round2'], team['round3']) for t in phase['positions']}
     histories = json.loads(args.history_file.read_text()) if args.history_file else fetch_histories(
-        tickers, own['reference_date'], now, holding_start_dates(phases))
+        tickers, own['reference_date'], now, holding_start_dates(phases), references)
     ledger = json.loads((ROOT / 'research/tracking/verified-distributions.json').read_text())
     ledger += json.loads((ROOT / 'research/tracking/peer-distributions.json').read_text())
     histories = {t: apply_verified_distributions(t, h, ledger) for t, h in histories.items()}

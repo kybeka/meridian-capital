@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import math
+import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -124,10 +125,7 @@ def calculate_timeline(snapshots, histories, link_rounds=False):
                 raise ValueError(f'{ticker}: invalid holding')
             history = histories[ticker]
             close = history['closes'].get(start)
-            if close is None or abs(round(close, 2) - holding['price']) > .011:
-                raise ValueError(
-                    f'{ticker} on {start}: snapshot price {holding["price"]!r} '
-                    f'differs from feed close {close!r}')
+            validate_reference_price(ticker, start, holding['price'], close)
             selected[ticker] = {**history,
                 'splits': [event for event in history['splits'] if split_during_holding(event, start, end)],
                 'closes': {
@@ -179,21 +177,14 @@ def completed_session(now, metadata):
     return session_end.date() == now.date() and now >= session_end + timedelta(minutes=30)
 
 
-def fetch_history(ticker, opening, now):
-    start = int(datetime.fromisoformat(opening).replace(tzinfo=NY).timestamp())
-    url = f'https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={start}&period2={int(now.timestamp())}&interval=1d&events=div%2Csplits&includeAdjustedClose=false'
-    error = None
-    for attempt in range(3):
-        try:
-            request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                result = json.load(response)['chart']['result'][0]
-            break
-        except Exception as exc:
-            error = exc
-            if attempt == 2:
-                raise RuntimeError(f'{ticker}: price download failed') from error
-            time.sleep(2 ** attempt)
+def validate_reference_price(ticker, day, expected, observed):
+    if observed is None or abs(round(observed, 2) - expected) > .011:
+        raise ValueError(
+            f'{ticker} on {day}: snapshot price {expected!r} '
+            f'differs from feed close {observed!r}')
+
+
+def parse_history(ticker, opening, now, result):
     if result['meta'].get('currency') != 'USD':
         raise ValueError(f'{ticker}: unexpected currency')
     closes = {}
@@ -215,6 +206,38 @@ def fetch_history(ticker, opening, now):
     return {'closes': closes, 'dividends': dividends, 'splits': splits}
 
 
+def fetch_history(ticker, opening, now, reference_prices=None):
+    start = int(datetime.fromisoformat(opening).replace(tzinfo=NY).timestamp())
+    for attempt, host in enumerate(('query1', 'query2', 'query1')):
+        url = (f'https://{host}.finance.yahoo.com/v8/finance/chart/{ticker}'
+               f'?period1={start}&period2={int(now.timestamp())}&interval=1d'
+               f'&events=div%2Csplits&includeAdjustedClose=false&_={time.time_ns()}')
+        try:
+            request = urllib.request.Request(url, headers={
+                'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                result = json.load(response)['chart']['result'][0]
+            history = parse_history(ticker, opening, now, result)
+            for day, expected in reference_prices or []:
+                validate_reference_price(ticker, day, expected, history['closes'].get(day))
+            return history
+        except Exception as exc:
+            if attempt == 2:
+                if isinstance(exc, ValueError):
+                    raise
+                raise RuntimeError(f'{ticker}: price download failed after three fresh requests') from exc
+            print(f'{ticker}: {exc}; retrying a fresh price response ({attempt + 2}/3)', file=sys.stderr)
+            time.sleep(2 ** attempt)
+
+
+def holding_reference_prices(snapshots):
+    references = {}
+    for snapshot in snapshots:
+        for ticker, holding in snapshot['positions'].items():
+            references.setdefault(ticker, []).append((snapshot['reference_date'], holding['price']))
+    return references
+
+
 def holding_start_dates(snapshots):
     starts = {}
     for snapshot in snapshots:
@@ -223,11 +246,13 @@ def holding_start_dates(snapshots):
     return starts
 
 
-def fetch_histories(tickers, opening, now, start_dates=None):
+def fetch_histories(tickers, opening, now, start_dates=None, reference_prices=None):
     tickers = sorted(tickers)
     start_dates = start_dates or {}
+    reference_prices = reference_prices or {}
     with ThreadPoolExecutor(max_workers=5) as pool:
-        responses = pool.map(lambda ticker: fetch_history(ticker, start_dates.get(ticker, opening), now), tickers)
+        responses = pool.map(lambda ticker: fetch_history(
+            ticker, start_dates.get(ticker, opening), now, reference_prices.get(ticker)), tickers)
         return dict(zip(tickers, responses))
 
 
@@ -243,7 +268,8 @@ def main():
     tickers = {ticker for snapshot in snapshots for ticker in snapshot['positions']}
     saved = json.loads(args.history_file.read_text()) if args.history_file else None
     downloaded = saved if saved is not None else fetch_histories(
-        tickers, positions['reference_date'], now, holding_start_dates(snapshots))
+        tickers, positions['reference_date'], now, holding_start_dates(snapshots),
+        holding_reference_prices(snapshots))
     histories = {ticker: apply_verified_distributions(ticker,
         downloaded[ticker], ledger
     ) for ticker in sorted(tickers)}
