@@ -125,7 +125,9 @@ def calculate_timeline(snapshots, histories, link_rounds=False):
             history = histories[ticker]
             close = history['closes'].get(start)
             if close is None or abs(round(close, 2) - holding['price']) > .011:
-                raise ValueError(f'{ticker}: snapshot price differs from closing price')
+                raise ValueError(
+                    f'{ticker} on {start}: snapshot price {holding["price"]!r} '
+                    f'differs from feed close {close!r}')
             selected[ticker] = {**history,
                 'splits': [event for event in history['splits'] if split_during_holding(event, start, end)],
                 'closes': {
