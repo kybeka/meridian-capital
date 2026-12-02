@@ -207,8 +207,10 @@ def parse_history(ticker, opening, now, result):
 
 
 def fetch_history(ticker, opening, now, reference_prices=None):
-    start = int(datetime.fromisoformat(opening).replace(tzinfo=NY).timestamp())
     for attempt, host in enumerate(('query1', 'query2', 'query1')):
+        # Include a calendar buffer so a provider's range boundary cannot omit the entry bar.
+        first_day = datetime.fromisoformat(opening) - timedelta(days=(7, 14, 31)[attempt])
+        start = int(first_day.replace(tzinfo=NY).timestamp())
         url = (f'https://{host}.finance.yahoo.com/v8/finance/chart/{ticker}'
                f'?period1={start}&period2={int(now.timestamp())}&interval=1d'
                f'&events=div%2Csplits&includeAdjustedClose=false&_={time.time_ns()}')
@@ -219,7 +221,10 @@ def fetch_history(ticker, opening, now, reference_prices=None):
                 result = json.load(response)['chart']['result'][0]
             history = parse_history(ticker, opening, now, result)
             for day, expected in reference_prices or []:
-                validate_reference_price(ticker, day, expected, history['closes'].get(day))
+                try:
+                    validate_reference_price(ticker, day, expected, history['closes'].get(day))
+                except ValueError as exc:
+                    raise ValueError(f'{exc}; returned dates: {sorted(history["closes"])}') from exc
             return history
         except Exception as exc:
             if attempt == 2:

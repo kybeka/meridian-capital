@@ -113,7 +113,9 @@ prices from its required holding history still stop publication. Peer downloads
 use the earliest holding date across the published books.
 
 Downloads validate every recorded entry and rebalance close before returning
-history. A conflicting response gets up to three fresh requests, alternating
+history. Requests include a seven-day calendar buffer before the first holding,
+then discard pre-holding bars before validation. A missing entry bar or conflicting
+response gets up to three fresh requests with wider windows, alternating
 Yahoo's query1/query2 endpoints, with cache bypass and short backoff. Prices
 are never rescaled to force agreement. A persistent mismatch still fails and
 preserves the last published data; the error includes the date and both prices.

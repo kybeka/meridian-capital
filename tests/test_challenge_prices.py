@@ -282,6 +282,11 @@ class FreshPriceResponseTests(unittest.TestCase):
         self.assertIn('query1.finance.yahoo.com', requests[0].full_url)
         self.assertIn('query2.finance.yahoo.com', requests[1].full_url)
         self.assertNotEqual(requests[0].full_url, requests[1].full_url)
+        from urllib.parse import parse_qs, urlsplit
+        first_start = int(parse_qs(urlsplit(requests[0].full_url).query)['period1'][0])
+        second_start = int(parse_qs(urlsplit(requests[1].full_url).query)['period1'][0])
+        self.assertEqual(datetime.fromtimestamp(first_start, prices.NY).date().isoformat(), '2026-11-20')
+        self.assertEqual(datetime.fromtimestamp(second_start, prices.NY).date().isoformat(), '2026-11-13')
         self.assertEqual(requests[0].get_header('Cache-control'), 'no-cache')
         self.assertEqual(references, [('2026-11-27', 85.36)])
         self.assertEqual(history['closes']['2026-11-27'], 85.3600006)
