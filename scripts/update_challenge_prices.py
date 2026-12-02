@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import math
+import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -124,8 +125,7 @@ def calculate_timeline(snapshots, histories, link_rounds=False):
                 raise ValueError(f'{ticker}: invalid holding')
             history = histories[ticker]
             close = history['closes'].get(start)
-            if close is None or abs(round(close, 2) - holding['price']) > .011:
-                raise ValueError(f'{ticker}: snapshot price differs from closing price')
+            validate_reference_price(ticker, start, holding['price'], close)
             selected[ticker] = {**history,
                 'splits': [event for event in history['splits'] if split_during_holding(event, start, end)],
                 'closes': {
@@ -177,23 +177,20 @@ def completed_session(now, metadata):
     return session_end.date() == now.date() and now >= session_end + timedelta(minutes=30)
 
 
-def fetch_history(ticker, opening, now):
-    start = int(datetime.fromisoformat(opening).replace(tzinfo=NY).timestamp())
-    url = f'https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={start}&period2={int(now.timestamp())}&interval=1d&events=div%2Csplits&includeAdjustedClose=false'
-    error = None
-    for attempt in range(3):
-        try:
-            request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                result = json.load(response)['chart']['result'][0]
-            break
-        except Exception as exc:
-            error = exc
-            if attempt == 2:
-                raise RuntimeError(f'{ticker}: price download failed') from error
-            time.sleep(2 ** attempt)
+def validate_reference_price(ticker, day, expected, observed):
+    if observed is None or abs(round(observed, 2) - expected) > .011:
+        raise ValueError(
+            f'{ticker} on {day}: snapshot price {expected!r} '
+            f'differs from feed close {observed!r}')
+
+
+def parse_history(ticker, opening, now, result, cached_history=None):
     if result['meta'].get('currency') != 'USD':
         raise ValueError(f'{ticker}: unexpected currency')
+    cached_history = cached_history or {}
+    cached_closes = cached_history.get('closes', {})
+    if any(not math.isfinite(v) or v <= 0 for v in cached_closes.values()):
+        raise ValueError(f'{ticker}: invalid saved close')
     closes = {}
     for stamp, price in zip(result.get('timestamp', []), result['indicators']['quote'][0]['close']):
         date = datetime.fromtimestamp(stamp, NY).date()
@@ -203,14 +200,63 @@ def fetch_history(ticker, opening, now):
         if date > now.date() or (date == now.date() and not completed_session(now, result['meta'])):
             continue
         if price is None or not math.isfinite(price) or price <= 0:
-            raise ValueError(f'{ticker}: invalid close on {date}')
+            price = cached_closes.get(date.isoformat())
+            if price is None:
+                raise ValueError(f'{ticker}: invalid close on {date}')
+        saved = cached_closes.get(date.isoformat())
+        if saved is not None and abs(round(price, 2) - round(saved, 2)) > .011:
+            raise ValueError(f'{ticker} on {date}: feed close {price!r} conflicts with validated close {saved!r}')
         closes[date.isoformat()] = price
+    for day, price in cached_closes.items():
+        date = datetime.fromisoformat(day).date()
+        if day >= opening and date < now.date():
+            closes.setdefault(day, price)
     events = result.get('events', {})
-    dividends = {datetime.fromtimestamp(v['date'], NY).date().isoformat(): v['amount'] for v in events.get('dividends', {}).values()}
+    dividends = {**cached_history.get('dividends', {}),
+        **{datetime.fromtimestamp(v['date'], NY).date().isoformat(): v['amount'] for v in events.get('dividends', {}).values()}}
     if any(not math.isfinite(v) or v < 0 for v in dividends.values()):
         raise ValueError(f'{ticker}: invalid dividend')
-    splits = [v for v in events.get('splits', {}).values() if datetime.fromtimestamp(v['date'], NY).date().isoformat() > opening]
+    split_events = {str(v['date']): v for v in cached_history.get('splits', [])}
+    split_events.update({str(v['date']): v for v in events.get('splits', {}).values()})
+    splits = [v for v in split_events.values() if datetime.fromtimestamp(v['date'], NY).date().isoformat() > opening]
     return {'closes': closes, 'dividends': dividends, 'splits': splits}
+
+
+def fetch_history(ticker, opening, now, reference_prices=None, cached_history=None):
+    for attempt, host in enumerate(('query1', 'query2', 'query1')):
+        # Include a calendar buffer so a provider's range boundary cannot omit the entry bar.
+        first_day = datetime.fromisoformat(opening) - timedelta(days=(7, 14, 31)[attempt])
+        start = int(first_day.replace(tzinfo=NY).timestamp())
+        url = (f'https://{host}.finance.yahoo.com/v8/finance/chart/{ticker}'
+               f'?period1={start}&period2={int(now.timestamp())}&interval=1d'
+               f'&events=div%2Csplits&includeAdjustedClose=false&_={time.time_ns()}')
+        try:
+            request = urllib.request.Request(url, headers={
+                'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                result = json.load(response)['chart']['result'][0]
+            history = parse_history(ticker, opening, now, result, cached_history)
+            for day, expected in reference_prices or []:
+                try:
+                    validate_reference_price(ticker, day, expected, history['closes'].get(day))
+                except ValueError as exc:
+                    raise ValueError(f'{exc}; returned dates: {sorted(history["closes"])}') from exc
+            return history
+        except Exception as exc:
+            if attempt == 2:
+                if isinstance(exc, ValueError):
+                    raise
+                raise RuntimeError(f'{ticker}: price download failed after three fresh requests') from exc
+            print(f'{ticker}: {exc}; retrying a fresh price response ({attempt + 2}/3)', file=sys.stderr)
+            time.sleep(2 ** attempt)
+
+
+def holding_reference_prices(snapshots):
+    references = {}
+    for snapshot in snapshots:
+        for ticker, holding in snapshot['positions'].items():
+            references.setdefault(ticker, []).append((snapshot['reference_date'], holding['price']))
+    return references
 
 
 def holding_start_dates(snapshots):
@@ -221,12 +267,31 @@ def holding_start_dates(snapshots):
     return starts
 
 
-def fetch_histories(tickers, opening, now, start_dates=None):
+def fetch_histories(tickers, opening, now, start_dates=None, reference_prices=None, cached_histories=None):
     tickers = sorted(tickers)
     start_dates = start_dates or {}
+    reference_prices = reference_prices or {}
+    cached_histories = cached_histories or {}
     with ThreadPoolExecutor(max_workers=5) as pool:
-        responses = pool.map(lambda ticker: fetch_history(ticker, start_dates.get(ticker, opening), now), tickers)
+        responses = pool.map(lambda ticker: fetch_history(
+            ticker, start_dates.get(ticker, opening), now, reference_prices.get(ticker),
+            cached_histories.get(ticker)), tickers)
         return dict(zip(tickers, responses))
+
+
+def load_price_cache():
+    path = ROOT / 'research/tracking/price-history.json'
+    return json.loads(path.read_text())['histories'] if path.exists() else {}
+
+
+def save_price_cache(histories, through):
+    path = ROOT / 'research/tracking/price-history.json'
+    state = {'validated_through': through,
+        'basis': 'Completed USD daily closes; distributions checked against the documented issuer ledger. Missing older feed bars retain their previously validated closes.',
+        'histories': {**load_price_cache(), **histories}}
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(state, indent=2, sort_keys=True) + '\n')
+    temporary.replace(path)
 
 
 def main():
@@ -241,7 +306,8 @@ def main():
     tickers = {ticker for snapshot in snapshots for ticker in snapshot['positions']}
     saved = json.loads(args.history_file.read_text()) if args.history_file else None
     downloaded = saved if saved is not None else fetch_histories(
-        tickers, positions['reference_date'], now, holding_start_dates(snapshots))
+        tickers, positions['reference_date'], now, holding_start_dates(snapshots),
+        holding_reference_prices(snapshots), load_price_cache())
     histories = {ticker: apply_verified_distributions(ticker,
         downloaded[ticker], ledger
     ) for ticker in sorted(tickers)}
@@ -268,6 +334,8 @@ def main():
     temporary.write_text(buffer.getvalue())
     temporary.replace(output)
     attribution_temp.replace(attribution_path)
+    if not args.history_file:
+        save_price_cache(histories, rows[-1][0])
     print(f'Validated {len(rows)} valuations through {rows[-1][0]}')
 
 

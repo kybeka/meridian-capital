@@ -231,8 +231,8 @@ class CompletedSessionTests(unittest.TestCase):
         with patch.object(prices, 'fetch_history', return_value={}) as fetch:
             prices.fetch_histories(['SPY', 'SNDK'], '2026-10-16', None, starts)
         self.assertCountEqual(fetch.call_args_list, [
-            unittest.mock.call('SPY', '2026-10-16', None),
-            unittest.mock.call('SNDK', '2026-11-27', None),
+            unittest.mock.call('SPY', '2026-10-16', None, None, None),
+            unittest.mock.call('SNDK', '2026-11-27', None, None, None),
         ])
 
     def test_invalid_pre_purchase_close_does_not_block_later_holdings(self):
@@ -249,7 +249,7 @@ class CompletedSessionTests(unittest.TestCase):
         payload = json.dumps({'chart': {'result': [result]}})
         with patch.object(prices.urllib.request, 'urlopen', return_value=StringIO(payload)):
             with self.assertRaisesRegex(ValueError, 'invalid close on 2026-11-30'):
-                prices.fetch_history('SNDK', '2026-11-27', now)
+                prices.parse_history('SNDK', '2026-11-27', now, result)
 
     def test_regular_and_early_close_buffer(self):
         for hour in [13,16]:
@@ -261,3 +261,79 @@ class CompletedSessionTests(unittest.TestCase):
     def test_missing_metadata_keeps_the_later_fallback(self):
         self.assertFalse(prices.completed_session(datetime(2026,11,30,17,0,tzinfo=prices.NY),{}))
         self.assertTrue(prices.completed_session(datetime(2026,11,30,18,0,tzinfo=prices.NY),{}))
+
+
+class FreshPriceResponseTests(unittest.TestCase):
+    def response(self, price):
+        stamp = int(datetime(2026, 11, 27, 16, tzinfo=prices.NY).timestamp())
+        result = {'meta': {'currency': 'USD'}, 'timestamp': [stamp],
+                  'indicators': {'quote': [{'close': [price]}]}}
+        return StringIO(json.dumps({'chart': {'result': [result]}}))
+
+    def test_wrong_price_basis_retries_then_accepts_matching_response(self):
+        references = [('2026-11-27', 85.36)]
+        with patch.object(prices.urllib.request, 'urlopen', side_effect=[
+                self.response(682.88), self.response(85.3600006)]) as download, \
+                patch.object(prices.time, 'sleep'):
+            history = prices.fetch_history('SNDK', '2026-11-27',
+                datetime(2026, 12, 2, 13, tzinfo=prices.NY), references)
+        self.assertEqual(download.call_count, 2)
+        requests = [call.args[0] for call in download.call_args_list]
+        self.assertIn('query1.finance.yahoo.com', requests[0].full_url)
+        self.assertIn('query2.finance.yahoo.com', requests[1].full_url)
+        self.assertNotEqual(requests[0].full_url, requests[1].full_url)
+        from urllib.parse import parse_qs, urlsplit
+        first_start = int(parse_qs(urlsplit(requests[0].full_url).query)['period1'][0])
+        second_start = int(parse_qs(urlsplit(requests[1].full_url).query)['period1'][0])
+        self.assertEqual(datetime.fromtimestamp(first_start, prices.NY).date().isoformat(), '2026-11-20')
+        self.assertEqual(datetime.fromtimestamp(second_start, prices.NY).date().isoformat(), '2026-11-13')
+        self.assertEqual(requests[0].get_header('Cache-control'), 'no-cache')
+        self.assertEqual(references, [('2026-11-27', 85.36)])
+        self.assertEqual(history['closes']['2026-11-27'], 85.3600006)
+
+    def test_persistent_mismatch_still_rejects_all_responses(self):
+        with patch.object(prices.urllib.request, 'urlopen', side_effect=[
+                self.response(682.88) for _ in range(3)]) as download, \
+                patch.object(prices.time, 'sleep'):
+            with self.assertRaisesRegex(ValueError, r'snapshot price 85.36.*682.88'):
+                prices.fetch_history('SNDK', '2026-11-27',
+                    datetime(2026, 12, 2, 13, tzinfo=prices.NY), [('2026-11-27', 85.36)])
+        self.assertEqual(download.call_count, 3)
+
+    def test_all_rebalance_prices_are_validated(self):
+        snapshots = [dict(reference_date='2026-10-16', positions={'SPY': {'price': 700}}),
+                     dict(reference_date='2026-11-27', positions={'SPY': {'price': 728.32}})]
+        self.assertEqual(prices.holding_reference_prices(snapshots),
+                         {'SPY': [('2026-10-16', 700), ('2026-11-27', 728.32)]})
+
+
+class ValidatedHistoryTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 3, 4, tzinfo=prices.NY)
+        self.cache = {'closes': {'2026-11-27': 85.36, '2026-11-30': 89.83, '2026-12-01': 93.87},
+                      'dividends': {}, 'splits': []}
+
+    def chart(self, days, values):
+        return {'meta': {'currency': 'USD'},
+                'timestamp': [int(datetime.fromisoformat(d).replace(hour=16,tzinfo=prices.NY).timestamp()) for d in days],
+                'indicators': {'quote': [{'close': values}]}}
+
+    def test_missing_older_entry_bar_uses_validated_close_and_new_day_is_fresh(self):
+        raw = self.chart(['2026-11-30', '2026-12-01', '2026-12-02'], [None, 93.87, 95.00])
+        result = prices.parse_history('SNDK', '2026-11-27', self.now, raw, self.cache)
+        self.assertEqual(result['closes'], {**self.cache['closes'], '2026-12-02': 95.0})
+
+    def test_missing_new_day_is_not_filled_from_the_previous_price(self):
+        raw = self.chart(['2026-12-02'], [None])
+        with self.assertRaisesRegex(ValueError, 'invalid close on 2026-12-02'):
+            prices.parse_history('SNDK', '2026-11-27', self.now, raw, self.cache)
+
+    def test_conflicting_valid_price_is_not_silently_replaced(self):
+        raw = self.chart(['2026-11-27'], [682.88])
+        with self.assertRaisesRegex(ValueError, 'conflicts with validated close'):
+            prices.parse_history('SNDK', '2026-11-27', self.now, raw, self.cache)
+
+    def test_invalid_saved_price_is_rejected(self):
+        self.cache['closes']['2026-11-27'] = float('nan')
+        with self.assertRaisesRegex(ValueError, 'invalid saved close'):
+            prices.parse_history('SNDK', '2026-11-27', self.now, self.chart([], []), self.cache)
