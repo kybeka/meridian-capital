@@ -197,6 +197,8 @@ def fetch_history(ticker, opening, now):
     closes = {}
     for stamp, price in zip(result.get('timestamp', []), result['indicators']['quote'][0]['close']):
         date = datetime.fromtimestamp(stamp, NY).date()
+        if date.isoformat() < opening:
+            continue
         # Allow the regular-session closing bar to settle, including early closes.
         if date > now.date() or (date == now.date() and not completed_session(now, result['meta'])):
             continue
@@ -211,10 +213,19 @@ def fetch_history(ticker, opening, now):
     return {'closes': closes, 'dividends': dividends, 'splits': splits}
 
 
-def fetch_histories(tickers, opening, now):
+def holding_start_dates(snapshots):
+    starts = {}
+    for snapshot in snapshots:
+        for ticker in snapshot['positions']:
+            starts[ticker] = min(starts.get(ticker, snapshot['reference_date']), snapshot['reference_date'])
+    return starts
+
+
+def fetch_histories(tickers, opening, now, start_dates=None):
     tickers = sorted(tickers)
+    start_dates = start_dates or {}
     with ThreadPoolExecutor(max_workers=5) as pool:
-        responses = pool.map(lambda ticker: fetch_history(ticker, opening, now), tickers)
+        responses = pool.map(lambda ticker: fetch_history(ticker, start_dates.get(ticker, opening), now), tickers)
         return dict(zip(tickers, responses))
 
 
@@ -229,7 +240,8 @@ def main():
     now = datetime.now(NY)
     tickers = {ticker for snapshot in snapshots for ticker in snapshot['positions']}
     saved = json.loads(args.history_file.read_text()) if args.history_file else None
-    downloaded = saved if saved is not None else fetch_histories(tickers, positions['reference_date'], now)
+    downloaded = saved if saved is not None else fetch_histories(
+        tickers, positions['reference_date'], now, holding_start_dates(snapshots))
     histories = {ticker: apply_verified_distributions(ticker,
         downloaded[ticker], ledger
     ) for ticker in sorted(tickers)}

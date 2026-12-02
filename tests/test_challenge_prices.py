@@ -3,6 +3,8 @@ import json
 from datetime import datetime
 from pathlib import Path
 import unittest
+from unittest.mock import patch
+from io import StringIO
 from zoneinfo import ZoneInfo
 
 spec = importlib.util.spec_from_file_location('prices', Path(__file__).resolve().parents[1] / 'scripts/update_challenge_prices.py')
@@ -220,6 +222,35 @@ class RebalanceTests(unittest.TestCase):
 
 
 class CompletedSessionTests(unittest.TestCase):
+    def test_history_starts_at_each_stocks_first_holding(self):
+        snapshots = [
+            {'reference_date': '2026-11-27', 'positions': {'SPY': {}, 'SNDK': {}}},
+            {'reference_date': '2026-10-16', 'positions': {'SPY': {}}},
+        ]
+        starts = prices.holding_start_dates(snapshots)
+        with patch.object(prices, 'fetch_history', return_value={}) as fetch:
+            prices.fetch_histories(['SPY', 'SNDK'], '2026-10-16', None, starts)
+        self.assertCountEqual(fetch.call_args_list, [
+            unittest.mock.call('SPY', '2026-10-16', None),
+            unittest.mock.call('SNDK', '2026-11-27', None),
+        ])
+
+    def test_invalid_pre_purchase_close_does_not_block_later_holdings(self):
+        stamps = [int(datetime(2026, 11, day, 16, tzinfo=prices.NY).timestamp()) for day in [20, 27, 30]]
+        result = {'meta': {'currency': 'USD'}, 'timestamp': stamps,
+                  'indicators': {'quote': [{'close': [None, 85.36, 86.0]}]}}
+        now = datetime(2026, 12, 2, 4, tzinfo=prices.NY)
+        payload = json.dumps({'chart': {'result': [result]}})
+        with patch.object(prices.urllib.request, 'urlopen', return_value=StringIO(payload)):
+            history = prices.fetch_history('SNDK', '2026-11-27', now)
+        self.assertEqual(history['closes'], {'2026-11-27': 85.36, '2026-11-30': 86.0})
+
+        result['indicators']['quote'][0]['close'][2] = None
+        payload = json.dumps({'chart': {'result': [result]}})
+        with patch.object(prices.urllib.request, 'urlopen', return_value=StringIO(payload)):
+            with self.assertRaisesRegex(ValueError, 'invalid close on 2026-11-30'):
+                prices.fetch_history('SNDK', '2026-11-27', now)
+
     def test_regular_and_early_close_buffer(self):
         for hour in [13,16]:
             end=datetime(2026,11,30,hour,0,tzinfo=prices.NY)

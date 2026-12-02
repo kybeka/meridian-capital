@@ -93,7 +93,8 @@ See [the source review](team-coverage-review.md) for public references.
 ## Updates and local checks
 
 The [weekday workflow](../../.github/workflows/update-prices.yml) runs at
-21:37 UTC, after the US close. Scheduled runs may be delayed. It values the
+21:37 UTC, after the US close, with a 05:17 UTC catch-up Tuesday–Saturday.
+Scheduled runs may be delayed. It values the
 saved snapshots; it does not scrape new holdings automatically. Source pages
 must be checked before adding a later snapshot.
 
@@ -106,6 +107,11 @@ node --test tests/*.test.cjs
 
 Either updater accepts `--history-file PATH`, a JSON mapping of ticker to
 `closes`, `dividends` and `splits`, for a reproducible run without downloading.
+Each security is downloaded from the first snapshot that holds it. Earlier
+missing prices and pre-purchase splits cannot block a later purchase; missing
+prices from its required holding history still stop publication. Peer downloads
+use the earliest holding date across the published books.
+
 The current session is included 30 minutes after its scheduled regular close,
 including early closes; missing session metadata retains the 18:00 New York
 fallback. Downloads use at most five concurrent requests. A failed peer refresh leaves
