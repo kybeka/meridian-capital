@@ -24,14 +24,14 @@ jobs:
       - name: Verify chart calculations
         run: node --test tests/*.test.cjs
       - name: Fetch completed daily prices
-        run: python scripts/update_challenge_prices.py
+        run: python research/tracking/code/update_challenge_prices.py
       - name: Refresh peer comparison
         id: peers
         continue-on-error: true
         run: |
           for delay in 0 15 30; do
             sleep "$delay"
-            if python scripts/update_peer_prices.py; then exit 0; fi
+            if python research/tracking/code/update_peer_prices.py; then exit 0; fi
           done
           exit 1
       - name: Report delayed peer data

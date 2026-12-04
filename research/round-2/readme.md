@@ -6,7 +6,7 @@ The layout follows [Round 1](../round-1/readme.md): one main notebook, frozen in
 
 - [data/](data/readme.md): archived prices, statements, rate observations, source corrections, valuation assumptions, company notes and source register. An input manifest records SHA-256 hashes.
 - [results/](results/readme.md): calculation tables, charts, frozen comparison results and execution checks. Percentages in CSV files are decimal fractions unless the column says otherwise.
-- [submission/](submission/readme.md): the report, portfolio description, Excel model, editable LaTeX and the final presentation and rehearsal notes.
+- [submission/](submission/readme.md): the report, portfolio description, Excel model, editable LaTeX and the final presentation.
 - [code/](code/readme.md): shared cash-flow and validation calculations used by the companion notebook.
 - [post-submission/](post-submission/readme.md): beta/discount-rate audit and dividend discount checks run on 10 November, with scripts, results and archived peer prices. These checks were added after submission and leave the submitted files and holdings unchanged.
 
@@ -22,7 +22,7 @@ jupyter lab
 
 Run the main notebook first, then the valuation companion. Each can also run independently from the saved inputs. Both passed a fresh-kernel check on **12 November 2026**: 25 and 16 code cells respectively, with zero errors and no external project files or data downloads. The main notebook displays recomputed results; the companion refreshes tables under `results/valuation/`.
 
-The [document guide](../documents.md) rebuilds the report, portfolio description and slides using the saved LaTeX, fonts and figures. It also covers Round 1.
+Report, portfolio-description and slide sources are in `submission/latex/`. Compile the chosen file with `latexmk -xelatex -outdir=build` from that folder.
 
 ## The decision
 

@@ -1,0 +1,12 @@
+number,strategy,sheet,source_export
+001,Momentum + profitability,Backtest_001,eqbt_001_MomentumAndQuality.xlsx
+002,Momentum,Backtest_002,eqbt_002_Momentum.xlsx
+003,Profitability,Backtest_003,eqbt_003_Quality.xlsx
+004,Low volatility,Backtest_004,eqbt_004_LowVolatility.xlsx
+005,Value + momentum + profitability,Backtest_005,eqbt_005_ValueMomentumQuality.xlsx
+006,"Momentum, small",Backtest_006,eqbt_006_Momentum_small.xlsx
+007,"Low volatility, small",Backtest_007,eqbt_007_LowVolatility_small.xlsx
+008,"Momentum, middle",Backtest_008,eqbt_008_Momentum_mid.xlsx
+009,"Low volatility, middle",Backtest_009,eqbt_009_LowVolatility_mid.xlsx
+0010,"Momentum, middle, exclusions",Backtest_0010,eqbt_0010_m_mid_excel.xlsx
+011,"Momentum, broad, exclusions",Backtest_011,eqbt_011_Momentum_broad_ex_LITE_IRDM.xlsx

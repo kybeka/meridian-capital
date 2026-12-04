@@ -99,8 +99,8 @@ saved snapshots; it does not scrape new holdings automatically. Source pages
 must be checked before adding a later snapshot.
 
 ```bash
-python scripts/update_challenge_prices.py
-python scripts/update_peer_prices.py
+python research/tracking/code/update_challenge_prices.py
+python research/tracking/code/update_peer_prices.py
 python -m unittest discover -s tests -p 'test_*prices.py'
 node --test tests/*.test.cjs
 ```

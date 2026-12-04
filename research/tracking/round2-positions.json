@@ -3,7 +3,7 @@
   "entry_date": "2026-11-07",
   "capital_usd": 97115068.57561,
   "cash_usd": 116.04561,
-  "source_url": "https://github.com/kybeka/meridian-capital/blob/main/research/round-2/submission/submission_record.json",
+  "source_url": "https://github.com/kybeka/meridian-capital/blob/main/research/round-2/results/implementation.json",
   "positions": {
     "SPY": {
       "shares": 22964,

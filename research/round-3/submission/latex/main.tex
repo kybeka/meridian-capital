@@ -1,11 +1,9 @@
 \RequirePackage{fix-cm}
 \documentclass[10pt,a4paper]{article}
 
-% Shared report typography
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[default]{lato}
-\renewcommand*{\rmdefault}{\latofamily}\renewcommand*{\sfdefault}{\latofamily}
+\usepackage{fontspec}
+\setmainfont{DMSans}[Path=fonts/,Scale=0.94,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setsansfont{DMSans}[Path=fonts/,Scale=0.94,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
 \usepackage[letterspace=100]{microtype}
 \usepackage[a4paper,top=1.7cm,bottom=1.7cm,left=1.6cm,right=1.6cm,headheight=22pt,headsep=8pt]{geometry}
 

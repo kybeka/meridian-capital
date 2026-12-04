@@ -20,6 +20,6 @@ The chart uses complete, common valuation dates only and starts every portfolio
 at 100. Missing or conflicting data leave the preceding comparison intact.
 This reconstruction can differ from official Bloomberg performance.
 
-Run `python scripts/update_peer_prices.py` to refresh, or add `--history-file
+Run `python research/tracking/code/update_peer_prices.py` to refresh, or add `--history-file
 PATH` to use previously downloaded responses. Accounting tests are included in
 `python -m unittest discover -s tests -p 'test_*prices.py'`.

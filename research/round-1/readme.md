@@ -22,4 +22,4 @@ Both notebooks passed a fresh-kernel check on **12 November 2026**: 28 and 45 co
 
 ## Final submission materials
 
-The [submission folder](submission/readme.md) contains the submitted report, latest shared presentation, printable speaking notes and complete LaTeX projects for both documents, including fonts, logo and figures. See [Rebuilding the reports and slides](../documents.md) for the single build command. The report has 13 pages and the presentation has 16.
+The [submission folder](submission/readme.md) contains the submitted report, latest shared presentation and complete LaTeX projects for both documents, including fonts, logo and figures. The report has 13 pages and the presentation has 16.

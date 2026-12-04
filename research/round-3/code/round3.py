@@ -27,25 +27,42 @@ CASE_NAMES = {
 
 def load(root):
     root = Path(root)
-    folder = root / 'data/submission'
+    folder = root / 'data'
+    tracking = root.parent / 'tracking'
     def frame(name):
         return pd.read_csv(folder / name, index_col=0, parse_dates=True)
     def record(name):
         return json.loads((folder / name).read_text())
+    assumptions = record('assumptions.json')
+    opening = json.loads((tracking / 'opening-positions.json').read_text())
+    round2 = json.loads((tracking / 'round2-positions.json').read_text())
+    securities = pd.read_csv(folder / 'securities.csv', index_col='ticker', float_precision='round_trip')
+    prices = securities['close'].dropna()
+    membership = securities.drop(columns=['close', 'name'])
+    membership = membership[membership.gt(0).any(axis=1)]
+    old = pd.DataFrame.from_dict({
+        ticker: {'price': prices[ticker], 'old_shares': position['shares']}
+        for ticker, position in round2['positions'].items()
+    }, orient='index').sort_index()
+    old.index.name = 'ticker'
+    closes = frame('daily_closes.csv')
+    actions = pd.read_csv(folder / 'corporate_actions.csv', float_precision='round_trip')
+    dividends = {ticker: {} for ticker in closes.columns}
+    for event in actions[actions.type.eq('dividend')].itertuples():
+        dividends[event.ticker][event.date] = event.amount
     return SimpleNamespace(
         root=root, folder=folder, output=root / 'results/submission',
-        assumptions=record('assumptions.json'),
-        saa=pd.Series(record('saa_weights.json'), dtype=float),
-        old=pd.read_csv(folder / 'previous_holdings.csv', index_col='ticker'),
-        prices=pd.read_csv(folder / 'entry_prices.csv', index_col='ticker')['close'],
-        membership=pd.read_csv(folder / 'screen_membership.csv', index_col='ticker'),
-        closes=frame('daily_closes.csv'), adjusted=frame('daily_adjusted_prices.csv'),
+        assumptions=assumptions,
+        saa=pd.Series(assumptions['benchmark_weights'], dtype=float),
+        old=old, prices=prices, names=securities['name'].dropna(),
+        membership=membership,
+        closes=closes, adjusted=frame('daily_adjusted_prices.csv'),
         monthly=frame('monthly_total_returns.csv'),
         monthly_rf=frame('monthly_risk_free.csv').iloc[:, 0],
         replay_rf=frame('replay_monthly_risk_free.csv').iloc[:, 0],
         treasury=frame('fred_dgs1mo.csv').iloc[:, 0],
-        dividends=record('dividends.json'), sources=record('sources.json'),
-        round2=record('round2_positions.json'), opening=record('opening_positions.json'),
+        dividends=dividends, sources=assumptions['sources'],
+        round2=round2, opening=opening,
         macro=frame('macro_history.csv'),
     )
 
@@ -108,8 +125,8 @@ def round2_performance(data):
     return nav, returns, daily_rf, pd.DataFrame(metrics).set_index('series'), attribution
 
 
-def read_eqbt(path):
-    raw = pd.read_excel(path)
+def read_eqbt(path, sheet_name=0):
+    raw = pd.read_excel(path, sheet_name=sheet_name)
     values = raw.iloc[:, 1:4].apply(pd.to_numeric, errors='raise') / 100
     values.columns = ['return', 'turnover', 'benchmark']
     values.index = pd.DatetimeIndex(pd.to_datetime(raw.iloc[:, 0])) + pd.offsets.MonthEnd(0)
@@ -473,11 +490,7 @@ def stress_tests(data, weights):
 
 
 def mq_screen(data):
-    path = next((data.folder / 'bloomberg').glob('eqs_mq_*Sheet1.json'))
-    rows = json.loads(path.read_text())
-    headings = next(values for _, values in rows if values[0] == 'Ticker')
-    holdings = [values for _, values in rows if isinstance(values[0], str) and values[0].endswith(' US Equity')]
-    result = pd.DataFrame(holdings, columns=headings)
+    result = pd.read_csv(data.folder / 'bloomberg/mq_screen.csv')
     result['ticker'] = result.Ticker.str.split().str[0]
     return result.set_index('ticker')
 

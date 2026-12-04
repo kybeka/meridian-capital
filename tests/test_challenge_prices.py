@@ -7,7 +7,7 @@ from unittest.mock import patch
 from io import StringIO
 from zoneinfo import ZoneInfo
 
-spec = importlib.util.spec_from_file_location('prices', Path(__file__).resolve().parents[1] / 'scripts/update_challenge_prices.py')
+spec = importlib.util.spec_from_file_location('prices', Path(__file__).resolve().parents[1] / 'research/tracking/code/update_challenge_prices.py')
 prices = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prices)
 

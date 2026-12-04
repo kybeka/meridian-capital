@@ -41,7 +41,7 @@
     "website NAV and ETF contributions",
     "executed notebook and CSV",
     "Excel Portfolio!D4 and D24",
-    "team submission record NAV and budget"
+    "implemented holdings and recorded opening NAV"
   ],
   "report": {
     "url": "https://www.overleaf.com/project/6ae9ddb29f60dfa97d0803c2",
@@ -50,8 +50,7 @@
   "artifact_sha256": {
     "dist/data/challenge-valuations.csv": "f16db0e044bc30190de0c4c6c1ef58fff3912923f243ae0f3324e1c04663022b",
     "research/round-2/round2_analysis.ipynb": "d46cb4226ab4aec54d8236adfa5fdba77fc6a37d235f849ffbc64954c536a683",
-    "research/round-2/submission/Meridian_Final_Model.xlsx": "c35ed4c4dbb7c899e15ee4b5895195315df3f0e72c08fb80e8755b442da2ea00",
-    "research/round-2/submission/submission_record.json": "d4f7a2afb506d70f63d12f857deed2d66751c7f8f5bd728aac67d12fd688030f"
+    "research/round-2/submission/Meridian_Final_Model.xlsx": "c35ed4c4dbb7c899e15ee4b5895195315df3f0e72c08fb80e8755b442da2ea00"
   },
   "bloomberg_status": "Public closing-price reconstruction; actual Bloomberg booked cash and tax treatment were not accessed."
 }

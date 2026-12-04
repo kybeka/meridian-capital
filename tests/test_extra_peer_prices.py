@@ -1,6 +1,6 @@
 import sys,unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'research/tracking/code'))
 from extra_peer_prices import basket_values,estimate_series,close_on
 
 class ForeignPeerTests(unittest.TestCase):
