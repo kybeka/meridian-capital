@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[3]
 NY = ZoneInfo('America/New_York')
 
 
+class MissingClose(ValueError):
+    """A required trading day's quote is unavailable after checking saved prices."""
+
+
 def non_security_balance(snapshot):
     balances = [snapshot['cash_usd'], snapshot.get('receivables_usd', 0)]
     if any(not math.isfinite(value) or value < 0 for value in balances):
@@ -58,11 +62,11 @@ def calculate(positions, histories):
             raise ValueError(f'{ticker}: split detected; reconcile shares and price basis before updating')
         available = set(history['closes'])
         if not available:
-            raise ValueError(f'{ticker}: no completed daily closes returned')
+            raise MissingClose(f'{ticker}: no completed daily closes returned')
         if dates is None:
             dates = available
         elif dates != available:
-            raise ValueError('ETF trading dates do not match; refusing a partial valuation')
+            raise MissingClose('ETF trading dates do not match; refusing a partial valuation')
     balance = non_security_balance(positions)
     initial = balance + sum(p['shares'] * p['price'] for p in positions['positions'].values())
     if abs(initial - positions['capital_usd']) > .01:
@@ -200,9 +204,10 @@ def parse_history(ticker, opening, now, result, cached_history=None):
         if date > now.date() or (date == now.date() and not completed_session(now, result['meta'])):
             continue
         if price is None or not math.isfinite(price) or price <= 0:
-            price = cached_closes.get(date.isoformat())
-            if price is None:
-                raise ValueError(f'{ticker}: invalid close on {date}')
+            if date.isoformat() not in cached_closes:
+                error = MissingClose if price is None else ValueError
+                raise error(f'{ticker}: invalid close on {date}')
+            price = cached_closes[date.isoformat()]
         saved = cached_closes.get(date.isoformat())
         if saved is not None and abs(round(price, 2) - round(saved, 2)) > .011:
             raise ValueError(f'{ticker} on {date}: feed close {price!r} conflicts with validated close {saved!r}')

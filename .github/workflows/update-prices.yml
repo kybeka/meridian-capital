@@ -2,7 +2,9 @@ name: Update challenge portfolio prices
 on:
   schedule:
     - cron: '37 21 * * 1-5'
+    - cron: '37 0,3,8,11,14 * * 2-6'
     - cron: '17 5 * * 2-6'
+    - cron: '37 17 * * 2-6'
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,6 +14,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.prices.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,9 +28,13 @@ jobs:
       - name: Verify chart calculations
         run: node --test tests/*.test.cjs
       - name: Fetch completed daily prices
-        run: python research/tracking/code/update_challenge_prices.py
+        id: prices
+        env:
+          PRICE_SCHEDULE: ${{ github.event.schedule }}
+        run: python research/tracking/code/scheduled_prices.py
       - name: Refresh peer comparison
         id: peers
+        if: steps.prices.outputs.ready == 'true'
         continue-on-error: true
         run: |
           for delay in 0 15 30; do
@@ -40,7 +48,7 @@ jobs:
           echo "::warning::Peer prices are incomplete. Meridian updated; comparison retains its last complete valuation."
           echo "Peer comparison refresh failed after three attempts. The site shows the comparison date separately from Meridian's latest valuation." >> "$GITHUB_STEP_SUMMARY"
       - name: Save validated valuations
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.prices.outputs.ready == 'true'
         run: |
           git add dist/data/challenge-valuations.csv dist/data/peer-valuations.json dist/data/portfolio-contributions.json research/tracking/price-history.json
           if ! git diff --cached --quiet; then
@@ -50,11 +58,12 @@ jobs:
             git push origin HEAD:${{ github.ref_name }}
           fi
       - uses: actions/upload-artifact@v4
+        if: steps.prices.outputs.ready == 'true'
         with:
           name: challenge-valuations
           path: dist/data/challenge-valuations.csv
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.update.outputs.ready == 'true'
     needs: update
     permissions:
       contents: read

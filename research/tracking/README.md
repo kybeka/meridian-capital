@@ -93,10 +93,20 @@ See [the source review](team-coverage-review.md) for public references.
 ## Updates and local checks
 
 The [weekday workflow](../../.github/workflows/update-prices.yml) runs at
-21:37 UTC, after the US close, with a 05:17 UTC catch-up Tuesday–Saturday.
-Scheduled runs may be delayed. It values the
-saved snapshots; it does not scrape new holdings automatically. Source pages
-must be checked before adding a later snapshot.
+21:37 UTC Monday–Friday. Catch-up checks run Tuesday–Saturday at 00:37,
+03:37, 05:17, 08:37, 11:37, 14:37 and 17:37 UTC. GitHub can delay scheduled
+runs. Catch-ups skip downloads and deployment once both trackers cover the
+latest weekday close. A market holiday can prompt extra checks. Only actual
+trading dates enter the series.
+
+If a required close is missing after the short retries, the scheduled run
+records a warning and keeps the last verified figures online. The final check
+and manual runs surface a missing Meridian close as a failure. Conflicting
+quotes and accounting errors still fail immediately. If only peer prices are
+late, Meridian can publish independently and later checks retry the comparison.
+
+The workflow values saved snapshots. Check the source pages before adding
+a later snapshot.
 
 ```bash
 python research/tracking/code/update_challenge_prices.py
